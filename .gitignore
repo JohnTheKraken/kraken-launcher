@@ -1,0 +1,6 @@
+node_modules/
+dist/
+.cache/
+public/games/
+*.local
+.DS_Store

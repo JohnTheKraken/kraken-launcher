@@ -1,0 +1,71 @@
+{
+  "schemaVersion": 1,
+  "studio": {
+    "name": "JohnTheKraken",
+    "githubUrl": "https://github.com/JohnTheKraken"
+  },
+  "games": [
+    {
+      "id": "project-black",
+      "title": "Project Black",
+      "subtitle": "Combat Testing Room",
+      "tagline": "Isometric 3D sci-fi ARPG built with TypeScript, Vite, and Three.js.",
+      "description": "Drop into a brutalist carbon-slate simulation arena as a Cyber-Runner armed with a 3-hit Mono-Edge blade, piercing Arc Rail, 360° Pulse Nova, and Phase Dash i-frames. Spawn articulated Chrome Skeletons on demand, tune full audio/graphics/gameplay QoL settings, and stress-test combat feel in real time.",
+      "version": "0.1.0",
+      "stage": "Prototype",
+      "genres": ["Action RPG", "3D", "Sci-Fi"],
+      "players": "Single-Player",
+      "engine": "Three.js 0.188 · Vite 8 · TypeScript",
+      "repository": {
+        "owner": "JohnTheKraken",
+        "repo": "project-black",
+        "branch": "feat/testing-room-arpg",
+        "url": "https://github.com/JohnTheKraken/project-black",
+        "localSiblingPath": "../project-black"
+      },
+      "launch": {
+        "bundledPath": "./games/project-black/index.html",
+        "buildMetadataPath": "./games/project-black/.launcher-build.json",
+        "devUrl": "http://localhost:5173",
+        "buildCommand": "npx vite build --base=./",
+        "distDir": "dist"
+      },
+      "artwork": {
+        "hero": "./art/project-black-hero.jpg",
+        "cover": "./art/project-black-cover.jpg",
+        "accentColor": "#e8c547"
+      },
+      "controls": [
+        { "keys": "WASD / Click", "action": "Move Operative" },
+        { "keys": "LMB", "action": "3-Hit Mono-Edge Slash" },
+        { "keys": "RMB", "action": "Piercing Arc Rail" },
+        { "keys": "Q", "action": "360° Pulse Nova" },
+        { "keys": "E", "action": "Phase Strike Lunge" },
+        { "keys": "Space", "action": "Phase Dash (i-frames)" },
+        { "keys": "1 / 2", "action": "Nano-Stim & Synapse Flasks" },
+        { "keys": "T / R", "action": "Spawn Skeleton / Reset Spawn" },
+        { "keys": "ESC", "action": "In-Game Settings & Pause" }
+      ],
+      "releaseNotes": [
+        {
+          "version": "0.1.0",
+          "date": "PR #2 · feat/testing-room-arpg",
+          "headline": "Cyberpunk Combat Testing Room, Chrome Skeleton AI & QoL Suite",
+          "highlights": [
+            "Open carbon-slate testing arena with tactical 5m/10m/14m range rings, Player Spawn Pad, and Hostile Simulation Pad.",
+            "Articulated Cyber-Runner & Chrome Skeleton 3D rigs with separation steering, telegraphed strike cones, hit-flash, knockback, and death shatter VFX.",
+            "Full 4-tab Settings modal (Audio, Graphics, Gameplay, Accessibility) persisted to localStorage with live combat DPS & FPS telemetry."
+          ]
+        },
+        {
+          "version": "0.0.1",
+          "date": "PR #1 · setup/ts-vite-three-scaffold",
+          "headline": "TypeScript, Vite, Three.js & Vitest Foundation",
+          "highlights": [
+            "Initial project scaffolding with strict TypeScript, Vite dev/build pipeline, Three.js scene foundation, and Vitest unit test suite."
+          ]
+        }
+      ]
+    }
+  ]
+}
