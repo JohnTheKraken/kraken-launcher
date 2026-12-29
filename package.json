@@ -1,23 +1,64 @@
 {
   "name": "kraken-launcher",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
   "type": "module",
+  "description": "Standalone desktop launcher for Kraken Games Studio",
+  "author": "Kraken Games Studio",
+  "main": "dist-electron/electron/main.js",
   "scripts": {
     "dev": "vite --host",
     "build": "tsc --noEmit && vite build",
+    "build:electron": "tsc -p tsconfig.electron.json && node -e \"import('node:fs').then(fs => fs.writeFileSync('dist-electron/package.json', JSON.stringify({type:'commonjs'})))\"",
+    "build:desktop": "npm run build && npm run build:electron",
+    "dist:win": "npm run build:desktop && electron-builder --win dir",
     "preview": "vite preview --host",
-    "typecheck": "tsc --noEmit",
+    "typecheck": "tsc --noEmit && tsc -p tsconfig.electron.json --noEmit",
     "test": "vitest run",
     "test:watch": "vitest",
     "sync:games": "node scripts/sync-games.mjs",
     "sync:games:local": "node scripts/sync-games.mjs --local-only",
     "release:pack": "node scripts/package-release.mjs"
   },
+  "dependencies": {
+    "adm-zip": "^0.5.16"
+  },
   "devDependencies": {
+    "@types/adm-zip": "^0.5.7",
     "@types/node": "^22.15.0",
+    "electron": "^41.1.0",
+    "electron-builder": "^26.8.1",
     "typescript": "^7.1.2",
     "vite": "^8.4.6",
     "vitest": "^5.1.2"
+  },
+  "build": {
+    "appId": "com.krakengamesstudio.launcher",
+    "productName": "KrakenLauncher",
+    "directories": {
+      "buildResources": "build",
+      "output": "release-desktop"
+    },
+    "files": [
+      "dist/**/*",
+      "!dist/games/**",
+      "dist-electron/**/*",
+      "games.manifest.json",
+      "build/icon.png",
+      "package.json"
+    ],
+    "win": {
+      "target": "dir",
+      "icon": "build/icon.ico",
+      "executableName": "KrakenLauncher"
+    },
+    "mac": {
+      "target": "dir",
+      "icon": "build/icon.png"
+    },
+    "linux": {
+      "target": "dir",
+      "icon": "build/icon.png"
+    }
   }
 }
