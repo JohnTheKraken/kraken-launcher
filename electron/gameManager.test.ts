@@ -84,27 +84,27 @@ describe('electron gameManager', () => {
       const discovered = buildAutoDiscoveredGameEntry(
         'JohnTheKraken',
         {
-          name: 'pinky-promise',
-          description: 'Third-person 3D survival horror RPG.',
-          html_url: 'https://github.com/JohnTheKraken/pinky-promise',
+          name: 'starlight-drifter',
+          description: 'Stylized orbital racing roguelite.',
+          html_url: 'https://github.com/JohnTheKraken/starlight-drifter',
           default_branch: 'main',
         },
         {
           version: '0.1.0',
-          notes: ['Initial horror prototype'],
-          download: 'https://github.com/JohnTheKraken/pinky-promise/releases/download/v0.1.0/PinkyPromise-Portable.zip',
+          notes: ['Initial racing prototype'],
+          download: 'https://github.com/JohnTheKraken/starlight-drifter/releases/download/v0.1.0/StarlightDrifter-Portable.zip',
         }
       );
 
       const merged = mergeManifests(LAUNCHER_MANIFEST, LAUNCHER_MANIFEST, undefined, [discovered]);
-      expect(merged.games.map((g) => g.id)).toContain('pinky-promise');
-      const pinky = merged.games.find((g) => g.id === 'pinky-promise')!;
-      expect(pinky.title).toBe('Pinky Promise');
-      expect(pinky.artwork.hero).toContain('/pinky-promise/releases/latest/download/pinky-promise.jpg');
+      expect(merged.games.map((g) => g.id)).toContain('starlight-drifter');
+      const starlight = merged.games.find((g) => g.id === 'starlight-drifter')!;
+      expect(starlight.title).toBe('Starlight Drifter');
+      expect(starlight.artwork.hero).toContain('/starlight-drifter/releases/latest/download/starlight-drifter.jpg');
 
       saveCachedCatalog(dirs.data, merged);
       const reloaded = loadCachedCatalog(dirs.data);
-      expect(reloaded?.games.map((g) => g.id)).toContain('pinky-promise');
+      expect(reloaded?.games.map((g) => g.id)).toContain('starlight-drifter');
     } finally {
       rmSync(tmp, { recursive: true, force: true });
     }
@@ -137,5 +137,23 @@ describe('electron gameManager', () => {
     } finally {
       rmSync(tmp, { recursive: true, force: true });
     }
+  });
+
+  it('auto-discovers pre-release studio repos without a GitHub Release yet', () => {
+    const entry = buildAutoDiscoveredGameEntry(
+      'JohnTheKraken',
+      {
+        name: 'new-game-proto',
+        description: 'Brand new prototype repo.',
+        html_url: 'https://github.com/JohnTheKraken/new-game-proto',
+        default_branch: 'main',
+      },
+      null,
+      '0.1.0'
+    );
+    expect(entry.id).toBe('new-game-proto');
+    expect(entry.title).toBe('New Game Proto');
+    expect(entry.stage).toBe('In Development');
+    expect(entry.artwork.cover).toBe('./art/kraken-logo.png');
   });
 });

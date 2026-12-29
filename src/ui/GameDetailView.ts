@@ -128,12 +128,16 @@ export class GameDetailView {
       primaryIcon = ICONS.play;
       primaryClass = 'bnet-play-btn is-playing';
       primaryDisabled = true;
-    } else if (isDesktop && activeMode === 'auto' && !isInstalled) {
-      primaryLabel = 'INSTALL';
-      primaryIcon = ICONS.download;
-    } else if (isDesktop && activeMode === 'bundled' && !isInstalled) {
-      primaryLabel = 'INSTALL';
-      primaryIcon = ICONS.download;
+    } else if (isDesktop && (activeMode === 'auto' || activeMode === 'bundled') && !isInstalled) {
+      if (desktopState && !desktopState.releaseAvailable) {
+        primaryLabel = 'NO RELEASE YET';
+        primaryIcon = ICONS.github;
+        primaryClass = 'bnet-play-btn is-busy';
+        primaryDisabled = true;
+      } else {
+        primaryLabel = 'INSTALL';
+        primaryIcon = ICONS.download;
+      }
     } else if (updateAvailable && (activeMode === 'auto' || activeMode === 'bundled')) {
       primaryLabel = `UPDATE v${desktopState?.latestVersion ?? ''}`;
       primaryIcon = ICONS.download;
@@ -171,7 +175,9 @@ export class GameDetailView {
                 ? `Installed · v${displayVersion} · Games/${game.id}`
                 : `Ready · ${webTarget.sourceLabel}`
               : isDesktop
-                ? 'Not installed · Click INSTALL to download from GitHub Releases'
+                ? desktopState && !desktopState.releaseAvailable
+                  ? `Detected on GitHub · Publish a release on ${game.repository.owner}/${game.repository.repo} to install`
+                  : `Ready to download · Click INSTALL to get v${desktopState?.latestVersion ?? displayVersion}`
                 : 'Local build not synced yet';
 
     const controlsHtml = game.controls

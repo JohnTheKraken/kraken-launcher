@@ -5,6 +5,7 @@ import {
   shell,
   type BrowserWindowConstructorOptions,
 } from 'electron';
+import { autoUpdater } from 'electron-updater';
 import { spawn } from 'node:child_process';
 import {
   appendFileSync,
@@ -39,6 +40,7 @@ import {
   type PortableDirs,
   type RemoteUpdateManifest,
   saveCachedCatalog,
+  seedBundledGames,
   type StagedLauncherUpdate,
   stageLauncherSelfUpdate,
   uninstallGameDir,
@@ -65,14 +67,31 @@ const MIME_TYPES: Record<string, string> = {
   '.wav': 'audio/wav',
 };
 
-const PERIODIC_CHECK_INTERVAL_MS = 3 * 60 * 1000;
-const FOCUS_CHECK_DEBOUNCE_MS = 60 * 1000;
+const PERIODIC_CHECK_INTERVAL_MS = 2 * 60 * 1000;
+const FOCUS_CHECK_DEBOUNCE_MS = 45 * 1000;
 
-function resolvePortableRoot(): string {
+function detectUpdateMode(): 'nsis' | 'portable' | 'dev' {
+  if (!app.isPackaged) {
+    return 'dev';
+  }
+  const exeDir = path.dirname(process.execPath);
+  const isPortable = existsSync(path.join(exeDir, '.portable'));
+  const hasAppUpdateYml = existsSync(path.join(process.resourcesPath, 'app-update.yml'));
+  if (!isPortable && hasAppUpdateYml && process.platform === 'win32') {
+    return 'nsis';
+  }
+  return 'portable';
+}
+
+function resolveStudioDataRoot(mode: 'nsis' | 'portable' | 'dev'): string {
   if (process.env.PORTABLE_EXECUTABLE_DIR) {
     return process.env.PORTABLE_EXECUTABLE_DIR;
   }
-  if (app.isPackaged) {
+  if (mode === 'nsis') {
+    const localAppData = process.env.LOCALAPPDATA || app.getPath('appData');
+    return path.join(localAppData, 'KrakenGamesStudio');
+  }
+  if (mode === 'portable') {
     return path.dirname(process.execPath);
   }
   return path.resolve(__dirname, '..', '..');
@@ -161,6 +180,7 @@ function startInternalAssetServer(distDir: string, gamesDir: string): Promise<nu
 }
 
 let mainWindow: BrowserWindow | null = null;
+let updateMode: 'nsis' | 'portable' | 'dev' = 'dev';
 let portableDirs!: PortableDirs;
 let localManifest!: LauncherManifest;
 let manifest!: LauncherManifest;
@@ -170,6 +190,7 @@ const remoteCache = new Map<string, RemoteUpdateManifest | null>();
 let launcherRemoteCache: RemoteUpdateManifest | null = null;
 let launcherUpdateState: LauncherUpdateInfo | null = null;
 let stagedLauncherUpdate: StagedLauncherUpdate | null = null;
+let nsisUpdateDownloaded = false;
 let launcherDownloadInFlight: Promise<void> | null = null;
 let checkUpdatesInFlight: Promise<{
   games: Record<string, DesktopGameState>;
@@ -191,7 +212,7 @@ function writeUpdaterLog(message: string): void {
 }
 
 function getLauncherVersion(): string {
-  return app.getVersion() || '0.5.0';
+  return app.getVersion() || '1.0.0';
 }
 
 function getAllGameStates(): Record<string, DesktopGameState> {
@@ -226,14 +247,96 @@ function broadcastLauncherUpdate(): void {
 }
 
 function setLauncherUpdatePatch(patch: Partial<LauncherUpdateInfo>): void {
-  if (!launcherUpdateState) {
-    return;
-  }
-  launcherUpdateState = { ...launcherUpdateState, ...patch };
+  const base: LauncherUpdateInfo = launcherUpdateState ?? {
+    currentVersion: getLauncherVersion(),
+    latestVersion: null,
+    updateAvailable: false,
+    downloadUrl: 'https://github.com/JohnTheKraken/kraken-launcher/releases/latest',
+    notes: [],
+    phase: 'idle',
+    percent: 0,
+    bytesPerSecond: 0,
+    errorMessage: null,
+  };
+  launcherUpdateState = { ...base, ...patch };
   broadcastLauncherUpdate();
 }
 
-function downloadAndStageLauncherUpdate(remote: RemoteUpdateManifest): Promise<void> {
+function configureNativeAutoUpdater(): void {
+  autoUpdater.autoDownload = true;
+  autoUpdater.autoInstallOnAppQuit = true;
+  autoUpdater.allowDowngrade = false;
+
+  autoUpdater.on('checking-for-update', () => {
+    writeUpdaterLog('[electron-updater] Checking GitHub Releases for launcher update...');
+  });
+
+  autoUpdater.on('update-available', (info) => {
+    writeUpdaterLog(`[electron-updater] Update available: v${info.version}`);
+    nsisUpdateDownloaded = false;
+    setLauncherUpdatePatch({
+      currentVersion: getLauncherVersion(),
+      latestVersion: info.version,
+      updateAvailable: true,
+      phase: 'downloading',
+      percent: 1,
+      bytesPerSecond: 0,
+      errorMessage: null,
+    });
+  });
+
+  autoUpdater.on('update-not-available', (info) => {
+    writeUpdaterLog(`[electron-updater] Launcher is up to date (v${info.version}).`);
+    if (!nsisUpdateDownloaded) {
+      setLauncherUpdatePatch({
+        currentVersion: getLauncherVersion(),
+        latestVersion: info.version,
+        updateAvailable: false,
+        phase: 'idle',
+        percent: 0,
+        bytesPerSecond: 0,
+        errorMessage: null,
+      });
+    }
+  });
+
+  autoUpdater.on('download-progress', (progress) => {
+    const pct = Math.min(99, Math.max(1, Math.round(progress.percent)));
+    setLauncherUpdatePatch({
+      updateAvailable: true,
+      phase: 'downloading',
+      percent: pct,
+      bytesPerSecond: Math.round(progress.bytesPerSecond),
+      errorMessage: null,
+    });
+  });
+
+  autoUpdater.on('update-downloaded', (info) => {
+    writeUpdaterLog(`[electron-updater] Update v${info.version} downloaded and ready to install.`);
+    nsisUpdateDownloaded = true;
+    setLauncherUpdatePatch({
+      currentVersion: getLauncherVersion(),
+      latestVersion: info.version,
+      updateAvailable: true,
+      phase: 'ready',
+      percent: 100,
+      bytesPerSecond: 0,
+      errorMessage: null,
+    });
+  });
+
+  autoUpdater.on('error', (err) => {
+    const message = err instanceof Error ? err.message : String(err);
+    writeUpdaterLog(`[electron-updater] ERROR: ${message}`);
+    setLauncherUpdatePatch({
+      phase: 'error',
+      bytesPerSecond: 0,
+      errorMessage: message,
+    });
+  });
+}
+
+function downloadAndStagePortableUpdate(remote: RemoteUpdateManifest): Promise<void> {
   if (launcherDownloadInFlight) {
     return launcherDownloadInFlight;
   }
@@ -255,7 +358,7 @@ function downloadAndStageLauncherUpdate(remote: RemoteUpdateManifest): Promise<v
 
   launcherDownloadInFlight = (async () => {
     try {
-      writeUpdaterLog(`Starting background download for Kraken Launcher v${version} from ${remote.download}`);
+      writeUpdaterLog(`[portable-updater] Downloading Kraken Launcher v${version} from ${remote.download}`);
       setLauncherUpdatePatch({
         phase: 'downloading',
         percent: 1,
@@ -271,12 +374,12 @@ function downloadAndStageLauncherUpdate(remote: RemoteUpdateManifest): Promise<v
         });
       });
 
-      writeUpdaterLog(`Download complete (${zipDest}). Staging asynchronously...`);
+      writeUpdaterLog(`[portable-updater] Download complete (${zipDest}). Staging asynchronously...`);
       setLauncherUpdatePatch({ phase: 'staging', percent: 97, bytesPerSecond: 0 });
 
       const staged = await stageLauncherSelfUpdate(zipDest, portableDirs, process.pid, version);
       stagedLauncherUpdate = staged;
-      writeUpdaterLog(`Staged Kraken Launcher v${version} cleanly in ${staged.stageDir}`);
+      writeUpdaterLog(`[portable-updater] Staged Kraken Launcher v${version} cleanly.`);
 
       setLauncherUpdatePatch({
         phase: 'ready',
@@ -286,7 +389,7 @@ function downloadAndStageLauncherUpdate(remote: RemoteUpdateManifest): Promise<v
       });
     } catch (err) {
       const message = err instanceof Error ? err.message : String(err);
-      writeUpdaterLog(`ERROR staging v${version}: ${message}`);
+      writeUpdaterLog(`[portable-updater] ERROR staging v${version}: ${message}`);
       setLauncherUpdatePatch({
         phase: 'error',
         percent: 0,
@@ -322,7 +425,7 @@ async function checkAllUpdates(): Promise<{
   checkUpdatesInFlight = (async () => {
     const previousIds = new Set(manifest.games.map((g) => g.id.toLowerCase()));
 
-    // 1. Fetch zero-delay remote catalog manifest AND auto-discover any newly released studio repos
+    // 1. Fetch zero-delay remote catalog manifest AND auto-discover ALL public studio repos
     const remoteCatalog = await fetchRemoteCatalogManifest('JohnTheKraken', 'kraken-launcher', 'main');
     const knownRepos = new Set<string>();
     for (const g of localManifest.games) {
@@ -349,7 +452,7 @@ async function checkAllUpdates(): Promise<{
       mainWindow.webContents.send('kraken:games-discovered', newlyAddedGameIds);
     }
 
-    // 2. Refresh latest release update.json for every studio game
+    // 2. Refresh latest release info for every studio game (supports update.json OR plain .zip releases)
     await Promise.all(
       manifest.games.map(async (game) => {
         const remote = await fetchRepoUpdateManifest(game.repository.owner, game.repository.repo);
@@ -359,65 +462,86 @@ async function checkAllUpdates(): Promise<{
       })
     );
 
-    // 3. Check for Kraken Launcher updates
-    const launcherRemote = await fetchRepoUpdateManifest('JohnTheKraken', 'kraken-launcher');
-    launcherRemoteCache = launcherRemote;
+    // 3. Check for Kraken Launcher updates (native electron-updater for NSIS, PowerShell fallback for portable)
     const currentVersion = getLauncherVersion();
-    const latestVersion = launcherRemote?.version ?? null;
-    const updateAvailable = Boolean(
-      latestVersion && compareSemver(latestVersion, currentVersion) > 0
-    );
+    if (updateMode === 'nsis') {
+      if (!nsisUpdateDownloaded) {
+        try {
+          await autoUpdater.checkForUpdates();
+        } catch (err) {
+          const msg = err instanceof Error ? err.message : String(err);
+          writeUpdaterLog(`[electron-updater] checkForUpdates failed: ${msg}`);
+        }
+      }
+      if (!launcherUpdateState) {
+        launcherUpdateState = {
+          currentVersion,
+          latestVersion: currentVersion,
+          updateAvailable: false,
+          downloadUrl: 'https://github.com/JohnTheKraken/kraken-launcher/releases/latest',
+          notes: [],
+          phase: 'idle',
+          percent: 0,
+          bytesPerSecond: 0,
+          errorMessage: null,
+        };
+      }
+    } else {
+      const launcherRemote = await fetchRepoUpdateManifest('JohnTheKraken', 'kraken-launcher');
+      launcherRemoteCache = launcherRemote;
+      const latestVersion = launcherRemote?.version ?? null;
+      const updateAvailable = Boolean(
+        latestVersion && compareSemver(latestVersion, currentVersion) > 0
+      );
 
-    if (!stagedLauncherUpdate) {
-      stagedLauncherUpdate = loadStagedLauncherUpdate(portableDirs);
-    }
+      if (!stagedLauncherUpdate) {
+        stagedLauncherUpdate = loadStagedLauncherUpdate(portableDirs);
+      }
 
-    const alreadyReady = Boolean(
-      updateAvailable &&
-        latestVersion &&
-        stagedLauncherUpdate &&
-        stagedLauncherUpdate.version === latestVersion &&
-        existsSync(path.join(stagedLauncherUpdate.stageDir, 'KrakenLauncher.exe'))
-    );
+      const alreadyReady = Boolean(
+        updateAvailable &&
+          latestVersion &&
+          stagedLauncherUpdate &&
+          stagedLauncherUpdate.version === latestVersion &&
+          existsSync(path.join(stagedLauncherUpdate.stageDir, 'KrakenLauncher.exe'))
+      );
 
-    const launcher: LauncherUpdateInfo = {
-      currentVersion,
-      latestVersion,
-      updateAvailable,
-      downloadUrl:
-        launcherRemote?.download ??
-        'https://github.com/JohnTheKraken/kraken-launcher/releases/latest',
-      notes: launcherRemote?.notes ?? [],
-      phase: !updateAvailable
-        ? 'idle'
-        : alreadyReady
-          ? 'ready'
-          : launcherDownloadInFlight
-            ? (launcherUpdateState?.phase ?? 'downloading')
-            : 'available',
-      percent: alreadyReady ? 100 : (launcherUpdateState?.percent ?? 0),
-      bytesPerSecond: launcherUpdateState?.bytesPerSecond ?? 0,
-      errorMessage: alreadyReady ? null : (launcherUpdateState?.errorMessage ?? null),
-    };
-    launcherUpdateState = launcher;
-    broadcastLauncherUpdate();
+      launcherUpdateState = {
+        currentVersion,
+        latestVersion,
+        updateAvailable,
+        downloadUrl:
+          launcherRemote?.download ??
+          'https://github.com/JohnTheKraken/kraken-launcher/releases/latest',
+        notes: launcherRemote?.notes ?? [],
+        phase: !updateAvailable
+          ? 'idle'
+          : alreadyReady
+            ? 'ready'
+            : launcherDownloadInFlight
+              ? (launcherUpdateState?.phase ?? 'downloading')
+              : 'available',
+        percent: alreadyReady ? 100 : (launcherUpdateState?.percent ?? 0),
+        bytesPerSecond: launcherUpdateState?.bytesPerSecond ?? 0,
+        errorMessage: alreadyReady ? null : (launcherUpdateState?.errorMessage ?? null),
+      };
+      broadcastLauncherUpdate();
 
-    // Battle.net-style background download: quietly stage the new launcher build so
-    // the user just clicks "Restart to Update" when ready.
-    if (
-      updateAvailable &&
-      !alreadyReady &&
-      launcherRemote?.download &&
-      process.platform === 'win32' &&
-      app.isPackaged
-    ) {
-      void downloadAndStageLauncherUpdate(launcherRemote);
+      if (
+        updateAvailable &&
+        !alreadyReady &&
+        launcherRemote?.download &&
+        process.platform === 'win32' &&
+        app.isPackaged
+      ) {
+        void downloadAndStagePortableUpdate(launcherRemote);
+      }
     }
 
     const games = getAllGameStates();
     broadcastGameStates();
     lastCheckCompletedAt = Date.now();
-    return { games, launcher, manifest, newlyAddedGameIds };
+    return { games, launcher: launcherUpdateState!, manifest, newlyAddedGameIds };
   })();
 
   try {
@@ -467,7 +591,6 @@ function createMainWindow(): void {
     mainWindow?.webContents.send('kraken:maximize-changed', false);
   });
 
-  // Automatically check for new games & updates when returning to the launcher after >60s
   mainWindow.on('focus', () => {
     if (Date.now() - lastCheckCompletedAt >= FOCUS_CHECK_DEBOUNCE_MS) {
       void checkAllUpdates();
@@ -569,6 +692,7 @@ function registerIpcHandlers(): void {
     platform: process.platform,
     launcherVersion: getLauncherVersion(),
     portableRoot: portableDirs.root,
+    updateMode,
     manifest,
   }));
 
@@ -579,12 +703,39 @@ function registerIpcHandlers(): void {
   ipcMain.handle('kraken:open-updater-log', async () => {
     const logPath = path.join(portableDirs.data, 'updater.log');
     if (!existsSync(logPath)) {
-      writeFileSync(logPath, 'Kraken Launcher updater log initialized.\n', 'utf8');
+      writeFileSync(logPath, `Kraken Launcher v${getLauncherVersion()} (${updateMode}) log initialized.\n`, 'utf8');
     }
     await shell.openPath(logPath);
   });
 
   ipcMain.handle('kraken:update-launcher', async () => {
+    // 1. Native NSIS + electron-updater path (primary Battle.net-grade flow)
+    if (updateMode === 'nsis') {
+      if (nsisUpdateDownloaded) {
+        writeUpdaterLog('[electron-updater] User clicked Restart to Update — calling quitAndInstall(false, true)');
+        setLauncherUpdatePatch({ phase: 'restarting', percent: 100 });
+        for (const win of activeGameWindows.values()) {
+          if (!win.isDestroyed()) {
+            win.close();
+          }
+        }
+        setImmediate(() => {
+          autoUpdater.quitAndInstall(false, true);
+        });
+        return;
+      }
+
+      try {
+        await autoUpdater.checkForUpdates();
+      } catch (err) {
+        const message = err instanceof Error ? err.message : String(err);
+        writeUpdaterLog(`[electron-updater] Manual update trigger failed: ${message}`);
+        setLauncherUpdatePatch({ phase: 'error', errorMessage: message });
+      }
+      return;
+    }
+
+    // 2. Portable ZIP fallback path
     const remote =
       launcherRemoteCache ?? (await fetchRepoUpdateManifest('JohnTheKraken', 'kraken-launcher'));
     if (!remote?.download) {
@@ -592,7 +743,6 @@ function registerIpcHandlers(): void {
       return;
     }
 
-    // Only run in-place binary replacement in packaged Windows builds
     if (process.platform !== 'win32' || !app.isPackaged) {
       await shell.openExternal(remote.download);
       return;
@@ -602,18 +752,15 @@ function registerIpcHandlers(): void {
       stagedLauncherUpdate = loadStagedLauncherUpdate(portableDirs);
     }
 
-    // If not yet downloaded & staged for the latest version, stage now and flip to "Restart to Update"
     if (
       !stagedLauncherUpdate ||
       stagedLauncherUpdate.version !== remote.version ||
       !existsSync(path.join(stagedLauncherUpdate.stageDir, 'KrakenLauncher.exe'))
     ) {
-      await downloadAndStageLauncherUpdate(remote);
+      await downloadAndStagePortableUpdate(remote);
       return;
     }
 
-    // Regenerate the PowerShell script with the CURRENT process.pid right before launching
-    // so it always tracks this exact instance (even if staged in an earlier session).
     const freshScript = buildWindowsUpdaterScript(
       stagedLauncherUpdate.stageDir,
       portableDirs,
@@ -623,7 +770,7 @@ function registerIpcHandlers(): void {
     writeFileSync(stagedLauncherUpdate.scriptPath, freshScript, 'utf8');
 
     writeUpdaterLog(
-      `Launching PowerShell handoff script (${stagedLauncherUpdate.scriptPath}) for v${stagedLauncherUpdate.version} and quitting PID ${process.pid}`
+      `[portable-updater] Launching PowerShell script for v${stagedLauncherUpdate.version} and quitting PID ${process.pid}`
     );
     setLauncherUpdatePatch({ phase: 'restarting', percent: 100 });
 
@@ -671,7 +818,7 @@ function registerIpcHandlers(): void {
     const downloadUrl = remote?.download;
     if (!downloadUrl) {
       throw new Error(
-        `No downloadable GitHub Release manifest (update.json) was found for ${game.title} (${game.repository.owner}/${game.repository.repo}).`
+        `No GitHub Release ZIP is published yet for ${game.title} (${game.repository.owner}/${game.repository.repo}).`
       );
     }
     const version = remote.version ?? game.version;
@@ -782,16 +929,32 @@ if (!gotSingleInstanceLock) {
     }
   });
 
-  // Keep Electron's userData inside portable Data/ folder (matching Lirik's portable layout)
-  const earlyRoot = resolvePortableRoot();
-  portableDirs = ensurePortableDirs(earlyRoot);
+  updateMode = detectUpdateMode();
+  const dataRoot = resolveStudioDataRoot(updateMode);
+  portableDirs = ensurePortableDirs(dataRoot);
   app.setPath('userData', path.join(portableDirs.data, 'electron'));
 
   void app.whenReady().then(async () => {
+    writeUpdaterLog(`Booting Kraken Launcher v${getLauncherVersion()} in ${updateMode} mode (data root: ${portableDirs.root})`);
+
+    // Seed any pre-bundled studio games (NSIS installer stores them in resources/bundled-games)
+    if (app.isPackaged) {
+      const bundledDir = path.join(process.resourcesPath, 'bundled-games');
+      const seeded = seedBundledGames(bundledDir, portableDirs.games);
+      if (seeded.length > 0) {
+        writeUpdaterLog(`Seeded pre-bundled game(s): ${seeded.join(', ')}`);
+      }
+    }
+
     localManifest = loadManifest();
     const cachedCatalog = loadCachedCatalog(portableDirs.data);
     manifest = mergeManifests(localManifest, cachedCatalog, resolveDistDir());
-    stagedLauncherUpdate = loadStagedLauncherUpdate(portableDirs);
+
+    if (updateMode === 'nsis') {
+      configureNativeAutoUpdater();
+    } else {
+      stagedLauncherUpdate = loadStagedLauncherUpdate(portableDirs);
+    }
 
     internalPort = await startInternalAssetServer(resolveDistDir(), portableDirs.games);
     registerIpcHandlers();

@@ -1,0 +1,104 @@
+name: Reusable Studio Game Release
+
+on:
+  workflow_call:
+    inputs:
+      game_id:
+        description: 'Kebab-case game ID matching repo name (e.g. pinky-promise)'
+        required: true
+        type: string
+      game_title:
+        description: 'Display name of the game (e.g. Pinky Promise)'
+        required: true
+        type: string
+      zip_name:
+        description: 'Portable ZIP filename (e.g. PinkyPromise-Portable.zip)'
+        required: true
+        type: string
+      tag:
+        description: 'Release tag (defaults to github.ref_name when pushed as v*)'
+        required: false
+        type: string
+        default: ''
+      hero_image:
+        description: 'Optional hero artwork path inside repo (e.g. pinky.png)'
+        required: false
+        type: string
+        default: ''
+
+permissions:
+  contents: write
+
+jobs:
+  build-and-release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install and build web game bundle
+        run: |
+          npm ci
+          npm run typecheck || true
+          npx vite build --base=./
+
+      - name: Package portable ZIP and update.json
+        env:
+          RELEASE_TAG: ${{ inputs.tag != '' && inputs.tag || github.ref_name }}
+          GAME_ID: ${{ inputs.game_id }}
+          GAME_TITLE: ${{ inputs.game_title }}
+          ZIP_NAME: ${{ inputs.zip_name }}
+          HERO_IMAGE: ${{ inputs.hero_image }}
+        run: |
+          mkdir -p release/_stage/Game
+          cp -r dist/* release/_stage/Game/
+          (cd release/_stage && zip -rq "../${ZIP_NAME}" .)
+
+          VERSION="${RELEASE_TAG#v}"
+          SIZE=$(stat -c%s "release/${ZIP_NAME}")
+          HASH=$(sha1sum "release/${ZIP_NAME}" | awk '{print $1}')
+          DATE=$(date -u +"%Y-%m-%dT%H:%M:%SZ")
+          REPO="${GITHUB_REPOSITORY}"
+
+          if [ -n "$HERO_IMAGE" ] && [ -f "$HERO_IMAGE" ]; then
+            EXT="${HERO_IMAGE##*.}"
+            cp "$HERO_IMAGE" "release/${GAME_ID}.${EXT}"
+          fi
+
+          cat <<EOF > release/update.json
+          {
+            "format": 1,
+            "id": "${GAME_ID}",
+            "name": "${GAME_TITLE}",
+            "version": "${VERSION}",
+            "date": "${DATE}",
+            "size": ${SIZE},
+            "notes": [
+              "Latest ${GAME_TITLE} build from Kraken Games Studio"
+            ],
+            "download": "https://github.com/${REPO}/releases/download/${RELEASE_TAG}/${ZIP_NAME}",
+            "hash": "${HASH}"
+          }
+          EOF
+
+      - name: Publish GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RELEASE_TAG: ${{ inputs.tag != '' && inputs.tag || github.ref_name }}
+          GAME_TITLE: ${{ inputs.game_title }}
+        run: |
+          VERSION="${RELEASE_TAG#v}"
+          rm -rf release/_stage
+          ASSETS=(release/*)
+          if gh release view "$RELEASE_TAG" >/dev/null 2>&1; then
+            gh release upload "$RELEASE_TAG" "${ASSETS[@]}" --clobber
+          else
+            gh release create "$RELEASE_TAG" \
+              --title "${GAME_TITLE} ${VERSION}" \
+              --notes "Automated Kraken Games Studio release for **${GAME_TITLE} v${VERSION}**." \
+              "${ASSETS[@]}"
+          fi
