@@ -238,6 +238,23 @@ a {
   background: rgba(56, 189, 248, 0.24);
 }
 
+.bnet-update-chip:disabled {
+  opacity: 0.85;
+  cursor: default;
+}
+
+.bnet-update-chip.is-ready {
+  border-color: rgba(74, 222, 128, 0.55);
+  background: rgba(34, 197, 94, 0.22);
+  color: #86efac;
+  box-shadow: 0 0 12px rgba(34, 197, 94, 0.28);
+}
+
+.bnet-update-chip.is-ready:hover {
+  background: rgba(34, 197, 94, 0.34);
+  color: #dcfce7;
+}
+
 .bnet-chrome-btn {
   display: inline-flex;
   align-items: center;

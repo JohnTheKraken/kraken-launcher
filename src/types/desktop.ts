@@ -31,12 +31,24 @@ export interface GameSessionEndedEvent {
   elapsedSeconds: number;
 }
 
+export type LauncherUpdatePhase =
+  | 'idle'
+  | 'available'
+  | 'downloading'
+  | 'staging'
+  | 'ready'
+  | 'restarting'
+  | 'error';
+
 export interface LauncherUpdateInfo {
   currentVersion: string;
   latestVersion: string | null;
   updateAvailable: boolean;
   downloadUrl: string;
   notes: string[];
+  phase?: LauncherUpdatePhase;
+  percent?: number;
+  errorMessage?: string | null;
 }
 
 export interface DesktopBootInfo {
@@ -78,6 +90,7 @@ export interface KrakenDesktopApi {
   onGameSessionEnded: (cb: (event: GameSessionEndedEvent) => void) => () => void;
   onGameStateChanged: (cb: (states: Record<string, DesktopGameState>) => void) => () => void;
   onManifestUpdated: (cb: (manifest: LauncherManifest) => void) => () => void;
+  onLauncherUpdateChanged: (cb: (info: LauncherUpdateInfo) => void) => () => void;
 }
 
 declare global {

@@ -152,10 +152,13 @@ let internalPort = 0;
 
 const remoteCache = new Map<string, RemoteUpdateManifest | null>();
 let launcherRemoteCache: RemoteUpdateManifest | null = null;
+let launcherUpdateState: LauncherUpdateInfo | null = null;
+let stagedLauncherUpdate: { version: string; scriptPath: string } | null = null;
+let launcherDownloadInFlight: Promise<void> | null = null;
 const activeGameWindows = new Map<string, BrowserWindow>();
 
 function getLauncherVersion(): string {
-  return app.getVersion() || '0.4.0';
+  return app.getVersion() || '0.4.1';
 }
 
 function getAllGameStates(): Record<string, DesktopGameState> {
@@ -181,6 +184,57 @@ function broadcastManifest(): void {
   if (mainWindow && !mainWindow.isDestroyed()) {
     mainWindow.webContents.send('kraken:manifest-updated', manifest);
   }
+}
+
+function broadcastLauncherUpdate(): void {
+  if (launcherUpdateState && mainWindow && !mainWindow.isDestroyed()) {
+    mainWindow.webContents.send('kraken:launcher-update-changed', launcherUpdateState);
+  }
+}
+
+function setLauncherUpdatePatch(patch: Partial<LauncherUpdateInfo>): void {
+  if (!launcherUpdateState) {
+    return;
+  }
+  launcherUpdateState = { ...launcherUpdateState, ...patch };
+  broadcastLauncherUpdate();
+}
+
+function downloadAndStageLauncherUpdate(remote: RemoteUpdateManifest): Promise<void> {
+  if (launcherDownloadInFlight) {
+    return launcherDownloadInFlight;
+  }
+  if (!remote.download || process.platform !== 'win32' || !app.isPackaged) {
+    return Promise.resolve();
+  }
+  const version = remote.version || 'latest';
+  if (stagedLauncherUpdate?.version === version && existsSync(stagedLauncherUpdate.scriptPath)) {
+    setLauncherUpdatePatch({ phase: 'ready', percent: 100, errorMessage: null });
+    return Promise.resolve();
+  }
+
+  const zipDest = path.join(portableDirs.builds, `KrakenLauncher-Windows-v${version}.zip`);
+
+  launcherDownloadInFlight = (async () => {
+    try {
+      setLauncherUpdatePatch({ phase: 'downloading', percent: 1, errorMessage: null });
+      await downloadFileWithProgress(remote.download!, zipDest, '__launcher__', (ev) => {
+        setLauncherUpdatePatch({ phase: 'downloading', percent: ev.percent });
+      });
+
+      setLauncherUpdatePatch({ phase: 'staging', percent: 97 });
+      const { scriptPath } = stageLauncherSelfUpdate(zipDest, portableDirs, process.pid);
+      stagedLauncherUpdate = { version, scriptPath };
+      setLauncherUpdatePatch({ phase: 'ready', percent: 100, errorMessage: null });
+    } catch (err) {
+      const message = err instanceof Error ? err.message : String(err);
+      setLauncherUpdatePatch({ phase: 'error', percent: 0, errorMessage: message });
+    } finally {
+      launcherDownloadInFlight = null;
+    }
+  })();
+
+  return launcherDownloadInFlight;
 }
 
 function findGame(gameId: string): GameManifestEntry {
@@ -218,6 +272,13 @@ async function checkAllUpdates(): Promise<{
     latestVersion && compareSemver(latestVersion, currentVersion) > 0
   );
 
+  const alreadyReady = Boolean(
+    updateAvailable &&
+      latestVersion &&
+      stagedLauncherUpdate?.version === latestVersion &&
+      existsSync(stagedLauncherUpdate.scriptPath)
+  );
+
   const launcher: LauncherUpdateInfo = {
     currentVersion,
     latestVersion,
@@ -226,7 +287,24 @@ async function checkAllUpdates(): Promise<{
       launcherRemote?.download ??
       'https://github.com/JohnTheKraken/kraken-launcher/releases/latest',
     notes: launcherRemote?.notes ?? [],
+    phase: !updateAvailable
+      ? 'idle'
+      : alreadyReady
+        ? 'ready'
+        : launcherDownloadInFlight
+          ? (launcherUpdateState?.phase ?? 'downloading')
+          : 'available',
+    percent: alreadyReady ? 100 : (launcherUpdateState?.percent ?? 0),
+    errorMessage: null,
   };
+  launcherUpdateState = launcher;
+  broadcastLauncherUpdate();
+
+  // Battle.net-style background download: quietly stage the new launcher build so
+  // the user just clicks "Restart to Update" when ready.
+  if (updateAvailable && !alreadyReady && launcherRemote?.download && process.platform === 'win32' && app.isPackaged) {
+    void downloadAndStageLauncherUpdate(launcherRemote);
+  }
 
   const games = getAllGameStates();
   broadcastGameStates();
@@ -389,74 +467,31 @@ function registerIpcHandlers(): void {
       return;
     }
 
-    const version = remote.version || 'latest';
-    const zipDest = path.join(portableDirs.builds, `KrakenLauncher-Windows-v${version}.zip`);
-
-    try {
-      emitProgress({
-        gameId: '__launcher__',
-        phase: 'downloading',
-        percent: 2,
-        downloadedBytes: 0,
-        totalBytes: remote.size ?? 0,
-        bytesPerSecond: 0,
-        message: `Downloading Kraken Launcher v${version}...`,
-      });
-
-      await downloadFileWithProgress(remote.download, zipDest, '__launcher__', emitProgress);
-
-      emitProgress({
-        gameId: '__launcher__',
-        phase: 'extracting',
-        percent: 96,
-        downloadedBytes: remote.size ?? 0,
-        totalBytes: remote.size ?? 0,
-        bytesPerSecond: 0,
-        message: `Staging Kraken Launcher v${version}...`,
-      });
-
-      const { scriptPath } = stageLauncherSelfUpdate(zipDest, portableDirs, process.pid);
-
-      emitProgress({
-        gameId: '__launcher__',
-        phase: 'complete',
-        percent: 100,
-        downloadedBytes: remote.size ?? 0,
-        totalBytes: remote.size ?? 0,
-        bytesPerSecond: 0,
-        message: `Restarting into Kraken Launcher v${version}...`,
-      });
-
-      // Close any running game windows so files aren't locked during handoff
-      for (const win of activeGameWindows.values()) {
-        if (!win.isDestroyed()) {
-          win.close();
-        }
-      }
-
-      const child = spawn('cmd.exe', ['/c', scriptPath], {
-        detached: true,
-        stdio: 'ignore',
-        windowsHide: true,
-      });
-      child.unref();
-
-      setTimeout(() => {
-        app.quit();
-      }, 250);
-    } catch (err) {
-      const message = err instanceof Error ? err.message : String(err);
-      emitProgress({
-        gameId: '__launcher__',
-        phase: 'error',
-        percent: 0,
-        downloadedBytes: 0,
-        totalBytes: 0,
-        bytesPerSecond: 0,
-        message,
-      });
-      throw err;
+    // If not yet downloaded & staged, download now and flip button to "Restart to Update"
+    if (!stagedLauncherUpdate || !existsSync(stagedLauncherUpdate.scriptPath)) {
+      await downloadAndStageLauncherUpdate(remote);
+      return;
     }
+
+    // Staged update is ready — user clicked "Restart to Update"!
+    setLauncherUpdatePatch({ phase: 'restarting', percent: 100 });
+
+    for (const win of activeGameWindows.values()) {
+      if (!win.isDestroyed()) {
+        win.close();
+      }
+    }
+
+    const child = spawn('cmd.exe', ['/c', stagedLauncherUpdate.scriptPath], {
+      detached: true,
+      stdio: 'ignore',
+      windowsHide: true,
+    });
+    child.unref();
+
+    setTimeout(() => {
+      app.quit();
+    }, 200);
   });
 
   ipcMain.handle('kraken:install-or-update', async (_event, gameId: string) => {

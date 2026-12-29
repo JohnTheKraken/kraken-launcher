@@ -65,6 +65,11 @@ const api: KrakenDesktopApi = {
     ipcRenderer.on('kraken:manifest-updated', handler);
     return () => ipcRenderer.removeListener('kraken:manifest-updated', handler);
   },
+  onLauncherUpdateChanged: (cb) => {
+    const handler = (_event: Electron.IpcRendererEvent, data: LauncherUpdateInfo) => cb(data);
+    ipcRenderer.on('kraken:launcher-update-changed', handler);
+    return () => ipcRenderer.removeListener('kraken:launcher-update-changed', handler);
+  },
 };
 
 contextBridge.exposeInMainWorld('krakenDesktop', api);

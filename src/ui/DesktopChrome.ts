@@ -135,25 +135,36 @@ export class DesktopChrome {
           ${
             props.launcherUpdate?.updateAvailable
               ? (() => {
-                  const prog = props.launcherUpdateProgress;
-                  const busy = prog && (prog.phase === 'downloading' || prog.phase === 'extracting');
+                  const info = props.launcherUpdate;
+                  const phase = info.phase ?? 'available';
+                  const pct = info.percent ?? props.launcherUpdateProgress?.percent ?? 0;
+                  const busy = phase === 'downloading' || phase === 'staging' || phase === 'restarting';
+                  const ready = phase === 'ready';
+                  const ver = info.latestVersion ?? '';
                   const label =
-                    prog?.phase === 'downloading'
-                      ? `Updating… ${prog.percent}%`
-                      : prog?.phase === 'extracting'
-                        ? 'Installing update…'
-                        : prog?.phase === 'complete'
-                          ? 'Restarting…'
-                          : `Update to v${props.launcherUpdate.latestVersion ?? ''}`;
+                    phase === 'downloading'
+                      ? `Downloading v${ver}… ${pct}%`
+                      : phase === 'staging'
+                        ? `Preparing v${ver}…`
+                        : phase === 'ready'
+                          ? `Restart to Update (v${ver})`
+                          : phase === 'restarting'
+                            ? 'Restarting…'
+                            : phase === 'error'
+                              ? `Retry Update v${ver}`
+                              : `Update to v${ver}`;
+                  const title = ready
+                    ? `Kraken Launcher v${ver} is downloaded and ready. Click to restart and apply update.`
+                    : `Download & install Kraken Launcher v${ver} inside the launcher`;
                   return `
                     <button
                       type="button"
                       id="btn-launcher-update"
-                      class="bnet-update-chip"
-                      title="Download & install Kraken Launcher v${escapeHtml(props.launcherUpdate.latestVersion ?? '')} automatically"
+                      class="bnet-update-chip ${ready ? 'is-ready' : ''}"
+                      title="${escapeHtml(title)}"
                       ${busy ? 'disabled' : ''}
                     >
-                      ${ICONS.download}
+                      ${ready ? ICONS.refresh : ICONS.download}
                       <span>${escapeHtml(label)}</span>
                     </button>
                   `;

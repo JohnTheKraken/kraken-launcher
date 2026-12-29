@@ -64,7 +64,7 @@ let games = getGames(activeManifest);
 let activeTab: ActiveNavTab = 'game';
 let selectedGameId = games[0]?.id ?? '';
 let searchQuery = '';
-let launcherVersion = '0.4.0';
+let launcherVersion = '0.4.1';
 let isMaximized = false;
 let settings: LauncherSettings = loadLauncherSettings();
 let playStats: Record<string, GamePlayStats> = loadAllPlayStats();
@@ -460,6 +460,11 @@ if (desktop) {
 
   desktop.onManifestUpdated((nextManifest) => {
     applyManifest(nextManifest);
+    render();
+  });
+
+  desktop.onLauncherUpdateChanged((nextInfo) => {
+    launcherUpdate = nextInfo;
     render();
   });
 
