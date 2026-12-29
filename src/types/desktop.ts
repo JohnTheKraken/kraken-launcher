@@ -1,3 +1,5 @@
+import type { LauncherManifest } from './launcher';
+
 export interface DesktopGameState {
   gameId: string;
   installed: boolean;
@@ -41,6 +43,7 @@ export interface DesktopBootInfo {
   platform: string;
   launcherVersion: string;
   portableRoot: string;
+  manifest: LauncherManifest;
 }
 
 export interface KrakenDesktopApi {
@@ -58,7 +61,9 @@ export interface KrakenDesktopApi {
   checkUpdates: () => Promise<{
     games: Record<string, DesktopGameState>;
     launcher: LauncherUpdateInfo;
+    manifest: LauncherManifest;
   }>;
+  updateLauncher: () => Promise<void>;
   installOrUpdateGame: (gameId: string) => Promise<DesktopGameState>;
   uninstallGame: (gameId: string) => Promise<DesktopGameState>;
   openGameFolder: (gameId: string) => Promise<void>;
@@ -72,6 +77,7 @@ export interface KrakenDesktopApi {
   onDownloadProgress: (cb: (event: DownloadProgressEvent) => void) => () => void;
   onGameSessionEnded: (cb: (event: GameSessionEndedEvent) => void) => () => void;
   onGameStateChanged: (cb: (states: Record<string, DesktopGameState>) => void) => () => void;
+  onManifestUpdated: (cb: (manifest: LauncherManifest) => void) => () => void;
 }
 
 declare global {

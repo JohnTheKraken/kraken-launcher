@@ -80,20 +80,24 @@ jobs:
           }
           Copy-Item -Force "runtime/How to play.md" "$unpacked/How to play.md"
 
+          $version = $env:RELEASE_TAG -replace '^v', ''
           New-Item -ItemType Directory -Force -Path "release" | Out-Null
           $zipPath = (Resolve-Path "release").Path + "\KrakenLauncher-Windows.zip"
+          $versionedZipName = "KrakenLauncher-Windows-v$version.zip"
+          $versionedZipPath = (Resolve-Path "release").Path + "\$versionedZipName"
           if (Test-Path $zipPath) { Remove-Item -Force $zipPath }
+          if (Test-Path $versionedZipPath) { Remove-Item -Force $versionedZipPath }
 
           Push-Location $unpacked
           7z a -tzip -mx=5 $zipPath * | Out-Null
           Pop-Location
+          Copy-Item -Force $zipPath $versionedZipPath
 
           Copy-Item -Force "public/art/project-black-hero.jpg" "release/project-black.jpg"
           Copy-Item -Force "public/art/encore-hero.jpg" "release/encore.jpg"
 
-          $version = $env:RELEASE_TAG -replace '^v', ''
-          $zipSize = (Get-Item $zipPath).Length
-          $zipHash = (Get-FileHash -Algorithm SHA1 $zipPath).Hash.ToLower()
+          $zipSize = (Get-Item $versionedZipPath).Length
+          $zipHash = (Get-FileHash -Algorithm SHA1 $versionedZipPath).Hash.ToLower()
           $nowIso = (Get-Date).ToUniversalTime().ToString("yyyy-MM-ddTHH:mm:ssZ")
 
           $updateJson = @{
@@ -105,11 +109,11 @@ jobs:
             date = $nowIso
             size = $zipSize
             notes = @(
-              "Added ENCORE (Disco-Synth Rhythm Survivors) — pre-installed in Games/encore with live 8-instrument procedural Web Audio soundtrack",
-              "Project Black comes pre-installed in Games/project-black and launches in its own native 3D game window",
-              "In-launcher Install, Update, Uninstall, and Show in Explorer backed by GitHub Releases"
+              "One-click in-place Launcher Self-Updater — downloads, swaps files while preserving Data/ & Games/, and restarts automatically",
+              "Live Studio Catalog Sync — newly added Kraken Games Studio titles appear automatically on refresh",
+              "Includes ENCORE (Disco-Synth Rhythm Survivors) pre-installed in Games/encore alongside Project Black"
             )
-            download = "https://github.com/JohnTheKraken/kraken-launcher/releases/download/$($env:RELEASE_TAG)/KrakenLauncher-Windows.zip"
+            download = "https://github.com/JohnTheKraken/kraken-launcher/releases/download/$($env:RELEASE_TAG)/$versionedZipName"
             hash = $zipHash
           } | ConvertTo-Json -Depth 4
           Set-Content -Path "release/update.json" -Value $updateJson -Encoding UTF8
@@ -137,11 +141,12 @@ jobs:
           RELEASE_TAG: ${{ github.event_name == 'workflow_dispatch' && inputs.tag || github.ref_name }}
         run: |
           $version = $env:RELEASE_TAG -replace '^v', ''
+          $versionedZip = "release/KrakenLauncher-Windows-v$version.zip"
           $notes = @(
-            '- Standalone Battle.net-inspired Windows desktop launcher (`KrakenLauncher.exe`) — no browser tab or Node.js required',
+            '- **In-Place Self-Updater**: click **Update to vX.Y.Z** inside Kraken Launcher to download, apply, and restart automatically',
+            '- **Live Studio Game Catalog**: future studio games appear automatically when you refresh without reinstalling the launcher',
             '- **NEW — ENCORE**: Disco-Synth Rhythm Survivors roguelite pre-installed in `Games/encore`',
             '- **Project Black**: pre-installed in `Games/project-black` and launches in its own dedicated native 3D game window',
-            '- One-click **Install**, **Update**, **Uninstall**, and **Show in Explorer** powered by GitHub Releases',
             '- Everything stays inside your unpacked folder: `Games/`, `Data/`, and `BUILDS/`'
           ) -join "`n"
 
@@ -153,6 +158,7 @@ jobs:
 
           if ($exists) {
             gh release upload $env:RELEASE_TAG `
+              $versionedZip `
               release/KrakenLauncher-Windows.zip `
               release/update.json `
               release/games-online.json `
@@ -163,6 +169,7 @@ jobs:
             gh release create $env:RELEASE_TAG `
               --title "Kraken Launcher $version" `
               --notes $notes `
+              $versionedZip `
               release/KrakenLauncher-Windows.zip `
               release/update.json `
               release/games-online.json `

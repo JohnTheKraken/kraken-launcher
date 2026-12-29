@@ -59,11 +59,12 @@ const addGameModalRoot = document.getElementById('add-game-modal-root')!;
 const desktop = window.krakenDesktop;
 const isDesktop = Boolean(desktop?.isDesktop);
 
-const games = getGames();
+let activeManifest = LAUNCHER_MANIFEST;
+let games = getGames(activeManifest);
 let activeTab: ActiveNavTab = 'game';
 let selectedGameId = games[0]?.id ?? '';
 let searchQuery = '';
-let launcherVersion = '0.3.0';
+let launcherVersion = '0.4.0';
 let isMaximized = false;
 let settings: LauncherSettings = loadLauncherSettings();
 let playStats: Record<string, GamePlayStats> = loadAllPlayStats();
@@ -71,8 +72,17 @@ let statuses: Record<string, GameRuntimeStatus> = {};
 let desktopStates: Record<string, DesktopGameState> = {};
 let downloadProgressByGame: Record<string, DownloadProgressEvent | null> = {};
 let launcherUpdate: LauncherUpdateInfo | null = null;
+let launcherUpdateProgress: DownloadProgressEvent | null = null;
 let isProbing = !isDesktop;
 let isCheckingUpdates = false;
+
+const applyManifest = (next: typeof LAUNCHER_MANIFEST): void => {
+  activeManifest = next;
+  games = getGames(activeManifest);
+  if (!getGameById(selectedGameId, activeManifest) && games[0]) {
+    selectedGameId = games[0].id;
+  }
+};
 
 const openExternal = (url: string): void => {
   if (desktop) {
@@ -166,6 +176,9 @@ const refreshChecks = async (specificGameId?: string): Promise<void> => {
     render();
     try {
       const result = await desktop.checkUpdates();
+      if (result.manifest) {
+        applyManifest(result.manifest);
+      }
       desktopStates = result.games;
       launcherUpdate = result.launcher;
     } finally {
@@ -198,6 +211,22 @@ const refreshChecks = async (specificGameId?: string): Promise<void> => {
   render();
 };
 
+const handleLauncherSelfUpdate = async (): Promise<void> => {
+  if (!desktop) {
+    if (launcherUpdate?.downloadUrl) {
+      openExternal(launcherUpdate.downloadUrl);
+    }
+    return;
+  }
+  try {
+    await desktop.updateLauncher();
+  } catch {
+    if (launcherUpdate?.downloadUrl) {
+      openExternal(launcherUpdate.downloadUrl);
+    }
+  }
+};
+
 const chrome = new DesktopChrome(chromeRoot, {
   onSelectTab: (tab) => {
     activeTab = tab;
@@ -210,6 +239,9 @@ const chrome = new DesktopChrome(chromeRoot, {
   },
   onCheckUpdates: () => {
     void refreshChecks();
+  },
+  onUpdateLauncher: () => {
+    void handleLauncherSelfUpdate();
   },
   onOpenSettings: () => {
     settingsModal.open(games, settings);
@@ -315,8 +347,8 @@ const patchNotesView = new PatchNotesView(contentRoot);
 
 function render(): void {
   chrome.render({
-    studioName: LAUNCHER_MANIFEST.studio.name,
-    studioGithubUrl: LAUNCHER_MANIFEST.studio.githubUrl,
+    studioName: activeManifest.studio.name,
+    studioGithubUrl: activeManifest.studio.githubUrl,
     launcherVersion,
     isDesktop,
     isMaximized,
@@ -327,6 +359,7 @@ function render(): void {
     desktopStates,
     settings,
     launcherUpdate,
+    launcherUpdateProgress,
     isCheckingUpdates,
   });
 
@@ -348,7 +381,7 @@ function render(): void {
     return;
   }
 
-  const activeGame = getGameById(selectedGameId) ?? games[0];
+  const activeGame = getGameById(selectedGameId, activeManifest) ?? games[0];
   if (activeGame) {
     detailView.render({
       game: activeGame,
@@ -407,7 +440,11 @@ if (desktop) {
   });
 
   desktop.onDownloadProgress((event) => {
-    downloadProgressByGame = { ...downloadProgressByGame, [event.gameId]: event };
+    if (event.gameId === '__launcher__') {
+      launcherUpdateProgress = event.phase === 'error' ? null : event;
+    } else {
+      downloadProgressByGame = { ...downloadProgressByGame, [event.gameId]: event };
+    }
     render();
   });
 
@@ -421,12 +458,20 @@ if (desktop) {
     render();
   });
 
+  desktop.onManifestUpdated((nextManifest) => {
+    applyManifest(nextManifest);
+    render();
+  });
+
   void Promise.all([
     desktop.getBootInfo(),
     desktop.windowIsMaximized(),
     desktop.getGameStates(),
   ]).then(([boot, max, states]) => {
     launcherVersion = boot.launcherVersion;
+    if (boot.manifest) {
+      applyManifest(boot.manifest);
+    }
     isMaximized = max;
     desktopStates = states;
     render();

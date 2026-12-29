@@ -5,6 +5,7 @@ import {
   shell,
   type BrowserWindowConstructorOptions,
 } from 'electron';
+import { spawn } from 'node:child_process';
 import { createReadStream, existsSync, readFileSync, statSync } from 'node:fs';
 import http from 'node:http';
 import path from 'node:path';
@@ -19,11 +20,14 @@ import {
   downloadFileWithProgress,
   ensurePortableDirs,
   extractGameArchive,
+  fetchRemoteCatalogManifest,
   fetchRepoUpdateManifest,
   getSafeGameDir,
   inspectInstalledGame,
+  mergeManifests,
   type PortableDirs,
   type RemoteUpdateManifest,
+  stageLauncherSelfUpdate,
   uninstallGameDir,
 } from './gameManager';
 
@@ -142,14 +146,16 @@ function startInternalAssetServer(distDir: string, gamesDir: string): Promise<nu
 
 let mainWindow: BrowserWindow | null = null;
 let portableDirs!: PortableDirs;
+let localManifest!: LauncherManifest;
 let manifest!: LauncherManifest;
 let internalPort = 0;
 
 const remoteCache = new Map<string, RemoteUpdateManifest | null>();
+let launcherRemoteCache: RemoteUpdateManifest | null = null;
 const activeGameWindows = new Map<string, BrowserWindow>();
 
 function getLauncherVersion(): string {
-  return app.getVersion() || '0.3.0';
+  return app.getVersion() || '0.4.0';
 }
 
 function getAllGameStates(): Record<string, DesktopGameState> {
@@ -171,6 +177,12 @@ function broadcastGameStates(): void {
   }
 }
 
+function broadcastManifest(): void {
+  if (mainWindow && !mainWindow.isDestroyed()) {
+    mainWindow.webContents.send('kraken:manifest-updated', manifest);
+  }
+}
+
 function findGame(gameId: string): GameManifestEntry {
   const game = manifest.games.find((g) => g.id === gameId);
   if (!game) {
@@ -182,7 +194,15 @@ function findGame(gameId: string): GameManifestEntry {
 async function checkAllUpdates(): Promise<{
   games: Record<string, DesktopGameState>;
   launcher: LauncherUpdateInfo;
+  manifest: LauncherManifest;
 }> {
+  // Dynamically sync the latest studio catalog so new games appear automatically
+  const remoteCatalog = await fetchRemoteCatalogManifest('JohnTheKraken', 'kraken-launcher', 'main');
+  if (remoteCatalog) {
+    manifest = mergeManifests(localManifest, remoteCatalog, resolveDistDir());
+    broadcastManifest();
+  }
+
   await Promise.all(
     manifest.games.map(async (game) => {
       const remote = await fetchRepoUpdateManifest(game.repository.owner, game.repository.repo);
@@ -191,6 +211,7 @@ async function checkAllUpdates(): Promise<{
   );
 
   const launcherRemote = await fetchRepoUpdateManifest('JohnTheKraken', 'kraken-launcher');
+  launcherRemoteCache = launcherRemote;
   const currentVersion = getLauncherVersion();
   const latestVersion = launcherRemote?.version ?? null;
   const updateAvailable = Boolean(
@@ -209,7 +230,7 @@ async function checkAllUpdates(): Promise<{
 
   const games = getAllGameStates();
   broadcastGameStates();
-  return { games, launcher };
+  return { games, launcher, manifest };
 }
 
 function emitProgress(event: DownloadProgressEvent): void {
@@ -347,24 +368,114 @@ function registerIpcHandlers(): void {
     platform: process.platform,
     launcherVersion: getLauncherVersion(),
     portableRoot: portableDirs.root,
+    manifest,
   }));
 
   ipcMain.handle('kraken:get-game-states', () => getAllGameStates());
 
   ipcMain.handle('kraken:check-updates', () => checkAllUpdates());
 
+  ipcMain.handle('kraken:update-launcher', async () => {
+    const remote =
+      launcherRemoteCache ?? (await fetchRepoUpdateManifest('JohnTheKraken', 'kraken-launcher'));
+    if (!remote?.download) {
+      await shell.openExternal('https://github.com/JohnTheKraken/kraken-launcher/releases/latest');
+      return;
+    }
+
+    // Only run in-place binary replacement in packaged Windows builds
+    if (process.platform !== 'win32' || !app.isPackaged) {
+      await shell.openExternal(remote.download);
+      return;
+    }
+
+    const version = remote.version || 'latest';
+    const zipDest = path.join(portableDirs.builds, `KrakenLauncher-Windows-v${version}.zip`);
+
+    try {
+      emitProgress({
+        gameId: '__launcher__',
+        phase: 'downloading',
+        percent: 2,
+        downloadedBytes: 0,
+        totalBytes: remote.size ?? 0,
+        bytesPerSecond: 0,
+        message: `Downloading Kraken Launcher v${version}...`,
+      });
+
+      await downloadFileWithProgress(remote.download, zipDest, '__launcher__', emitProgress);
+
+      emitProgress({
+        gameId: '__launcher__',
+        phase: 'extracting',
+        percent: 96,
+        downloadedBytes: remote.size ?? 0,
+        totalBytes: remote.size ?? 0,
+        bytesPerSecond: 0,
+        message: `Staging Kraken Launcher v${version}...`,
+      });
+
+      const { scriptPath } = stageLauncherSelfUpdate(zipDest, portableDirs, process.pid);
+
+      emitProgress({
+        gameId: '__launcher__',
+        phase: 'complete',
+        percent: 100,
+        downloadedBytes: remote.size ?? 0,
+        totalBytes: remote.size ?? 0,
+        bytesPerSecond: 0,
+        message: `Restarting into Kraken Launcher v${version}...`,
+      });
+
+      // Close any running game windows so files aren't locked during handoff
+      for (const win of activeGameWindows.values()) {
+        if (!win.isDestroyed()) {
+          win.close();
+        }
+      }
+
+      const child = spawn('cmd.exe', ['/c', scriptPath], {
+        detached: true,
+        stdio: 'ignore',
+        windowsHide: true,
+      });
+      child.unref();
+
+      setTimeout(() => {
+        app.quit();
+      }, 250);
+    } catch (err) {
+      const message = err instanceof Error ? err.message : String(err);
+      emitProgress({
+        gameId: '__launcher__',
+        phase: 'error',
+        percent: 0,
+        downloadedBytes: 0,
+        totalBytes: 0,
+        bytesPerSecond: 0,
+        message,
+      });
+      throw err;
+    }
+  });
+
   ipcMain.handle('kraken:install-or-update', async (_event, gameId: string) => {
     const game = findGame(gameId);
-    let remote = remoteCache.get(game.id);
-    if (!remote) {
-      remote = await fetchRepoUpdateManifest(game.repository.owner, game.repository.repo);
+    const remote =
+      (await fetchRepoUpdateManifest(game.repository.owner, game.repository.repo)) ??
+      remoteCache.get(game.id) ??
+      null;
+    if (remote) {
       remoteCache.set(game.id, remote);
     }
 
-    const downloadUrl =
-      remote?.download ??
-      `https://github.com/${game.repository.owner}/${game.repository.repo}/releases/latest/download/ProjectBlack-Portable.zip`;
-    const version = remote?.version ?? game.version;
+    const downloadUrl = remote?.download;
+    if (!downloadUrl) {
+      throw new Error(
+        `No downloadable GitHub Release manifest (update.json) was found for ${game.title} (${game.repository.owner}/${game.repository.repo}).`
+      );
+    }
+    const version = remote.version ?? game.version;
     const zipDest = path.join(portableDirs.builds, `${game.id}-v${version}.zip`);
 
     try {
@@ -373,7 +484,7 @@ function registerIpcHandlers(): void {
         phase: 'downloading',
         percent: 2,
         downloadedBytes: 0,
-        totalBytes: remote?.size ?? 0,
+        totalBytes: remote.size ?? 0,
         bytesPerSecond: 0,
         message: `Downloading ${game.title} v${version}...`,
       });
@@ -384,8 +495,8 @@ function registerIpcHandlers(): void {
         gameId: game.id,
         phase: 'extracting',
         percent: 96,
-        downloadedBytes: remote?.size ?? 0,
-        totalBytes: remote?.size ?? 0,
+        downloadedBytes: remote.size ?? 0,
+        totalBytes: remote.size ?? 0,
         bytesPerSecond: 0,
         message: `Installing ${game.title} into Games/${game.id}...`,
       });
@@ -396,8 +507,8 @@ function registerIpcHandlers(): void {
         gameId: game.id,
         phase: 'complete',
         percent: 100,
-        downloadedBytes: remote?.size ?? 0,
-        totalBytes: remote?.size ?? 0,
+        downloadedBytes: remote.size ?? 0,
+        totalBytes: remote.size ?? 0,
         bytesPerSecond: 0,
         message: `${game.title} v${version} installed.`,
       });
@@ -477,7 +588,8 @@ if (!gotSingleInstanceLock) {
   app.setPath('userData', path.join(portableDirs.data, 'electron'));
 
   void app.whenReady().then(async () => {
-    manifest = loadManifest();
+    localManifest = loadManifest();
+    manifest = localManifest;
     internalPort = await startInternalAssetServer(resolveDistDir(), portableDirs.games);
     registerIpcHandlers();
     createMainWindow();

@@ -6,6 +6,7 @@ import type {
   KrakenDesktopApi,
   LauncherUpdateInfo,
 } from '../src/types/desktop';
+import type { LauncherManifest } from '../src/types/launcher';
 
 const api: KrakenDesktopApi = {
   isDesktop: true,
@@ -28,7 +29,9 @@ const api: KrakenDesktopApi = {
     ipcRenderer.invoke('kraken:check-updates') as Promise<{
       games: Record<string, DesktopGameState>;
       launcher: LauncherUpdateInfo;
+      manifest: LauncherManifest;
     }>,
+  updateLauncher: () => ipcRenderer.invoke('kraken:update-launcher') as Promise<void>,
   installOrUpdateGame: (gameId) =>
     ipcRenderer.invoke('kraken:install-or-update', gameId) as Promise<DesktopGameState>,
   uninstallGame: (gameId) =>
@@ -56,6 +59,11 @@ const api: KrakenDesktopApi = {
     ) => cb(data);
     ipcRenderer.on('kraken:game-state-changed', handler);
     return () => ipcRenderer.removeListener('kraken:game-state-changed', handler);
+  },
+  onManifestUpdated: (cb) => {
+    const handler = (_event: Electron.IpcRendererEvent, data: LauncherManifest) => cb(data);
+    ipcRenderer.on('kraken:manifest-updated', handler);
+    return () => ipcRenderer.removeListener('kraken:manifest-updated', handler);
   },
 };
 

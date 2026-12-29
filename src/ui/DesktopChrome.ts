@@ -1,5 +1,9 @@
 import { resolveLaunchTarget } from '../registry/catalog';
-import type { DesktopGameState, LauncherUpdateInfo } from '../types/desktop';
+import type {
+  DesktopGameState,
+  DownloadProgressEvent,
+  LauncherUpdateInfo,
+} from '../types/desktop';
 import type {
   GameManifestEntry,
   GameRuntimeStatus,
@@ -22,6 +26,7 @@ export interface DesktopChromeProps {
   desktopStates: Record<string, DesktopGameState>;
   settings: LauncherSettings;
   launcherUpdate: LauncherUpdateInfo | null;
+  launcherUpdateProgress: DownloadProgressEvent | null;
   isCheckingUpdates: boolean;
 }
 
@@ -29,6 +34,7 @@ export interface DesktopChromeCallbacks {
   onSelectTab: (tab: ActiveNavTab) => void;
   onSelectGame: (gameId: string) => void;
   onCheckUpdates: () => void;
+  onUpdateLauncher: () => void;
   onOpenSettings: () => void;
   onOpenAddGame: () => void;
   onOpenPortableRoot: () => void;
@@ -128,17 +134,30 @@ export class DesktopChrome {
         <div class="bnet-titlebar-right">
           ${
             props.launcherUpdate?.updateAvailable
-              ? `
-                <button
-                  type="button"
-                  id="btn-launcher-update"
-                  class="bnet-update-chip"
-                  data-url="${escapeHtml(props.launcherUpdate.downloadUrl)}"
-                >
-                  ${ICONS.download}
-                  <span>Launcher v${escapeHtml(props.launcherUpdate.latestVersion ?? '')}</span>
-                </button>
-              `
+              ? (() => {
+                  const prog = props.launcherUpdateProgress;
+                  const busy = prog && (prog.phase === 'downloading' || prog.phase === 'extracting');
+                  const label =
+                    prog?.phase === 'downloading'
+                      ? `Updating… ${prog.percent}%`
+                      : prog?.phase === 'extracting'
+                        ? 'Installing update…'
+                        : prog?.phase === 'complete'
+                          ? 'Restarting…'
+                          : `Update to v${props.launcherUpdate.latestVersion ?? ''}`;
+                  return `
+                    <button
+                      type="button"
+                      id="btn-launcher-update"
+                      class="bnet-update-chip"
+                      title="Download & install Kraken Launcher v${escapeHtml(props.launcherUpdate.latestVersion ?? '')} automatically"
+                      ${busy ? 'disabled' : ''}
+                    >
+                      ${ICONS.download}
+                      <span>${escapeHtml(label)}</span>
+                    </button>
+                  `;
+                })()
               : ''
           }
 
@@ -282,10 +301,7 @@ export class DesktopChrome {
 
     const updateBtn = this.container.querySelector<HTMLButtonElement>('#btn-launcher-update');
     updateBtn?.addEventListener('click', () => {
-      const url = updateBtn.dataset.url;
-      if (url) {
-        this.callbacks.onOpenExternal(url);
-      }
+      this.callbacks.onUpdateLauncher();
     });
 
     this.container.querySelector('#btn-win-min')?.addEventListener('click', () => {

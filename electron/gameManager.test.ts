@@ -3,12 +3,14 @@ import { existsSync, mkdtempSync, readFileSync, rmSync } from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { getGameById } from '../src/registry/catalog';
+import { getGameById, LAUNCHER_MANIFEST } from '../src/registry/catalog';
 import {
   compareSemver,
   ensurePortableDirs,
   extractGameArchive,
   inspectInstalledGame,
+  mergeManifests,
+  stageLauncherSelfUpdate,
   uninstallGameDir,
 } from './gameManager';
 
@@ -66,6 +68,41 @@ describe('electron gameManager', () => {
       uninstallGameDir(dirs.games, game.id);
       const afterUninstall = inspectInstalledGame(dirs.games, game, null);
       expect(afterUninstall.installed).toBe(false);
+    } finally {
+      rmSync(tmp, { recursive: true, force: true });
+    }
+  });
+
+  it('merges newly discovered remote studio games and resolves missing artwork to GitHub raw URLs', () => {
+    const localOnly = {
+      ...LAUNCHER_MANIFEST,
+      games: LAUNCHER_MANIFEST.games.filter((g) => g.id === 'project-black'),
+    };
+    const merged = mergeManifests(localOnly, LAUNCHER_MANIFEST, '/nonexistent-dist');
+    expect(merged.games.some((g) => g.id === 'encore')).toBe(true);
+    const encore = merged.games.find((g) => g.id === 'encore')!;
+    expect(encore.artwork.hero).toBe(
+      'https://raw.githubusercontent.com/JohnTheKraken/kraken-launcher/main/public/art/encore-hero.jpg'
+    );
+  });
+
+  it('stages a launcher self-update ZIP and writes a Windows handoff script preserving Data and BUILDS', () => {
+    const tmp = mkdtempSync(path.join(os.tmpdir(), 'kraken-selfupd-'));
+    try {
+      const dirs = ensurePortableDirs(tmp);
+      const zip = new AdmZip();
+      zip.addFile('KrakenLauncher.exe', Buffer.from('MZ-dummy'));
+      zip.addFile('Games/encore/index.html', Buffer.from('<!doctype html><title>ENCORE</title>'));
+      const zipPath = path.join(dirs.builds, 'KrakenLauncher-Windows-v0.4.0.zip');
+      zip.writeZip(zipPath);
+
+      const { stageDir, scriptPath } = stageLauncherSelfUpdate(zipPath, dirs, 4242);
+      expect(existsSync(path.join(stageDir, 'KrakenLauncher.exe'))).toBe(true);
+      expect(existsSync(path.join(stageDir, 'Games', 'encore', 'index.html'))).toBe(true);
+      const script = readFileSync(scriptPath, 'utf8');
+      expect(script).toContain('TARGET_PID=4242');
+      expect(script).toContain('/XD Data BUILDS');
+      expect(script).toContain('KrakenLauncher.exe');
     } finally {
       rmSync(tmp, { recursive: true, force: true });
     }
