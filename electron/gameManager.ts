@@ -138,7 +138,7 @@ export async function fetchJsonWithRedirects<T>(
         currentUrl,
         {
           headers: {
-            'User-Agent': 'KrakenLauncher/0.2.0',
+            'User-Agent': 'KrakenLauncher/0.3.0',
             Accept: 'application/json',
           },
           timeout: timeoutMs,
@@ -206,7 +206,7 @@ export async function downloadFileWithProgress(
         currentUrl,
         {
           headers: {
-            'User-Agent': 'KrakenLauncher/0.2.0',
+            'User-Agent': 'KrakenLauncher/0.3.0',
           },
         },
         (res) => {

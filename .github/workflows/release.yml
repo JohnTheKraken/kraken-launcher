@@ -89,6 +89,7 @@ jobs:
           Pop-Location
 
           Copy-Item -Force "public/art/project-black-hero.jpg" "release/project-black.jpg"
+          Copy-Item -Force "public/art/encore-hero.jpg" "release/encore.jpg"
 
           $version = $env:RELEASE_TAG -replace '^v', ''
           $zipSize = (Get-Item $zipPath).Length
@@ -104,7 +105,7 @@ jobs:
             date = $nowIso
             size = $zipSize
             notes = @(
-              "Standalone Battle.net-inspired desktop launcher (KrakenLauncher.exe) — no browser tab or Node.js required",
+              "Added ENCORE (Disco-Synth Rhythm Survivors) — pre-installed in Games/encore with live 8-instrument procedural Web Audio soundtrack",
               "Project Black comes pre-installed in Games/project-black and launches in its own native 3D game window",
               "In-launcher Install, Update, Uninstall, and Show in Explorer backed by GitHub Releases"
             )
@@ -138,7 +139,8 @@ jobs:
           $version = $env:RELEASE_TAG -replace '^v', ''
           $notes = @(
             '- Standalone Battle.net-inspired Windows desktop launcher (`KrakenLauncher.exe`) — no browser tab or Node.js required',
-            '- **Project Black** comes pre-installed in `Games/project-black` and launches in its own dedicated native 3D game window',
+            '- **NEW — ENCORE**: Disco-Synth Rhythm Survivors roguelite pre-installed in `Games/encore`',
+            '- **Project Black**: pre-installed in `Games/project-black` and launches in its own dedicated native 3D game window',
             '- One-click **Install**, **Update**, **Uninstall**, and **Show in Explorer** powered by GitHub Releases',
             '- Everything stays inside your unpacked folder: `Games/`, `Data/`, and `BUILDS/`'
           ) -join "`n"
@@ -155,6 +157,7 @@ jobs:
               release/update.json `
               release/games-online.json `
               release/project-black.jpg `
+              release/encore.jpg `
               --clobber
           } else {
             gh release create $env:RELEASE_TAG `
@@ -163,5 +166,6 @@ jobs:
               release/KrakenLauncher-Windows.zip `
               release/update.json `
               release/games-online.json `
-              release/project-black.jpg
+              release/project-black.jpg `
+              release/encore.jpg
           }

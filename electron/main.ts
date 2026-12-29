@@ -149,7 +149,7 @@ const remoteCache = new Map<string, RemoteUpdateManifest | null>();
 const activeGameWindows = new Map<string, BrowserWindow>();
 
 function getLauncherVersion(): string {
-  return app.getVersion() || '0.2.0';
+  return app.getVersion() || '0.3.0';
 }
 
 function getAllGameStates(): Record<string, DesktopGameState> {
