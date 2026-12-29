@@ -48,6 +48,7 @@ export interface LauncherUpdateInfo {
   notes: string[];
   phase?: LauncherUpdatePhase;
   percent?: number;
+  bytesPerSecond?: number;
   errorMessage?: string | null;
 }
 
@@ -74,12 +75,14 @@ export interface KrakenDesktopApi {
     games: Record<string, DesktopGameState>;
     launcher: LauncherUpdateInfo;
     manifest: LauncherManifest;
+    newlyAddedGameIds: string[];
   }>;
   updateLauncher: () => Promise<void>;
   installOrUpdateGame: (gameId: string) => Promise<DesktopGameState>;
   uninstallGame: (gameId: string) => Promise<DesktopGameState>;
   openGameFolder: (gameId: string) => Promise<void>;
   openPortableRoot: () => Promise<void>;
+  openUpdaterLog: () => Promise<void>;
   launchGameWindow: (
     gameId: string,
     options?: { customUrl?: string; fullscreen?: boolean }
@@ -91,6 +94,7 @@ export interface KrakenDesktopApi {
   onGameStateChanged: (cb: (states: Record<string, DesktopGameState>) => void) => () => void;
   onManifestUpdated: (cb: (manifest: LauncherManifest) => void) => () => void;
   onLauncherUpdateChanged: (cb: (info: LauncherUpdateInfo) => void) => () => void;
+  onGamesDiscovered: (cb: (gameIds: string[]) => void) => () => void;
 }
 
 declare global {

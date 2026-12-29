@@ -30,6 +30,7 @@ const api: KrakenDesktopApi = {
       games: Record<string, DesktopGameState>;
       launcher: LauncherUpdateInfo;
       manifest: LauncherManifest;
+      newlyAddedGameIds: string[];
     }>,
   updateLauncher: () => ipcRenderer.invoke('kraken:update-launcher') as Promise<void>,
   installOrUpdateGame: (gameId) =>
@@ -38,6 +39,7 @@ const api: KrakenDesktopApi = {
     ipcRenderer.invoke('kraken:uninstall-game', gameId) as Promise<DesktopGameState>,
   openGameFolder: (gameId) => ipcRenderer.invoke('kraken:open-game-folder', gameId),
   openPortableRoot: () => ipcRenderer.invoke('kraken:open-portable-root'),
+  openUpdaterLog: () => ipcRenderer.invoke('kraken:open-updater-log'),
   launchGameWindow: (gameId, options) =>
     ipcRenderer.invoke('kraken:launch-game-window', gameId, options),
   openExternal: (url) => ipcRenderer.invoke('kraken:open-external', url),
@@ -69,6 +71,11 @@ const api: KrakenDesktopApi = {
     const handler = (_event: Electron.IpcRendererEvent, data: LauncherUpdateInfo) => cb(data);
     ipcRenderer.on('kraken:launcher-update-changed', handler);
     return () => ipcRenderer.removeListener('kraken:launcher-update-changed', handler);
+  },
+  onGamesDiscovered: (cb) => {
+    const handler = (_event: Electron.IpcRendererEvent, data: string[]) => cb(data);
+    ipcRenderer.on('kraken:games-discovered', handler);
+    return () => ipcRenderer.removeListener('kraken:games-discovered', handler);
   },
 };
 

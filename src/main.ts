@@ -64,7 +64,7 @@ let games = getGames(activeManifest);
 let activeTab: ActiveNavTab = 'game';
 let selectedGameId = games[0]?.id ?? '';
 let searchQuery = '';
-let launcherVersion = '0.4.1';
+let launcherVersion = '0.5.0';
 let isMaximized = false;
 let settings: LauncherSettings = loadLauncherSettings();
 let playStats: Record<string, GamePlayStats> = loadAllPlayStats();
@@ -73,6 +73,7 @@ let desktopStates: Record<string, DesktopGameState> = {};
 let downloadProgressByGame: Record<string, DownloadProgressEvent | null> = {};
 let launcherUpdate: LauncherUpdateInfo | null = null;
 let launcherUpdateProgress: DownloadProgressEvent | null = null;
+let discoveredGameIds: string[] = [];
 let isProbing = !isDesktop;
 let isCheckingUpdates = false;
 
@@ -243,6 +244,13 @@ const chrome = new DesktopChrome(chromeRoot, {
   onUpdateLauncher: () => {
     void handleLauncherSelfUpdate();
   },
+  onOpenUpdaterLog: () => {
+    void desktop?.openUpdaterLog();
+  },
+  onDismissDiscovery: () => {
+    discoveredGameIds = [];
+    render();
+  },
   onOpenSettings: () => {
     settingsModal.open(games, settings);
   },
@@ -360,6 +368,7 @@ function render(): void {
     settings,
     launcherUpdate,
     launcherUpdateProgress,
+    discoveredGameIds,
     isCheckingUpdates,
   });
 
@@ -466,6 +475,13 @@ if (desktop) {
   desktop.onLauncherUpdateChanged((nextInfo) => {
     launcherUpdate = nextInfo;
     render();
+  });
+
+  desktop.onGamesDiscovered((ids) => {
+    if (ids.length > 0) {
+      discoveredGameIds = Array.from(new Set([...discoveredGameIds, ...ids]));
+      render();
+    }
   });
 
   void Promise.all([

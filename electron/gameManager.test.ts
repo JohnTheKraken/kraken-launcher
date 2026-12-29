@@ -5,11 +5,15 @@ import path from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { getGameById, LAUNCHER_MANIFEST } from '../src/registry/catalog';
 import {
+  buildAutoDiscoveredGameEntry,
   compareSemver,
   ensurePortableDirs,
   extractGameArchive,
   inspectInstalledGame,
+  loadCachedCatalog,
+  loadStagedLauncherUpdate,
   mergeManifests,
+  saveCachedCatalog,
   stageLauncherSelfUpdate,
   uninstallGameDir,
 } from './gameManager';
@@ -73,36 +77,63 @@ describe('electron gameManager', () => {
     }
   });
 
-  it('merges newly discovered remote studio games and resolves missing artwork to GitHub raw URLs', () => {
-    const localOnly = {
-      ...LAUNCHER_MANIFEST,
-      games: LAUNCHER_MANIFEST.games.filter((g) => g.id === 'project-black'),
-    };
-    const merged = mergeManifests(localOnly, LAUNCHER_MANIFEST, '/nonexistent-dist');
-    expect(merged.games.some((g) => g.id === 'encore')).toBe(true);
-    const encore = merged.games.find((g) => g.id === 'encore')!;
-    expect(encore.artwork.hero).toBe(
-      'https://raw.githubusercontent.com/JohnTheKraken/kraken-launcher/main/public/art/encore-hero.jpg'
-    );
+  it('merges remote catalog manifests with auto-discovered studio games and caches to Data/', () => {
+    const tmp = mkdtempSync(path.join(os.tmpdir(), 'kraken-cat-'));
+    try {
+      const dirs = ensurePortableDirs(tmp);
+      const discovered = buildAutoDiscoveredGameEntry(
+        'JohnTheKraken',
+        {
+          name: 'pinky-promise',
+          description: 'Third-person 3D survival horror RPG.',
+          html_url: 'https://github.com/JohnTheKraken/pinky-promise',
+          default_branch: 'main',
+        },
+        {
+          version: '0.1.0',
+          notes: ['Initial horror prototype'],
+          download: 'https://github.com/JohnTheKraken/pinky-promise/releases/download/v0.1.0/PinkyPromise-Portable.zip',
+        }
+      );
+
+      const merged = mergeManifests(LAUNCHER_MANIFEST, LAUNCHER_MANIFEST, undefined, [discovered]);
+      expect(merged.games.map((g) => g.id)).toContain('pinky-promise');
+      const pinky = merged.games.find((g) => g.id === 'pinky-promise')!;
+      expect(pinky.title).toBe('Pinky Promise');
+      expect(pinky.artwork.hero).toContain('/pinky-promise/releases/latest/download/pinky-promise.jpg');
+
+      saveCachedCatalog(dirs.data, merged);
+      const reloaded = loadCachedCatalog(dirs.data);
+      expect(reloaded?.games.map((g) => g.id)).toContain('pinky-promise');
+    } finally {
+      rmSync(tmp, { recursive: true, force: true });
+    }
   });
 
-  it('stages a launcher self-update ZIP and writes a Windows handoff script preserving Data and BUILDS', () => {
-    const tmp = mkdtempSync(path.join(os.tmpdir(), 'kraken-selfupd-'));
+  it('stages a launcher self-update asynchronously with PowerShell handoff script and persisted marker', async () => {
+    const tmp = mkdtempSync(path.join(os.tmpdir(), 'kraken self update '));
     try {
       const dirs = ensurePortableDirs(tmp);
       const zip = new AdmZip();
-      zip.addFile('KrakenLauncher.exe', Buffer.from('MZ-dummy'));
-      zip.addFile('Games/encore/index.html', Buffer.from('<!doctype html><title>ENCORE</title>'));
-      const zipPath = path.join(dirs.builds, 'KrakenLauncher-Windows-v0.4.0.zip');
+      zip.addFile('KrakenLauncher.exe', Buffer.from('MZ-dummy-exe'));
+      zip.addFile('resources/app.asar', Buffer.from('asar-data'));
+      const zipPath = path.join(dirs.builds, 'KrakenLauncher-Windows-v0.5.0.zip');
       zip.writeZip(zipPath);
 
-      const { stageDir, scriptPath } = stageLauncherSelfUpdate(zipPath, dirs, 4242);
-      expect(existsSync(path.join(stageDir, 'KrakenLauncher.exe'))).toBe(true);
-      expect(existsSync(path.join(stageDir, 'Games', 'encore', 'index.html'))).toBe(true);
-      const script = readFileSync(scriptPath, 'utf8');
-      expect(script).toContain('TARGET_PID=4242');
-      expect(script).toContain('/XD Data BUILDS');
-      expect(script).toContain('KrakenLauncher.exe');
+      const staged = await stageLauncherSelfUpdate(zipPath, dirs, 12345, '0.5.0');
+      expect(existsSync(path.join(staged.stageDir, 'KrakenLauncher.exe'))).toBe(true);
+      expect(existsSync(staged.scriptPath)).toBe(true);
+      expect(staged.scriptPath.endsWith('apply-launcher-update.ps1')).toBe(true);
+
+      const script = readFileSync(staged.scriptPath, 'utf8');
+      expect(script).toContain('$TargetPid = 12345');
+      expect(script).toContain('/XD Data BUILDS Games');
+      expect(script).toContain('updater.log');
+      expect(script).toContain('Start-Process -FilePath $exePath');
+
+      const reloaded = loadStagedLauncherUpdate(dirs);
+      expect(reloaded?.version).toBe('0.5.0');
+      expect(reloaded?.scriptPath).toBe(staged.scriptPath);
     } finally {
       rmSync(tmp, { recursive: true, force: true });
     }

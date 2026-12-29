@@ -48,8 +48,8 @@ function tryExec(command, cwd) {
   }
 }
 
-function hasGhCli() {
-  return tryExec('gh --version', rootDir) !== null;
+function hasGhAuth() {
+  return tryExec('gh auth status', rootDir) !== null;
 }
 
 function resolveSourceDir(game) {
@@ -76,7 +76,7 @@ function resolveSourceDir(game) {
 
   if (!existsSync(cachedDir)) {
     console.log(`  Cloning ${slug} (${branch}) into ${cachedDir}...`);
-    if (hasGhCli()) {
+    if (hasGhAuth()) {
       run(`gh repo clone ${slug} "${cachedDir}" -- --depth=1 --branch "${branch}"`, rootDir);
     } else {
       run(

@@ -27,6 +27,7 @@ export interface DesktopChromeProps {
   settings: LauncherSettings;
   launcherUpdate: LauncherUpdateInfo | null;
   launcherUpdateProgress: DownloadProgressEvent | null;
+  discoveredGameIds: string[];
   isCheckingUpdates: boolean;
 }
 
@@ -35,6 +36,8 @@ export interface DesktopChromeCallbacks {
   onSelectGame: (gameId: string) => void;
   onCheckUpdates: () => void;
   onUpdateLauncher: () => void;
+  onOpenUpdaterLog: () => void;
+  onDismissDiscovery: () => void;
   onOpenSettings: () => void;
   onOpenAddGame: () => void;
   onOpenPortableRoot: () => void;
@@ -50,6 +53,17 @@ function escapeHtml(text: string): string {
     .replace(/</g, '&lt;')
     .replace(/>/g, '&gt;')
     .replace(/"/g, '&quot;');
+}
+
+function formatSpeed(bytesPerSec: number | undefined): string {
+  if (!bytesPerSec || bytesPerSec <= 0) {
+    return '';
+  }
+  const mb = bytesPerSec / (1024 * 1024);
+  if (mb >= 1) {
+    return ` · ${mb.toFixed(1)} MB/s`;
+  }
+  return ` · ${Math.max(1, Math.round(bytesPerSec / 1024))} KB/s`;
 }
 
 export class DesktopChrome {
@@ -90,6 +104,7 @@ export class DesktopChrome {
               class="bnet-fav-icon"
               src="${escapeHtml(game.artwork.cover)}"
               alt="${escapeHtml(game.title)}"
+              onerror="this.onerror=null;this.src='./art/kraken-logo.png';"
             />
             <span class="bnet-fav-label">${escapeHtml(game.title)}</span>
             <span class="status-dot ${dotClass}" aria-hidden="true"></span>
@@ -97,6 +112,74 @@ export class DesktopChrome {
         `;
       })
       .join('');
+
+    let bannerHtml = '';
+    const upd = props.launcherUpdate;
+    if (upd?.updateAvailable) {
+      const phase = upd.phase ?? 'available';
+      const pct = upd.percent ?? props.launcherUpdateProgress?.percent ?? 0;
+      const ver = upd.latestVersion ?? '';
+      if (phase === 'downloading' || phase === 'staging') {
+        const speedText =
+          phase === 'downloading'
+            ? formatSpeed(upd.bytesPerSecond ?? props.launcherUpdateProgress?.bytesPerSecond)
+            : '';
+        const text =
+          phase === 'staging'
+            ? `Preparing Kraken Launcher v${ver}…`
+            : `Downloading Kraken Launcher v${ver} (${pct}%${speedText})`;
+        bannerHtml = `
+          <div class="bnet-status-banner is-info" role="status">
+            <div class="bnet-banner-copy">
+              <span>${escapeHtml(text)}</span>
+              <div class="bnet-banner-progress"><div style="width:${Math.max(4, pct)}%"></div></div>
+            </div>
+          </div>
+        `;
+      } else if (phase === 'ready') {
+        bannerHtml = `
+          <div class="bnet-status-banner is-ready" role="status">
+            <span>Kraken Launcher <strong>v${escapeHtml(ver)}</strong> is downloaded and ready. Your Games/ and Data/ folders are preserved.</span>
+            <button type="button" id="btn-banner-restart" class="bnet-banner-btn is-gold">
+              ${ICONS.refresh}
+              <span>Restart to Update</span>
+            </button>
+          </div>
+        `;
+      } else if (phase === 'error') {
+        bannerHtml = `
+          <div class="bnet-status-banner is-error" role="alert">
+            <span>Launcher update to v${escapeHtml(ver)} failed: ${escapeHtml(upd.errorMessage || 'Network or file error')}</span>
+            <div class="bnet-banner-actions">
+              <button type="button" id="btn-banner-retry" class="bnet-banner-btn">Retry Update</button>
+              ${
+                props.isDesktop
+                  ? '<button type="button" id="btn-banner-log" class="bnet-banner-btn">Open Log</button>'
+                  : ''
+              }
+            </div>
+          </div>
+        `;
+      }
+    } else if (props.discoveredGameIds.length > 0) {
+      const discoveredTitles = props.discoveredGameIds
+        .map((id) => props.games.find((g) => g.id === id)?.title ?? id)
+        .join(', ');
+      const firstId = props.discoveredGameIds[0];
+      bannerHtml = `
+        <div class="bnet-status-banner is-ready" role="status">
+          <span>New Kraken Games Studio title added automatically: <strong>${escapeHtml(discoveredTitles)}</strong></span>
+          <div class="bnet-banner-actions">
+            <button type="button" id="btn-banner-view-game" class="bnet-banner-btn is-gold" data-game-id="${escapeHtml(firstId)}">
+              View Game
+            </button>
+            <button type="button" id="btn-banner-dismiss" class="bnet-banner-btn" aria-label="Dismiss notice">
+              ${ICONS.close}
+            </button>
+          </div>
+        </div>
+      `;
+    }
 
     this.container.innerHTML = `
       <header class="bnet-titlebar">
@@ -138,7 +221,8 @@ export class DesktopChrome {
                   const info = props.launcherUpdate;
                   const phase = info.phase ?? 'available';
                   const pct = info.percent ?? props.launcherUpdateProgress?.percent ?? 0;
-                  const busy = phase === 'downloading' || phase === 'staging' || phase === 'restarting';
+                  const busy =
+                    phase === 'downloading' || phase === 'staging' || phase === 'restarting';
                   const ready = phase === 'ready';
                   const ver = info.latestVersion ?? '';
                   const label =
@@ -176,7 +260,7 @@ export class DesktopChrome {
             type="button"
             id="btn-check-updates"
             class="bnet-chrome-btn ${props.isCheckingUpdates ? 'is-spinning' : ''}"
-            title="Check for game & launcher updates"
+            title="Sync new studio games & check for updates"
             aria-label="Check for updates"
           >
             ${ICONS.refresh}
@@ -270,6 +354,8 @@ export class DesktopChrome {
 
         <div class="bnet-studio-badge">${escapeHtml(props.studioName)}</div>
       </div>
+
+      ${bannerHtml}
     `;
 
     this.container.querySelector('#btn-brand-home')?.addEventListener('click', () => {
@@ -310,9 +396,30 @@ export class DesktopChrome {
       this.callbacks.onOpenPortableRoot();
     });
 
-    const updateBtn = this.container.querySelector<HTMLButtonElement>('#btn-launcher-update');
-    updateBtn?.addEventListener('click', () => {
+    this.container.querySelector('#btn-launcher-update')?.addEventListener('click', () => {
       this.callbacks.onUpdateLauncher();
+    });
+    this.container.querySelector('#btn-banner-restart')?.addEventListener('click', () => {
+      this.callbacks.onUpdateLauncher();
+    });
+    this.container.querySelector('#btn-banner-retry')?.addEventListener('click', () => {
+      this.callbacks.onUpdateLauncher();
+    });
+    this.container.querySelector('#btn-banner-log')?.addEventListener('click', () => {
+      this.callbacks.onOpenUpdaterLog();
+    });
+
+    const viewDiscoveredBtn =
+      this.container.querySelector<HTMLButtonElement>('#btn-banner-view-game');
+    viewDiscoveredBtn?.addEventListener('click', () => {
+      const gameId = viewDiscoveredBtn.dataset.gameId;
+      this.callbacks.onDismissDiscovery();
+      if (gameId) {
+        this.callbacks.onSelectGame(gameId);
+      }
+    });
+    this.container.querySelector('#btn-banner-dismiss')?.addEventListener('click', () => {
+      this.callbacks.onDismissDiscovery();
     });
 
     this.container.querySelector('#btn-win-min')?.addEventListener('click', () => {

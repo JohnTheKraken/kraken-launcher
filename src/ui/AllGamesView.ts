@@ -64,7 +64,11 @@ export class AllGamesView {
         return `
           <article class="library-card" data-open-game="${escapeHtml(game.id)}">
             <div class="library-card-art">
-              <img src="${escapeHtml(game.artwork.cover)}" alt="${escapeHtml(game.title)} cover" />
+              <img
+                src="${escapeHtml(game.artwork.cover)}"
+                alt="${escapeHtml(game.title)} cover"
+                onerror="this.onerror=null;this.src='./art/kraken-logo.png';"
+              />
               <div class="library-card-overlay">
                 <button
                   type="button"
