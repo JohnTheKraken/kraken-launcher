@@ -118,6 +118,60 @@
           ]
         }
       ]
+    },
+    {
+      "id": "pinky-promise",
+      "title": "PINKY PROMISE",
+      "subtitle": "Hollowbrook Survival Horror RPG",
+      "tagline": "Third-person over-the-shoulder 3D survival horror RPG where one desperate pinky promise spirals into escalating dark favors.",
+      "description": "To keep your sister Maya's heart beating in Hollowbrook Clinic, you made a midnight pinky promise with \"Pinky\" Promise—a tattered cotton-candy plush demon with an unmistakable two-meter, ribbon-tied right pinky finger. Stalk fog-drenched Hollowbrook and descend beneath Barnaby's Curios & Toys into the candlelit \"PROMISE PAL\" Catacombs. Obey Pinky's increasingly monstrous favors for dark Pact Boons, or defy him, evade his hunts through wardrobes and shadows, and gather the 3 Severance Relics to cut the crimson thread.",
+      "version": "0.1.0",
+      "stage": "Prototype",
+      "genres": ["Survival Horror", "RPG", "3D"],
+      "players": "Single-Player",
+      "engine": "Three.js 0.188 · Vite 6 · TypeScript",
+      "repository": {
+        "owner": "JohnTheKraken",
+        "repo": "pinky-promise",
+        "branch": "main",
+        "url": "https://github.com/JohnTheKraken/pinky-promise",
+        "localSiblingPath": "../pinky-promise"
+      },
+      "launch": {
+        "bundledPath": "./games/pinky-promise/index.html",
+        "buildMetadataPath": "./games/pinky-promise/.launcher-build.json",
+        "devUrl": "http://localhost:5177",
+        "buildCommand": "npx vite build --base=./",
+        "distDir": "dist"
+      },
+      "artwork": {
+        "hero": "./art/pinky-promise-hero.png",
+        "cover": "./art/pinky-promise-cover.png",
+        "accentColor": "#e85d94"
+      },
+      "controls": [
+        { "keys": "WASD", "action": "Move Survivor" },
+        { "keys": "Mouse", "action": "Over-the-Shoulder Look" },
+        { "keys": "Hold RMB", "action": "Focus Flashlight (Stuns Pinky)" },
+        { "keys": "F", "action": "Toggle Flashlight" },
+        { "keys": "Shift / C", "action": "Sprint / Stealth Crouch" },
+        { "keys": "E", "action": "Interact / Hide in Wardrobe or Alcove" },
+        { "keys": "Space", "action": "Hold Breath While Hiding" },
+        { "keys": "TAB / J", "action": "Survivor Journal, Inventory & Relics" },
+        { "keys": "ESC", "action": "Pause & Settings" }
+      ],
+      "releaseNotes": [
+        {
+          "version": "0.1.0",
+          "date": "Initial Release",
+          "headline": "Hollowbrook Night Town, Promise Pal Catacombs & 4-Act Horror RPG",
+          "highlights": [
+            "Resident Evil-style over-the-shoulder 3D survival horror with wall-collision spring-arm camera, focused flashlight stuns, crouch stealth, and wardrobe/alcove hideouts.",
+            "Articulated 3D Pinky Promise rig featuring mottled pastel fur, Cheshire needle teeth, pastel bat wings, burgundy Victorian coat, and an animated 7-segment ribbon-tied right pinky finger.",
+            "4 escalating RPG acts with Obey vs. Defy moral choices, Pact Boons, 3 hidden Severance Relics, procedural Web Audio horror soundscape, and 3 distinct endings."
+          ]
+        }
+      ]
     }
   ]
 }
