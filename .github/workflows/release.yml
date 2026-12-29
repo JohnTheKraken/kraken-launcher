@@ -1,0 +1,74 @@
+name: Release Kraken Launcher
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: 'Release tag (e.g. v0.1.0)'
+        required: true
+        default: 'v0.1.0'
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout kraken-launcher
+        uses: actions/checkout@v4
+
+      - name: Checkout sibling project-black (when public or STUDIO_GAMES_TOKEN is set)
+        continue-on-error: true
+        uses: actions/checkout@v4
+        with:
+          repository: JohnTheKraken/project-black
+          path: _sibling_project_black
+          token: ${{ secrets.STUDIO_GAMES_TOKEN || github.token }}
+
+      - name: Move sibling checkout next to workspace if cloned
+        run: |
+          if [ -f _sibling_project_black/package.json ]; then
+            mv _sibling_project_black ../project-black
+          fi
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install, verify, and package release
+        run: |
+          npm ci
+          npm run typecheck
+          npm test
+          node scripts/package-release.mjs --allow-missing-games
+
+      - name: Publish GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RELEASE_TAG: ${{ github.event_name == 'workflow_dispatch' && inputs.tag || github.ref_name }}
+        run: |
+          VERSION="${RELEASE_TAG#v}"
+          if gh release view "$RELEASE_TAG" >/dev/null 2>&1; then
+            gh release upload "$RELEASE_TAG" \
+              release/KrakenLauncher-Portable.zip \
+              release/update.json \
+              release/games-online.json \
+              release/project-black.jpg \
+              --clobber
+          else
+            gh release create "$RELEASE_TAG" \
+              --title "Kraken Launcher ${VERSION}" \
+              --notes "- First release of Kraken Launcher for Kraken Games Studio
+          - Everything stays in the launcher folder: Games, Data, and BUILDS
+          - Includes update.json and games-online.json studio manifests" \
+              release/KrakenLauncher-Portable.zip \
+              release/update.json \
+              release/games-online.json \
+              release/project-black.jpg
+          fi
