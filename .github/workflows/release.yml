@@ -7,33 +7,33 @@ on:
   workflow_dispatch:
     inputs:
       tag:
-        description: 'Release tag (e.g. v0.1.0)'
+        description: 'Release tag (e.g. v0.2.0)'
         required: true
-        default: 'v0.1.0'
+        default: 'v0.2.0'
 
 permissions:
   contents: write
 
 jobs:
-  release:
-    runs-on: ubuntu-latest
+  release-windows:
+    runs-on: windows-latest
     steps:
       - name: Checkout kraken-launcher
         uses: actions/checkout@v4
 
-      - name: Checkout sibling project-black (when public or STUDIO_GAMES_TOKEN is set)
-        continue-on-error: true
+      - name: Checkout sibling project-black
         uses: actions/checkout@v4
         with:
           repository: JohnTheKraken/project-black
           path: _sibling_project_black
-          token: ${{ secrets.STUDIO_GAMES_TOKEN || github.token }}
 
-      - name: Move sibling checkout next to workspace if cloned
+      - name: Position sibling checkout for sync script
+        shell: pwsh
         run: |
-          if [ -f _sibling_project_black/package.json ]; then
-            mv _sibling_project_black ../project-black
-          fi
+          if (Test-Path "_sibling_project_black/package.json") {
+            if (Test-Path "../project-black") { Remove-Item -Recurse -Force "../project-black" }
+            Move-Item "_sibling_project_black" "../project-black"
+          }
 
       - name: Setup Node.js
         uses: actions/setup-node@v4
@@ -41,34 +41,117 @@ jobs:
           node-version: 22
           cache: npm
 
-      - name: Install, verify, and package release
+      - name: Install dependencies and verify
         run: |
           npm ci
           npm run typecheck
           npm test
-          node scripts/package-release.mjs --allow-missing-games
+
+      - name: Sync Project Black and build KrakenLauncher.exe
+        run: |
+          npm run sync:games
+          npm run dist:win
+
+      - name: Assemble portable KrakenLauncher-Windows.zip and manifests
+        shell: pwsh
+        env:
+          RELEASE_TAG: ${{ github.event_name == 'workflow_dispatch' && inputs.tag || github.ref_name }}
+        run: |
+          $unpacked = "release-desktop/win-unpacked"
+          if (-not (Test-Path "$unpacked/KrakenLauncher.exe")) {
+            throw "Expected $unpacked/KrakenLauncher.exe not found!"
+          }
+
+          New-Item -ItemType Directory -Force -Path "$unpacked/Games" | Out-Null
+          New-Item -ItemType Directory -Force -Path "$unpacked/Data" | Out-Null
+          New-Item -ItemType Directory -Force -Path "$unpacked/BUILDS" | Out-Null
+          if (Test-Path "public/games") {
+            Copy-Item -Recurse -Force "public/games/*" "$unpacked/Games/"
+          }
+          Copy-Item -Force "runtime/How to play.md" "$unpacked/How to play.md"
+
+          New-Item -ItemType Directory -Force -Path "release" | Out-Null
+          $zipPath = (Resolve-Path "release").Path + "\KrakenLauncher-Windows.zip"
+          if (Test-Path $zipPath) { Remove-Item -Force $zipPath }
+
+          Push-Location $unpacked
+          7z a -tzip -mx=5 $zipPath * | Out-Null
+          Pop-Location
+
+          Copy-Item -Force "public/art/project-black-hero.jpg" "release/project-black.jpg"
+
+          $version = $env:RELEASE_TAG -replace '^v', ''
+          $zipSize = (Get-Item $zipPath).Length
+          $zipHash = (Get-FileHash -Algorithm SHA1 $zipPath).Hash.ToLower()
+          $nowIso = (Get-Date).ToUniversalTime().ToString("yyyy-MM-ddTHH:mm:ssZ")
+
+          $updateJson = @{
+            format = 1
+            id = "launcher"
+            name = "Kraken Launcher"
+            studio = "Kraken Games Studio"
+            version = $version
+            date = $nowIso
+            size = $zipSize
+            notes = @(
+              "Standalone Battle.net-inspired desktop launcher (KrakenLauncher.exe) — no browser tab or Node.js required",
+              "Project Black comes pre-installed in Games/project-black and launches in its own native 3D game window",
+              "In-launcher Install, Update, Uninstall, and Show in Explorer backed by GitHub Releases"
+            )
+            download = "https://github.com/JohnTheKraken/kraken-launcher/releases/download/$($env:RELEASE_TAG)/KrakenLauncher-Windows.zip"
+            hash = $zipHash
+          } | ConvertTo-Json -Depth 4
+          Set-Content -Path "release/update.json" -Value $updateJson -Encoding UTF8
+
+          $manifest = Get-Content "games.manifest.json" -Raw | ConvertFrom-Json
+          $gamesList = @()
+          foreach ($g in $manifest.games) {
+            $gamesList += @{
+              id = $g.id
+              name = $g.title
+              tagline = $g.tagline
+              repo = $g.repository.repo
+              version = $g.version
+              date = $nowIso.Substring(0, 10)
+              about = @($g.controls | Select-Object -First 4 | ForEach-Object { "$($_.keys): $($_.action)" })
+            }
+          }
+          $gamesOnlineJson = @{ games = $gamesList } | ConvertTo-Json -Depth 5
+          Set-Content -Path "release/games-online.json" -Value $gamesOnlineJson -Encoding UTF8
 
       - name: Publish GitHub Release
+        shell: pwsh
         env:
           GH_TOKEN: ${{ github.token }}
           RELEASE_TAG: ${{ github.event_name == 'workflow_dispatch' && inputs.tag || github.ref_name }}
         run: |
-          VERSION="${RELEASE_TAG#v}"
-          if gh release view "$RELEASE_TAG" >/dev/null 2>&1; then
-            gh release upload "$RELEASE_TAG" \
-              release/KrakenLauncher-Portable.zip \
-              release/update.json \
-              release/games-online.json \
-              release/project-black.jpg \
+          $version = $env:RELEASE_TAG -replace '^v', ''
+          $notes = @(
+            '- Standalone Battle.net-inspired Windows desktop launcher (`KrakenLauncher.exe`) — no browser tab or Node.js required',
+            '- **Project Black** comes pre-installed in `Games/project-black` and launches in its own dedicated native 3D game window',
+            '- One-click **Install**, **Update**, **Uninstall**, and **Show in Explorer** powered by GitHub Releases',
+            '- Everything stays inside your unpacked folder: `Games/`, `Data/`, and `BUILDS/`'
+          ) -join "`n"
+
+          $exists = $false
+          try {
+            gh release view $env:RELEASE_TAG *> $null
+            if ($LASTEXITCODE -eq 0) { $exists = $true }
+          } catch {}
+
+          if ($exists) {
+            gh release upload $env:RELEASE_TAG `
+              release/KrakenLauncher-Windows.zip `
+              release/update.json `
+              release/games-online.json `
+              release/project-black.jpg `
               --clobber
-          else
-            gh release create "$RELEASE_TAG" \
-              --title "Kraken Launcher ${VERSION}" \
-              --notes "- First release of Kraken Launcher for Kraken Games Studio
-          - Everything stays in the launcher folder: Games, Data, and BUILDS
-          - Includes update.json and games-online.json studio manifests" \
-              release/KrakenLauncher-Portable.zip \
-              release/update.json \
-              release/games-online.json \
+          } else {
+            gh release create $env:RELEASE_TAG `
+              --title "Kraken Launcher $version" `
+              --notes $notes `
+              release/KrakenLauncher-Windows.zip `
+              release/update.json `
+              release/games-online.json `
               release/project-black.jpg
-          fi
+          }

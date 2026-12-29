@@ -15,6 +15,11 @@ import {
   saveLauncherSettings,
 } from './storage/launcherStore';
 import type {
+  DesktopGameState,
+  DownloadProgressEvent,
+  LauncherUpdateInfo,
+} from './types/desktop';
+import type {
   GameManifestEntry,
   GamePlayStats,
   GameRuntimeStatus,
@@ -22,9 +27,11 @@ import type {
   LaunchSourceMode,
 } from './types/launcher';
 import { AddGameModal } from './ui/AddGameModal';
+import { AllGamesView } from './ui/AllGamesView';
+import { type ActiveNavTab, DesktopChrome } from './ui/DesktopChrome';
 import { GameDetailView } from './ui/GameDetailView';
 import { GameStageOverlay } from './ui/GameStageOverlay';
-import { LibrarySidebar } from './ui/LibrarySidebar';
+import { PatchNotesView } from './ui/PatchNotesView';
 import { SettingsModal } from './ui/SettingsModal';
 import './style.css';
 
@@ -34,37 +41,46 @@ if (!appRoot) {
 }
 
 appRoot.innerHTML = `
-  <div class="launcher-shell" id="launcher-shell">
-    <aside class="launcher-sidebar" id="sidebar-root" aria-label="Game Library"></aside>
-    <div class="sidebar-scrim" id="sidebar-scrim" aria-hidden="true"></div>
-    <main class="launcher-main" id="detail-root"></main>
+  <div class="bnet-shell" id="bnet-shell">
+    <div class="bnet-chrome-root" id="chrome-root"></div>
+    <main class="bnet-content" id="content-root"></main>
   </div>
   <div class="stage-root" id="stage-root" aria-hidden="true"></div>
   <div class="modal-root" id="settings-modal-root" aria-hidden="true"></div>
   <div class="modal-root" id="add-game-modal-root" aria-hidden="true"></div>
 `;
 
-const shellEl = document.getElementById('launcher-shell')!;
-const sidebarRoot = document.getElementById('sidebar-root')!;
-const sidebarScrim = document.getElementById('sidebar-scrim')!;
-const detailRoot = document.getElementById('detail-root')!;
+const chromeRoot = document.getElementById('chrome-root')!;
+const contentRoot = document.getElementById('content-root')!;
 const stageRoot = document.getElementById('stage-root')!;
 const settingsModalRoot = document.getElementById('settings-modal-root')!;
 const addGameModalRoot = document.getElementById('add-game-modal-root')!;
 
+const desktop = window.krakenDesktop;
+const isDesktop = Boolean(desktop?.isDesktop);
+
 const games = getGames();
+let activeTab: ActiveNavTab = 'game';
 let selectedGameId = games[0]?.id ?? '';
 let searchQuery = '';
+let launcherVersion = '0.2.0';
+let isMaximized = false;
 let settings: LauncherSettings = loadLauncherSettings();
 let playStats: Record<string, GamePlayStats> = loadAllPlayStats();
 let statuses: Record<string, GameRuntimeStatus> = {};
-let isProbing = true;
+let desktopStates: Record<string, DesktopGameState> = {};
+let downloadProgressByGame: Record<string, DownloadProgressEvent | null> = {};
+let launcherUpdate: LauncherUpdateInfo | null = null;
+let isProbing = !isDesktop;
+let isCheckingUpdates = false;
 
-const setMobileDrawerOpen = (open: boolean): void => {
-  shellEl.classList.toggle('is-drawer-open', open);
+const openExternal = (url: string): void => {
+  if (desktop) {
+    void desktop.openExternal(url);
+  } else {
+    window.open(url, '_blank', 'noopener,noreferrer');
+  }
 };
-
-sidebarScrim.addEventListener('click', () => setMobileDrawerOpen(false));
 
 const stageOverlay = new GameStageOverlay(stageRoot, {
   onExit: (gameId, elapsedSeconds) => {
@@ -91,7 +107,48 @@ const settingsModal = new SettingsModal(settingsModalRoot, {
   },
 });
 
-const launchGame = (game: GameManifestEntry): void => {
+const handlePrimaryAction = async (game: GameManifestEntry): Promise<void> => {
+  const mode = getEffectiveSourceMode(game.id, settings);
+
+  if (desktop) {
+    const state = desktopStates[game.id];
+    if (state?.isPlaying) {
+      return;
+    }
+
+    if (mode === 'custom' || mode === 'dev') {
+      const target = resolveLaunchTarget(game, statuses[game.id], settings);
+      if (!target.url) {
+        settingsModal.open(games, settings, game.id);
+        return;
+      }
+      await desktop.launchGameWindow(game.id, {
+        customUrl: target.url,
+        fullscreen: settings.autoFullscreen,
+      });
+      return;
+    }
+
+    if (!state?.installed || state.updateAvailable) {
+      try {
+        const updated = await desktop.installOrUpdateGame(game.id);
+        desktopStates = { ...desktopStates, [game.id]: updated };
+        downloadProgressByGame = { ...downloadProgressByGame, [game.id]: null };
+        render();
+      } catch {
+        // Error state already emitted via onDownloadProgress
+        render();
+      }
+      return;
+    }
+
+    await desktop.launchGameWindow(game.id, {
+      fullscreen: settings.autoFullscreen,
+    });
+    return;
+  }
+
+  // Web preview fallback: launch inside embedded full-viewport Game Stage
   const target = resolveLaunchTarget(game, statuses[game.id], settings);
   if (!target.url) {
     settingsModal.open(games, settings, game.id);
@@ -103,65 +160,89 @@ const launchGame = (game: GameManifestEntry): void => {
   });
 };
 
-const probeOne = async (gameId: string): Promise<void> => {
-  const game = getGameById(gameId);
-  if (!game) {
+const refreshChecks = async (specificGameId?: string): Promise<void> => {
+  if (desktop) {
+    isCheckingUpdates = true;
+    render();
+    try {
+      const result = await desktop.checkUpdates();
+      desktopStates = result.games;
+      launcherUpdate = result.launcher;
+    } finally {
+      isCheckingUpdates = false;
+      render();
+    }
     return;
   }
-  isProbing = true;
-  render();
-  const checkDevServer = getEffectiveSourceMode(game.id, settings) === 'dev';
-  const result = await probeGameRuntime(game, fetch, { checkDevServer });
-  statuses = { ...statuses, [game.id]: result };
-  isProbing = false;
-  render();
-};
 
-const probeAll = async (): Promise<void> => {
   isProbing = true;
+  isCheckingUpdates = true;
   render();
+  const targetGames = specificGameId
+    ? games.filter((g) => g.id === specificGameId)
+    : games;
   const results = await Promise.all(
-    games.map((game) =>
+    targetGames.map((game) =>
       probeGameRuntime(game, fetch, {
         checkDevServer: getEffectiveSourceMode(game.id, settings) === 'dev',
       })
     )
   );
-  const nextStatuses: Record<string, GameRuntimeStatus> = {};
+  const nextStatuses = { ...statuses };
   for (const status of results) {
     nextStatuses[status.gameId] = status;
   }
   statuses = nextStatuses;
   isProbing = false;
+  isCheckingUpdates = false;
   render();
 };
 
-const sidebar = new LibrarySidebar(sidebarRoot, {
+const chrome = new DesktopChrome(chromeRoot, {
+  onSelectTab: (tab) => {
+    activeTab = tab;
+    render();
+  },
   onSelectGame: (gameId) => {
     selectedGameId = gameId;
-    setMobileDrawerOpen(false);
+    activeTab = 'game';
     render();
   },
-  onSearchChange: (query) => {
-    searchQuery = query;
-    render();
+  onCheckUpdates: () => {
+    void refreshChecks();
   },
   onOpenSettings: () => {
-    setMobileDrawerOpen(false);
     settingsModal.open(games, settings);
   },
   onOpenAddGame: () => {
-    setMobileDrawerOpen(false);
     addGameModal.open();
+  },
+  onOpenPortableRoot: () => {
+    void desktop?.openPortableRoot();
+  },
+  onOpenExternal: (url) => {
+    openExternal(url);
+  },
+  onWindowMinimize: () => {
+    void desktop?.windowMinimize();
+  },
+  onWindowToggleMaximize: () => {
+    void desktop?.windowToggleMaximize().then((max) => {
+      isMaximized = max;
+      render();
+    });
+  },
+  onWindowClose: () => {
+    void desktop?.windowClose();
   },
 });
 
-const detailView = new GameDetailView(detailRoot, {
-  onLaunchGame: (game) => {
-    launchGame(game);
+const detailView = new GameDetailView(contentRoot, {
+  onPrimaryAction: (game) => {
+    void handlePrimaryAction(game);
   },
-  onRefreshProbe: (gameId) => {
-    void probeOne(gameId);
+  onCheckUpdates: (gameId) => {
+    void refreshChecks(gameId);
   },
   onQuickSourceChange: (gameId, mode: LaunchSourceMode) => {
     const existing = settings.perGameOverrides[gameId] ?? {
@@ -183,8 +264,8 @@ const detailView = new GameDetailView(detailRoot, {
       settingsModal.open(games, settings, gameId);
       return;
     }
-    if (mode === 'dev') {
-      void probeOne(gameId);
+    if (mode === 'dev' && !desktop) {
+      void refreshChecks(gameId);
       return;
     }
     render();
@@ -192,27 +273,88 @@ const detailView = new GameDetailView(detailRoot, {
   onOpenGameSettings: (gameId) => {
     settingsModal.open(games, settings, gameId);
   },
-  onToggleMobileMenu: () => {
-    setMobileDrawerOpen(!shellEl.classList.contains('is-drawer-open'));
+  onOpenGameFolder: (gameId) => {
+    void desktop?.openGameFolder(gameId);
+  },
+  onUninstallGame: (gameId) => {
+    if (!desktop) {
+      return;
+    }
+    void desktop.uninstallGame(gameId).then((updated) => {
+      desktopStates = { ...desktopStates, [gameId]: updated };
+      render();
+    });
+  },
+  onOpenExternal: (url) => {
+    openExternal(url);
   },
 });
 
+const allGamesView = new AllGamesView(contentRoot, {
+  onSelectGame: (gameId) => {
+    selectedGameId = gameId;
+    activeTab = 'game';
+    render();
+  },
+  onQuickPlayOrInstall: (game) => {
+    selectedGameId = game.id;
+    activeTab = 'game';
+    render();
+    void handlePrimaryAction(game);
+  },
+  onSearchChange: (query) => {
+    searchQuery = query;
+    render();
+  },
+  onOpenAddGame: () => {
+    addGameModal.open();
+  },
+});
+
+const patchNotesView = new PatchNotesView(contentRoot);
+
 function render(): void {
-  sidebar.render({
+  chrome.render({
     studioName: LAUNCHER_MANIFEST.studio.name,
     studioGithubUrl: LAUNCHER_MANIFEST.studio.githubUrl,
+    launcherVersion,
+    isDesktop,
+    isMaximized,
+    activeTab,
     games,
     selectedGameId,
-    searchQuery,
     statuses,
+    desktopStates,
     settings,
-    isProbing,
+    launcherUpdate,
+    isCheckingUpdates,
   });
+
+  if (activeTab === 'all-games') {
+    allGamesView.render({
+      games,
+      searchQuery,
+      isDesktop,
+      statuses,
+      desktopStates,
+      playStats,
+      settings,
+    });
+    return;
+  }
+
+  if (activeTab === 'patch-notes') {
+    patchNotesView.render(games, launcherVersion);
+    return;
+  }
 
   const activeGame = getGameById(selectedGameId) ?? games[0];
   if (activeGame) {
     detailView.render({
       game: activeGame,
+      isDesktop,
+      desktopState: desktopStates[activeGame.id],
+      downloadProgress: downloadProgressByGame[activeGame.id] ?? null,
       status: statuses[activeGame.id],
       stats: playStats[activeGame.id] ?? createEmptyPlayStats(),
       settings,
@@ -237,11 +379,6 @@ window.addEventListener('keydown', (event) => {
     if (addGameModal.isOpen()) {
       event.preventDefault();
       addGameModal.close();
-      return;
-    }
-    if (shellEl.classList.contains('is-drawer-open')) {
-      event.preventDefault();
-      setMobileDrawerOpen(false);
     }
     return;
   }
@@ -256,9 +393,47 @@ window.addEventListener('keydown', (event) => {
     !addGameModal.isOpen()
   ) {
     event.preventDefault();
-    sidebar.focusSearch();
+    activeTab = 'all-games';
+    render();
+    allGamesView.focusSearch();
   }
 });
 
-render();
-void probeAll();
+// Boot desktop IPC subscriptions when running inside KrakenLauncher.exe
+if (desktop) {
+  desktop.onMaximizeChange((max) => {
+    isMaximized = max;
+    render();
+  });
+
+  desktop.onDownloadProgress((event) => {
+    downloadProgressByGame = { ...downloadProgressByGame, [event.gameId]: event };
+    render();
+  });
+
+  desktop.onGameSessionEnded(({ gameId, elapsedSeconds }) => {
+    playStats = recordGameSession(gameId, elapsedSeconds);
+    render();
+  });
+
+  desktop.onGameStateChanged((states) => {
+    desktopStates = states;
+    render();
+  });
+
+  void Promise.all([
+    desktop.getBootInfo(),
+    desktop.windowIsMaximized(),
+    desktop.getGameStates(),
+  ]).then(([boot, max, states]) => {
+    launcherVersion = boot.launcherVersion;
+    isMaximized = max;
+    desktopStates = states;
+    render();
+    // Run non-blocking background update check against GitHub Releases
+    void refreshChecks();
+  });
+} else {
+  render();
+  void refreshChecks();
+}
