@@ -7,9 +7,9 @@ on:
   workflow_dispatch:
     inputs:
       tag:
-        description: 'Release tag (e.g. v0.2.0)'
+        description: 'Release tag (e.g. v0.5.0)'
         required: true
-        default: 'v0.2.0'
+        default: 'v0.5.0'
 
 permissions:
   contents: write
@@ -20,30 +20,6 @@ jobs:
     steps:
       - name: Checkout kraken-launcher
         uses: actions/checkout@v4
-
-      - name: Checkout sibling project-black
-        uses: actions/checkout@v4
-        with:
-          repository: JohnTheKraken/project-black
-          path: _sibling_project_black
-
-      - name: Checkout sibling encore
-        uses: actions/checkout@v4
-        with:
-          repository: JohnTheKraken/encore
-          path: _sibling_encore
-
-      - name: Position sibling checkouts for sync script
-        shell: pwsh
-        run: |
-          if (Test-Path "_sibling_project_black/package.json") {
-            if (Test-Path "../project-black") { Remove-Item -Recurse -Force "../project-black" }
-            Move-Item "_sibling_project_black" "../project-black"
-          }
-          if (Test-Path "_sibling_encore/package.json") {
-            if (Test-Path "../encore") { Remove-Item -Recurse -Force "../encore" }
-            Move-Item "_sibling_encore" "../encore"
-          }
 
       - name: Setup Node.js
         uses: actions/setup-node@v4
@@ -57,7 +33,7 @@ jobs:
           npm run typecheck
           npm test
 
-      - name: Sync Project Black and build KrakenLauncher.exe
+      - name: Sync all manifest games and build KrakenLauncher.exe
         run: |
           npm run sync:games
           npm run dist:win
@@ -93,8 +69,14 @@ jobs:
           Pop-Location
           Copy-Item -Force $zipPath $versionedZipPath
 
-          Copy-Item -Force "public/art/project-black-hero.jpg" "release/project-black.jpg"
-          Copy-Item -Force "public/art/encore-hero.jpg" "release/encore.jpg"
+          $manifest = Get-Content "games.manifest.json" -Raw | ConvertFrom-Json
+          foreach ($g in $manifest.games) {
+            $heroRel = ($g.artwork.hero -replace '^\./', '')
+            $heroPath = Join-Path "public" $heroRel
+            if (Test-Path $heroPath) {
+              Copy-Item -Force $heroPath "release/$($g.id).jpg"
+            }
+          }
 
           $zipSize = (Get-Item $versionedZipPath).Length
           $zipHash = (Get-FileHash -Algorithm SHA1 $versionedZipPath).Hash.ToLower()
@@ -109,16 +91,15 @@ jobs:
             date = $nowIso
             size = $zipSize
             notes = @(
-              "One-click in-place Launcher Self-Updater — downloads, swaps files while preserving Data/ & Games/, and restarts automatically",
-              "Live Studio Catalog Sync — newly added Kraken Games Studio titles appear automatically on refresh",
-              "Includes ENCORE (Disco-Synth Rhythm Survivors) pre-installed in Games/encore alongside Project Black"
+              "Reliable PowerShell Self-Updater: fast async ZIP staging, full Electron child-process wait, spaces-in-path safe, and Data/updater.log diagnostics",
+              "Automatic Studio Game Discovery: new public Kraken Games Studio releases appear automatically in the library without reinstalling the launcher",
+              "Zero-delay GitHub API catalog sync, offline Data/catalog-cache.json persistence, and periodic background checks every 3 minutes"
             )
             download = "https://github.com/JohnTheKraken/kraken-launcher/releases/download/$($env:RELEASE_TAG)/$versionedZipName"
             hash = $zipHash
           } | ConvertTo-Json -Depth 4
           Set-Content -Path "release/update.json" -Value $updateJson -Encoding UTF8
 
-          $manifest = Get-Content "games.manifest.json" -Raw | ConvertFrom-Json
           $gamesList = @()
           foreach ($g in $manifest.games) {
             $gamesList += @{
@@ -141,14 +122,14 @@ jobs:
           RELEASE_TAG: ${{ github.event_name == 'workflow_dispatch' && inputs.tag || github.ref_name }}
         run: |
           $version = $env:RELEASE_TAG -replace '^v', ''
-          $versionedZip = "release/KrakenLauncher-Windows-v$version.zip"
           $notes = @(
-            '- **In-Place Self-Updater**: click **Update to vX.Y.Z** inside Kraken Launcher to download, apply, and restart automatically',
-            '- **Live Studio Game Catalog**: future studio games appear automatically when you refresh without reinstalling the launcher',
-            '- **NEW — ENCORE**: Disco-Synth Rhythm Survivors roguelite pre-installed in `Games/encore`',
-            '- **Project Black**: pre-installed in `Games/project-black` and launches in its own dedicated native 3D game window',
-            '- Everything stays inside your unpacked folder: `Games/`, `Data/`, and `BUILDS/`'
+            '- **Fixed Self-Updater**: fast async extraction (`tar.exe` / PowerShell), handles spaces in install paths cleanly, waits for all Electron helper processes to exit before swapping files, preserves `Data/` and already-updated `Games/`, and logs diagnostics to `Data/updater.log`',
+            '- **Automatic New Game Discovery**: Kraken Launcher now discovers newly released public repos under `JohnTheKraken` automatically via GitHub API, caches the catalog in `Data/catalog-cache.json`, and checks in the background every 3 minutes',
+            '- **Live Update & Discovery Banners**: shows live MB/s download progress, Restart to Update prompt, and Open Log button on any updater error',
+            '- Pre-bundles **Project Black** and **ENCORE** in `Games/`'
           ) -join "`n"
+
+          $assets = @(Get-ChildItem -Path "release" -File | ForEach-Object { $_.FullName })
 
           $exists = $false
           try {
@@ -157,22 +138,10 @@ jobs:
           } catch {}
 
           if ($exists) {
-            gh release upload $env:RELEASE_TAG `
-              $versionedZip `
-              release/KrakenLauncher-Windows.zip `
-              release/update.json `
-              release/games-online.json `
-              release/project-black.jpg `
-              release/encore.jpg `
-              --clobber
+            gh release upload $env:RELEASE_TAG @assets --clobber
           } else {
             gh release create $env:RELEASE_TAG `
               --title "Kraken Launcher $version" `
               --notes $notes `
-              $versionedZip `
-              release/KrakenLauncher-Windows.zip `
-              release/update.json `
-              release/games-online.json `
-              release/project-black.jpg `
-              release/encore.jpg
+              @assets
           }

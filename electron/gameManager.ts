@@ -1,4 +1,5 @@
 import AdmZip from 'adm-zip';
+import { spawn } from 'node:child_process';
 import {
   cpSync,
   createWriteStream,
@@ -13,7 +14,11 @@ import http from 'node:http';
 import https from 'node:https';
 import path from 'node:path';
 import type { DesktopGameState, DownloadProgressEvent } from '../src/types/desktop';
-import type { GameManifestEntry, SyncedBuildMetadata } from '../src/types/launcher';
+import type {
+  GameManifestEntry,
+  LauncherManifest,
+  SyncedBuildMetadata,
+} from '../src/types/launcher';
 
 export interface RemoteUpdateManifest {
   format?: number;
@@ -32,6 +37,26 @@ export interface PortableDirs {
   games: string;
   data: string;
   builds: string;
+}
+
+export interface StagedLauncherUpdate {
+  version: string;
+  stageDir: string;
+  scriptPath: string;
+  zipPath: string;
+  stagedAt: string;
+}
+
+interface GitHubRepoSummary {
+  name: string;
+  full_name: string;
+  description: string | null;
+  html_url: string;
+  default_branch: string;
+  fork: boolean;
+  archived: boolean;
+  private: boolean;
+  topics?: string[];
 }
 
 export function ensurePortableDirs(rootDir: string): PortableDirs {
@@ -94,7 +119,9 @@ export function inspectInstalledGame(
   let meta: Partial<SyncedBuildMetadata> | null = null;
   if (installed && existsSync(metaFile)) {
     try {
-      meta = JSON.parse(readFileSync(metaFile, 'utf8')) as Partial<SyncedBuildMetadata>;
+      meta = JSON.parse(readFileSync(metaFile, 'utf8').replace(/^\uFEFF/, '')) as Partial<
+        SyncedBuildMetadata
+      >;
     } catch {
       meta = null;
     }
@@ -129,7 +156,7 @@ export function inspectInstalledGame(
 export async function fetchJsonWithRedirects<T>(
   url: string,
   maxRedirects = 5,
-  timeoutMs = 8000
+  timeoutMs = 10000
 ): Promise<T | null> {
   return new Promise((resolve) => {
     const requestUrl = (currentUrl: string, remaining: number): void => {
@@ -138,8 +165,8 @@ export async function fetchJsonWithRedirects<T>(
         currentUrl,
         {
           headers: {
-            'User-Agent': 'KrakenLauncher/0.4.1',
-            Accept: 'application/json',
+            'User-Agent': 'KrakenLauncher/0.5.0',
+            Accept: 'application/vnd.github+json, application/json',
             'Cache-Control': 'no-cache',
             Pragma: 'no-cache',
           },
@@ -162,7 +189,8 @@ export async function fetchJsonWithRedirects<T>(
           res.on('data', (chunk: Buffer) => chunks.push(chunk));
           res.on('end', () => {
             try {
-              resolve(JSON.parse(Buffer.concat(chunks).toString('utf8')) as T);
+              const text = Buffer.concat(chunks).toString('utf8').replace(/^\uFEFF/, '');
+              resolve(JSON.parse(text) as T);
             } catch {
               resolve(null);
             }
@@ -192,32 +220,210 @@ export async function fetchRepoUpdateManifest(
   return manifest;
 }
 
+/**
+ * Fetches games.manifest.json from GitHub Contents API first (zero CDN cache delay)
+ * and falls back to raw.githubusercontent.com if the API is rate-limited.
+ */
 export async function fetchRemoteCatalogManifest(
   owner = 'JohnTheKraken',
   repo = 'kraken-launcher',
   branch = 'main'
-): Promise<import('../src/types/launcher').LauncherManifest | null> {
-  const url = `https://raw.githubusercontent.com/${owner}/${repo}/${branch}/games.manifest.json?t=${Date.now()}`;
-  const remote = await fetchJsonWithRedirects<import('../src/types/launcher').LauncherManifest>(url);
+): Promise<LauncherManifest | null> {
+  const apiUrl = `https://api.github.com/repos/${owner}/${repo}/contents/games.manifest.json?ref=${encodeURIComponent(branch)}`;
+  const apiPayload = await fetchJsonWithRedirects<{ content?: string; encoding?: string }>(apiUrl);
+  if (apiPayload?.content && apiPayload.encoding === 'base64') {
+    try {
+      const decoded = Buffer.from(apiPayload.content, 'base64')
+        .toString('utf8')
+        .replace(/^\uFEFF/, '');
+      const parsed = JSON.parse(decoded) as LauncherManifest;
+      if (parsed && Array.isArray(parsed.games) && parsed.games.length > 0) {
+        return parsed;
+      }
+    } catch {
+      // Fall through to raw URL fallback
+    }
+  }
+
+  const rawUrl = `https://raw.githubusercontent.com/${owner}/${repo}/${branch}/games.manifest.json?t=${Date.now()}`;
+  const remote = await fetchJsonWithRedirects<LauncherManifest>(rawUrl);
   if (!remote || !Array.isArray(remote.games) || remote.games.length === 0) {
     return null;
   }
   return remote;
 }
 
+function titleCaseFromRepo(repoName: string): string {
+  return repoName
+    .split(/[-_]+/)
+    .filter(Boolean)
+    .map((part) => part.charAt(0).toUpperCase() + part.slice(1))
+    .join(' ');
+}
+
+export function buildAutoDiscoveredGameEntry(
+  owner: string,
+  repo: {
+    name: string;
+    description: string | null;
+    html_url: string;
+    default_branch: string;
+  },
+  update: RemoteUpdateManifest
+): GameManifestEntry {
+  const id = repo.name.toLowerCase();
+  const title = update.name?.trim() || titleCaseFromRepo(repo.name);
+  const tagline =
+    repo.description?.trim() || `${title} — Kraken Games Studio release.`;
+  const version = update.version || '0.1.0';
+  const heroArt = `https://github.com/${owner}/${repo.name}/releases/latest/download/${repo.name}.jpg`;
+
+  return {
+    id,
+    title,
+    subtitle: 'Kraken Games Studio',
+    tagline,
+    description: tagline,
+    version,
+    stage: 'Release',
+    genres: ['Studio Release'],
+    players: 'Single-Player',
+    engine: 'Kraken Games Studio',
+    repository: {
+      owner,
+      repo: repo.name,
+      branch: repo.default_branch || 'main',
+      url: repo.html_url || `https://github.com/${owner}/${repo.name}`,
+      localSiblingPath: `../${repo.name}`,
+    },
+    launch: {
+      bundledPath: `./games/${id}/index.html`,
+      buildMetadataPath: `./games/${id}/.launcher-build.json`,
+      devUrl: 'http://localhost:5173',
+      buildCommand: 'npx vite build --base=./',
+      distDir: 'dist',
+    },
+    artwork: {
+      hero: heroArt,
+      cover: heroArt,
+      accentColor: '#e8c547',
+    },
+    controls: [],
+    releaseNotes: [
+      {
+        version,
+        date: update.date ? update.date.slice(0, 10) : 'Latest Release',
+        headline: `${title} v${version}`,
+        highlights:
+          update.notes && update.notes.length > 0
+            ? update.notes
+            : ['Auto-discovered from Kraken Games Studio GitHub Releases.'],
+      },
+    ],
+  };
+}
+
 /**
- * Merges a remotely fetched studio manifest with the locally bundled manifest so
- * newly released Kraken Games Studio titles appear automatically without waiting
- * for a manual reinstall.
+ * Automatically discovers any public game repository under the studio GitHub account
+ * that publishes a GitHub Release with `update.json` (even before it is manually
+ * added to `games.manifest.json`).
+ */
+export async function discoverStudioGames(
+  owner: string,
+  knownRepoNames: Set<string>,
+  launcherRepoName = 'kraken-launcher'
+): Promise<GameManifestEntry[]> {
+  const repos = await fetchJsonWithRedirects<GitHubRepoSummary[]>(
+    `https://api.github.com/users/${encodeURIComponent(owner)}/repos?per_page=100&sort=updated`
+  );
+  if (!Array.isArray(repos)) {
+    return [];
+  }
+
+  const candidates = repos.filter(
+    (repo) =>
+      !repo.fork &&
+      !repo.archived &&
+      !repo.private &&
+      repo.name.toLowerCase() !== launcherRepoName.toLowerCase() &&
+      !knownRepoNames.has(repo.name.toLowerCase())
+  );
+
+  const discovered = await Promise.all(
+    candidates.map(async (repo): Promise<GameManifestEntry | null> => {
+      const update = await fetchRepoUpdateManifest(owner, repo.name);
+      if (!update?.download) {
+        return null;
+      }
+
+      // Optional rich studio metadata in repo root (`kraken-game.json`)
+      const customMeta = await fetchJsonWithRedirects<Partial<GameManifestEntry>>(
+        `https://raw.githubusercontent.com/${owner}/${repo.name}/${repo.default_branch || 'main'}/kraken-game.json?t=${Date.now()}`
+      );
+      const base = buildAutoDiscoveredGameEntry(owner, repo, update);
+      if (!customMeta || typeof customMeta !== 'object') {
+        return base;
+      }
+      return {
+        ...base,
+        ...customMeta,
+        id: base.id,
+        repository: { ...base.repository, ...(customMeta.repository ?? {}) },
+        launch: { ...base.launch, ...(customMeta.launch ?? {}) },
+        artwork: { ...base.artwork, ...(customMeta.artwork ?? {}) },
+      };
+    })
+  );
+
+  return discovered.filter((item): item is GameManifestEntry => item !== null);
+}
+
+export function loadCachedCatalog(dataDir: string): LauncherManifest | null {
+  const cachePath = path.join(dataDir, 'catalog-cache.json');
+  if (!existsSync(cachePath)) {
+    return null;
+  }
+  try {
+    const parsed = JSON.parse(
+      readFileSync(cachePath, 'utf8').replace(/^\uFEFF/, '')
+    ) as LauncherManifest;
+    if (parsed && Array.isArray(parsed.games) && parsed.games.length > 0) {
+      return parsed;
+    }
+  } catch {
+    // Ignore corrupt cache
+  }
+  return null;
+}
+
+export function saveCachedCatalog(dataDir: string, manifest: LauncherManifest): void {
+  try {
+    mkdirSync(dataDir, { recursive: true });
+    writeFileSync(
+      path.join(dataDir, 'catalog-cache.json'),
+      `${JSON.stringify(manifest, null, 2)}\n`,
+      'utf8'
+    );
+  } catch {
+    // Ignore cache write failures
+  }
+}
+
+/**
+ * Merges a remotely fetched studio manifest and any auto-discovered GitHub studio games
+ * with the locally bundled manifest so new Kraken Games Studio titles appear automatically
+ * without waiting for a manual launcher reinstall.
  */
 export function mergeManifests(
-  localManifest: import('../src/types/launcher').LauncherManifest,
-  remoteManifest: import('../src/types/launcher').LauncherManifest | null,
-  distDir?: string
-): import('../src/types/launcher').LauncherManifest {
-  if (!remoteManifest || !Array.isArray(remoteManifest.games) || remoteManifest.games.length === 0) {
-    return localManifest;
-  }
+  localManifest: LauncherManifest,
+  remoteManifest: LauncherManifest | null,
+  distDir?: string,
+  discoveredGames: GameManifestEntry[] = []
+): LauncherManifest {
+  const baseManifest =
+    remoteManifest && Array.isArray(remoteManifest.games) && remoteManifest.games.length > 0
+      ? remoteManifest
+      : localManifest;
 
   const rawArtBase =
     'https://raw.githubusercontent.com/JohnTheKraken/kraken-launcher/main/public';
@@ -233,7 +439,7 @@ export function mergeManifests(
     return `${rawArtBase}/${cleanRel}`;
   };
 
-  const mergedGames = remoteManifest.games.map((game) => ({
+  const mergedGames = baseManifest.games.map((game) => ({
     ...game,
     artwork: {
       ...game.artwork,
@@ -242,17 +448,33 @@ export function mergeManifests(
     },
   }));
 
-  // Keep any local-only dev games not yet pushed to remote
-  const remoteIds = new Set(mergedGames.map((g) => g.id));
+  const seenIds = new Set(mergedGames.map((g) => g.id.toLowerCase()));
+  const seenRepos = new Set(mergedGames.map((g) => g.repository.repo.toLowerCase()));
+
+  // Preserve any locally bundled games not present in remote
   for (const localGame of localManifest.games) {
-    if (!remoteIds.has(localGame.id)) {
+    if (!seenIds.has(localGame.id.toLowerCase())) {
       mergedGames.push(localGame);
+      seenIds.add(localGame.id.toLowerCase());
+      seenRepos.add(localGame.repository.repo.toLowerCase());
+    }
+  }
+
+  // Append newly auto-discovered studio repos that aren't in games.manifest.json yet
+  for (const discovered of discoveredGames) {
+    if (
+      !seenIds.has(discovered.id.toLowerCase()) &&
+      !seenRepos.has(discovered.repository.repo.toLowerCase())
+    ) {
+      mergedGames.push(discovered);
+      seenIds.add(discovered.id.toLowerCase());
+      seenRepos.add(discovered.repository.repo.toLowerCase());
     }
   }
 
   return {
-    ...localManifest,
-    studio: remoteManifest.studio ?? localManifest.studio,
+    schemaVersion: baseManifest.schemaVersion ?? localManifest.schemaVersion,
+    studio: baseManifest.studio ?? localManifest.studio,
     games: mergedGames,
   };
 }
@@ -262,79 +484,109 @@ export async function downloadFileWithProgress(
   destPath: string,
   gameId: string,
   onProgress: (event: DownloadProgressEvent) => void,
-  maxRedirects = 6
+  maxRedirects = 6,
+  retries = 1
 ): Promise<void> {
   mkdirSync(path.dirname(destPath), { recursive: true });
 
-  return new Promise((resolve, reject) => {
-    const startDownload = (currentUrl: string, remaining: number): void => {
-      const client = currentUrl.startsWith('https:') ? https : http;
-      const req = client.get(
-        currentUrl,
-        {
-          headers: {
-            'User-Agent': 'KrakenLauncher/0.4.1',
-            'Cache-Control': 'no-cache',
+  const attemptOnce = (): Promise<void> =>
+    new Promise((resolve, reject) => {
+      const startDownload = (currentUrl: string, remaining: number): void => {
+        const client = currentUrl.startsWith('https:') ? https : http;
+        const req = client.get(
+          currentUrl,
+          {
+            headers: {
+              'User-Agent': 'KrakenLauncher/0.5.0',
+            },
+            timeout: 30000,
           },
-        },
-        (res) => {
-          const status = res.statusCode ?? 0;
-          if ([301, 302, 303, 307, 308].includes(status) && res.headers.location && remaining > 0) {
-            res.resume();
-            const next = new URL(res.headers.location, currentUrl).toString();
-            startDownload(next, remaining - 1);
-            return;
-          }
-          if (status < 200 || status >= 300) {
-            res.resume();
-            reject(new Error(`Download failed with HTTP ${status}`));
-            return;
-          }
-
-          const totalBytes = Number.parseInt(res.headers['content-length'] ?? '0', 10) || 0;
-          let downloadedBytes = 0;
-          const startedAt = Date.now();
-          let lastEmit = 0;
-
-          const out = createWriteStream(destPath);
-          res.on('data', (chunk: Buffer) => {
-            downloadedBytes += chunk.length;
-            const now = Date.now();
-            if (now - lastEmit >= 120 || (totalBytes > 0 && downloadedBytes >= totalBytes)) {
-              lastEmit = now;
-              const elapsedSec = Math.max(0.05, (now - startedAt) / 1000);
-              const percent =
-                totalBytes > 0 ? Math.min(99, Math.round((downloadedBytes / totalBytes) * 100)) : 50;
-              onProgress({
-                gameId,
-                phase: 'downloading',
-                percent,
-                downloadedBytes,
-                totalBytes,
-                bytesPerSecond: Math.round(downloadedBytes / elapsedSec),
-              });
+          (res) => {
+            const status = res.statusCode ?? 0;
+            if (
+              [301, 302, 303, 307, 308].includes(status) &&
+              res.headers.location &&
+              remaining > 0
+            ) {
+              res.resume();
+              const next = new URL(res.headers.location, currentUrl).toString();
+              startDownload(next, remaining - 1);
+              return;
             }
-          });
+            if (status < 200 || status >= 300) {
+              res.resume();
+              reject(new Error(`Download failed with HTTP ${status}`));
+              return;
+            }
 
-          res.pipe(out);
-          out.on('finish', () => {
-            out.close(() => resolve());
-          });
-          out.on('error', (err) => {
-            rmSync(destPath, { force: true });
-            reject(err);
-          });
-        }
-      );
+            const totalBytes = Number.parseInt(res.headers['content-length'] ?? '0', 10) || 0;
+            let downloadedBytes = 0;
+            const startedAt = Date.now();
+            let lastEmit = 0;
 
-      req.on('error', (err) => {
-        rmSync(destPath, { force: true });
-        reject(err);
-      });
-    };
+            const out = createWriteStream(destPath);
+            res.on('data', (chunk: Buffer) => {
+              downloadedBytes += chunk.length;
+              const now = Date.now();
+              if (now - lastEmit >= 120 || (totalBytes > 0 && downloadedBytes >= totalBytes)) {
+                lastEmit = now;
+                const elapsedSec = Math.max(0.05, (now - startedAt) / 1000);
+                const percent =
+                  totalBytes > 0
+                    ? Math.min(99, Math.round((downloadedBytes / totalBytes) * 100))
+                    : 50;
+                onProgress({
+                  gameId,
+                  phase: 'downloading',
+                  percent,
+                  downloadedBytes,
+                  totalBytes,
+                  bytesPerSecond: Math.round(downloadedBytes / elapsedSec),
+                });
+              }
+            });
 
-    startDownload(url, maxRedirects);
-  });
+            res.on('error', (err) => {
+              out.destroy();
+              rmSync(destPath, { force: true });
+              reject(err);
+            });
+
+            res.pipe(out);
+            out.on('finish', () => {
+              out.close(() => resolve());
+            });
+            out.on('error', (err) => {
+              rmSync(destPath, { force: true });
+              reject(err);
+            });
+          }
+        );
+
+        req.on('timeout', () => {
+          req.destroy(new Error('Download timed out while waiting for GitHub'));
+        });
+
+        req.on('error', (err) => {
+          rmSync(destPath, { force: true });
+          reject(err);
+        });
+      };
+
+      startDownload(url, maxRedirects);
+    });
+
+  let lastErr: unknown;
+  for (let i = 0; i <= retries; i += 1) {
+    try {
+      await attemptOnce();
+      return;
+    } catch (err) {
+      lastErr = err;
+      rmSync(destPath, { force: true });
+    }
+  }
+  throw lastErr instanceof Error ? lastErr : new Error(String(lastErr));
 }
 
 export function extractGameArchive(
@@ -418,20 +670,57 @@ export function uninstallGameDir(gamesDir: string, gameId: string): void {
   rmSync(targetDir, { recursive: true, force: true });
 }
 
+function runSpawnAsync(command: string, args: string[]): Promise<void> {
+  return new Promise((resolve, reject) => {
+    const child = spawn(command, args, {
+      stdio: ['ignore', 'ignore', 'pipe'],
+      windowsHide: true,
+    });
+    const stderrChunks: Buffer[] = [];
+    child.stderr?.on('data', (chunk: Buffer) => stderrChunks.push(chunk));
+    child.on('error', reject);
+    child.on('close', (code) => {
+      if (code === 0) {
+        resolve();
+      } else {
+        const msg = Buffer.concat(stderrChunks).toString('utf8').trim();
+        reject(new Error(`${command} exited with code ${code}${msg ? `: ${msg}` : ''}`));
+      }
+    });
+  });
+}
+
+function escapePowerShellSingleQuoted(value: string): string {
+  return value.replace(/'/g, "''");
+}
+
 /**
- * Extracts a downloaded Kraken Launcher release ZIP into BUILDS/_launcher_update
- * and writes a detached Windows .cmd handoff script that waits for the running
- * KrakenLauncher.exe process to exit, overlays the updated launcher binaries &
- * newly bundled games while preserving Data/ and BUILDS/, and relaunches.
+ * Extracts a large launcher ZIP off the main Electron thread on Windows using native
+ * tar.exe (fast, low-memory) with PowerShell Expand-Archive fallback, and AdmZip
+ * on non-Windows environments.
  */
-export function stageLauncherSelfUpdate(
-  zipPath: string,
-  portableDirs: PortableDirs,
-  currentPid: number
-): { stageDir: string; scriptPath: string } {
-  const stageDir = path.join(portableDirs.builds, '_launcher_update');
+export async function extractLauncherArchiveAsync(zipPath: string, stageDir: string): Promise<void> {
   rmSync(stageDir, { recursive: true, force: true });
   mkdirSync(stageDir, { recursive: true });
+
+  if (process.platform === 'win32') {
+    try {
+      await runSpawnAsync('tar.exe', ['-xf', zipPath, '-C', stageDir]);
+      return;
+    } catch {
+      const psZip = escapePowerShellSingleQuoted(zipPath);
+      const psStage = escapePowerShellSingleQuoted(stageDir);
+      await runSpawnAsync('powershell.exe', [
+        '-NoProfile',
+        '-NonInteractive',
+        '-ExecutionPolicy',
+        'Bypass',
+        '-Command',
+        `Expand-Archive -LiteralPath '${psZip}' -DestinationPath '${psStage}' -Force`,
+      ]);
+      return;
+    }
+  }
 
   const zip = new AdmZip(zipPath);
   for (const entry of zip.getEntries()) {
@@ -450,34 +739,175 @@ export function stageLauncherSelfUpdate(
     mkdirSync(path.dirname(destFile), { recursive: true });
     writeFileSync(destFile, entry.getData());
   }
+}
+
+export function buildWindowsUpdaterScript(
+  stageDir: string,
+  portableDirs: PortableDirs,
+  currentPid: number,
+  targetVersion: string
+): string {
+  const rootNoTrail = portableDirs.root.replace(/[\\/]+$/, '');
+  const stageNoTrail = stageDir.replace(/[\\/]+$/, '');
+  const logFile = path.join(portableDirs.data, 'updater.log');
+  const markerFile = path.join(portableDirs.builds, '_staged_update.json');
+
+  const psRoot = escapePowerShellSingleQuoted(rootNoTrail);
+  const psStage = escapePowerShellSingleQuoted(stageNoTrail);
+  const psLog = escapePowerShellSingleQuoted(logFile);
+  const psMarker = escapePowerShellSingleQuoted(markerFile);
+  const psVersion = escapePowerShellSingleQuoted(targetVersion);
+
+  return [
+    "$ErrorActionPreference = 'Continue'",
+    `$TargetPid = ${currentPid}`,
+    `$RootDir = '${psRoot}'`,
+    `$StageDir = '${psStage}'`,
+    `$LogFile = '${psLog}'`,
+    `$MarkerFile = '${psMarker}'`,
+    `$TargetVersion = '${psVersion}'`,
+    '',
+    'function Write-Log([string]$Msg) {',
+    '  $ts = (Get-Date).ToString("yyyy-MM-dd HH:mm:ss")',
+    '  try { Add-Content -LiteralPath $LogFile -Value "[$ts] $Msg" -Encoding UTF8 } catch {}',
+    '}',
+    '',
+    'Write-Log "=== Starting Kraken Launcher self-update to v$TargetVersion (PID $TargetPid) ==="',
+    'Write-Log "RootDir: $RootDir"',
+    'Write-Log "StageDir: $StageDir"',
+    '',
+    '# Wait for main process and all KrakenLauncher child processes in this folder to exit',
+    '$deadline = (Get-Date).AddSeconds(20)',
+    '$killAt = (Get-Date).AddSeconds(8)',
+    'while ((Get-Date) -lt $deadline) {',
+    '  $alive = @()',
+    '  try {',
+    '    $mainProc = Get-Process -Id $TargetPid -ErrorAction SilentlyContinue',
+    '    if ($mainProc) { $alive += $mainProc }',
+    '  } catch {}',
+    '  try {',
+    '    $siblings = Get-Process -Name "KrakenLauncher" -ErrorAction SilentlyContinue | Where-Object {',
+    '      try { $_.Path -and $_.Path.StartsWith($RootDir, [System.StringComparison]::OrdinalIgnoreCase) } catch { $false }',
+    '    }',
+    '    if ($siblings) { $alive += $siblings }',
+    '  } catch {}',
+    '  $alive = $alive | Sort-Object Id -Unique',
+    '  if (-not $alive -or $alive.Count -eq 0) { break }',
+    '  if ((Get-Date) -gt $killAt) {',
+    '    Write-Log "Stopping lingering KrakenLauncher helper processes: $(($alive | ForEach-Object Id) -join \", \")"',
+    '    foreach ($p in $alive) { try { Stop-Process -Id $p.Id -Force -ErrorAction SilentlyContinue } catch {} }',
+    '  }',
+    '  Start-Sleep -Milliseconds 350',
+    '}',
+    'Start-Sleep -Milliseconds 600',
+    '',
+    '# 1. Overlay launcher binaries while preserving Data/, BUILDS/, and Games/',
+    'Write-Log "Running robocopy for launcher binaries..."',
+    '& robocopy $StageDir $RootDir /E /R:12 /W:1 /NFL /NDL /NJH /NJS /XD Data BUILDS Games | Out-Null',
+    '$rc = $LASTEXITCODE',
+    'Write-Log "Launcher robocopy exit code: $rc"',
+    'if ($rc -ge 8) {',
+    '  Write-Log "ERROR: robocopy failed with code $rc. Retrying once after 2s..."',
+    '  Start-Sleep -Seconds 2',
+    '  & robocopy $StageDir $RootDir /E /R:10 /W:1 /NFL /NDL /NJH /NJS /XD Data BUILDS Games | Out-Null',
+    '  $rc = $LASTEXITCODE',
+    '  Write-Log "Retry robocopy exit code: $rc"',
+    '}',
+    '',
+    '# 2. Install any newly bundled games without downgrading existing user-updated games',
+    '$stagedGames = Join-Path $StageDir "Games"',
+    '$destGames = Join-Path $RootDir "Games"',
+    'if (Test-Path -LiteralPath $stagedGames) {',
+    '  New-Item -ItemType Directory -Force -Path $destGames | Out-Null',
+    '  Get-ChildItem -LiteralPath $stagedGames -Directory | ForEach-Object {',
+    '    $gId = $_.Name',
+    '    $destGameDir = Join-Path $destGames $gId',
+    '    $destIndex = Join-Path $destGameDir "index.html"',
+    '    if (-not (Test-Path -LiteralPath $destIndex)) {',
+    '      Write-Log "Installing newly bundled game: $gId"',
+    '      & robocopy $_.FullName $destGameDir /E /R:6 /W:1 /NFL /NDL /NJH /NJS | Out-Null',
+    '    } else {',
+    '      Write-Log "Preserving existing installed game: $gId"',
+    '    }',
+    '  }',
+    '}',
+    '',
+    '# Clean up marker & staging directory before relaunch',
+    'try { if (Test-Path -LiteralPath $MarkerFile) { Remove-Item -LiteralPath $MarkerFile -Force -ErrorAction SilentlyContinue } } catch {}',
+    'try { if (Test-Path -LiteralPath $StageDir) { Remove-Item -LiteralPath $StageDir -Recurse -Force -ErrorAction SilentlyContinue } } catch {}',
+    '',
+    '$exePath = Join-Path $RootDir "KrakenLauncher.exe"',
+    'Write-Log "Relaunching $exePath"',
+    'if (Test-Path -LiteralPath $exePath) {',
+    '  Start-Process -FilePath $exePath -WorkingDirectory $RootDir',
+    '} else {',
+    '  Write-Log "ERROR: KrakenLauncher.exe not found at $exePath"',
+    '}',
+    'Write-Log "=== Self-update script complete ==="',
+    '',
+  ].join('\r\n');
+}
+
+export function getStagedMarkerPath(portableDirs: PortableDirs): string {
+  return path.join(portableDirs.builds, '_staged_update.json');
+}
+
+export function loadStagedLauncherUpdate(portableDirs: PortableDirs): StagedLauncherUpdate | null {
+  const markerPath = getStagedMarkerPath(portableDirs);
+  if (!existsSync(markerPath)) {
+    return null;
+  }
+  try {
+    const parsed = JSON.parse(
+      readFileSync(markerPath, 'utf8').replace(/^\uFEFF/, '')
+    ) as StagedLauncherUpdate;
+    if (
+      parsed &&
+      typeof parsed.version === 'string' &&
+      typeof parsed.stageDir === 'string' &&
+      typeof parsed.scriptPath === 'string' &&
+      existsSync(path.join(parsed.stageDir, 'KrakenLauncher.exe')) &&
+      existsSync(parsed.scriptPath)
+    ) {
+      return parsed;
+    }
+  } catch {
+    // Ignore invalid marker
+  }
+  return null;
+}
+
+/**
+ * Extracts a downloaded Kraken Launcher release ZIP asynchronously into BUILDS/_launcher_update
+ * and writes a PowerShell handoff script (apply-launcher-update.ps1) that handles spaces in paths,
+ * waits for all KrakenLauncher processes to exit, overlays binaries safely while preserving
+ * Data/, BUILDS/, and existing updated Games/, logs to Data/updater.log, and relaunches.
+ */
+export async function stageLauncherSelfUpdate(
+  zipPath: string,
+  portableDirs: PortableDirs,
+  currentPid: number,
+  targetVersion = 'latest'
+): Promise<StagedLauncherUpdate> {
+  const stageDir = path.join(portableDirs.builds, '_launcher_update');
+  await extractLauncherArchiveAsync(zipPath, stageDir);
 
   if (!existsSync(path.join(stageDir, 'KrakenLauncher.exe'))) {
     rmSync(stageDir, { recursive: true, force: true });
     throw new Error('Downloaded launcher archive does not contain KrakenLauncher.exe');
   }
 
-  const scriptPath = path.join(portableDirs.builds, 'apply-launcher-update.cmd');
-  const scriptLines = [
-    '@echo off',
-    'setlocal',
-    `set "TARGET_PID=${currentPid}"`,
-    `set "STAGE_DIR=${stageDir}"`,
-    `set "ROOT_DIR=${portableDirs.root}"`,
-    'echo Applying Kraken Launcher update...',
-    ':wait_loop',
-    'tasklist /FI "PID eq %TARGET_PID%" 2>NUL | find /I "%TARGET_PID%" >NUL',
-    'if not errorlevel 1 (',
-    '  timeout /t 1 /nobreak >NUL',
-    '  goto wait_loop',
-    ')',
-    'timeout /t 1 /nobreak >NUL',
-    'robocopy "%STAGE_DIR%" "%ROOT_DIR%" /E /R:8 /W:1 /XD Data BUILDS >NUL',
-    'start "" "%ROOT_DIR%\\KrakenLauncher.exe"',
-    'rmdir /S /Q "%STAGE_DIR%" 2>NUL',
-    'del /F /Q "%~f0" 2>NUL',
-  ];
-  writeFileSync(scriptPath, `${scriptLines.join('\r\n')}\r\n`, 'utf8');
+  const scriptPath = path.join(portableDirs.builds, 'apply-launcher-update.ps1');
+  const scriptContent = buildWindowsUpdaterScript(stageDir, portableDirs, currentPid, targetVersion);
+  writeFileSync(scriptPath, scriptContent, 'utf8');
 
-  return { stageDir, scriptPath };
+  const staged: StagedLauncherUpdate = {
+    version: targetVersion,
+    stageDir,
+    scriptPath,
+    zipPath,
+    stagedAt: new Date().toISOString(),
+  };
+  writeFileSync(getStagedMarkerPath(portableDirs), `${JSON.stringify(staged, null, 2)}\n`, 'utf8');
+  return staged;
 }
-
