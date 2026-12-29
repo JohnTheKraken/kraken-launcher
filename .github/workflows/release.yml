@@ -27,12 +27,22 @@ jobs:
           repository: JohnTheKraken/project-black
           path: _sibling_project_black
 
-      - name: Position sibling checkout for sync script
+      - name: Checkout sibling encore
+        uses: actions/checkout@v4
+        with:
+          repository: JohnTheKraken/encore
+          path: _sibling_encore
+
+      - name: Position sibling checkouts for sync script
         shell: pwsh
         run: |
           if (Test-Path "_sibling_project_black/package.json") {
             if (Test-Path "../project-black") { Remove-Item -Recurse -Force "../project-black" }
             Move-Item "_sibling_project_black" "../project-black"
+          }
+          if (Test-Path "_sibling_encore/package.json") {
+            if (Test-Path "../encore") { Remove-Item -Recurse -Force "../encore" }
+            Move-Item "_sibling_encore" "../encore"
           }
 
       - name: Setup Node.js

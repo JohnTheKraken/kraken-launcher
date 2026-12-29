@@ -20,6 +20,12 @@ describe('catalog registry', () => {
     expect(projectBlack?.repository.owner).toBe('JohnTheKraken');
     expect(projectBlack?.repository.repo).toBe('project-black');
     expect(projectBlack?.launch.bundledPath).toBe('./games/project-black/index.html');
+
+    const encore = getGameById('encore');
+    expect(encore).toBeDefined();
+    expect(encore?.repository.owner).toBe('JohnTheKraken');
+    expect(encore?.repository.repo).toBe('encore');
+    expect(encore?.launch.bundledPath).toBe('./games/encore/index.html');
   });
 
   it('filters games by title, genre, engine, and repository slug', () => {
@@ -28,6 +34,8 @@ describe('catalog registry', () => {
     expect(filterGames(games, 'three.js')).toHaveLength(1);
     expect(filterGames(games, 'Action RPG')).toHaveLength(1);
     expect(filterGames(games, 'JohnTheKraken/project-black')).toHaveLength(1);
+    expect(filterGames(games, 'Rhythm')).toHaveLength(1);
+    expect(filterGames(games, 'JohnTheKraken/encore')).toHaveLength(1);
     expect(filterGames(games, 'nonexistent-title')).toHaveLength(0);
   });
 

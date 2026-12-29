@@ -17,6 +17,7 @@ Looking for older versions or release manifests (`update.json`, `games-online.js
 ## Games
 
 - **Project Black**: isometric 3D sci-fi ARPG combat testing room — slash with a Mono-Edge blade, fire piercing Arc Rails, and fight articulated Chrome Skeletons. [Game page](https://github.com/JohnTheKraken/project-black)
+- **ENCORE**: disco-synth rhythm survivors roguelite — play as a futuristic Bard whose drafted instrument skills layer into a live procedural soundtrack unique to every run. [Game page](https://github.com/JohnTheKraken/encore)
 
 These are early studio builds. Everything stays in the folder you unpack the launcher in: games in `Games`, settings and playtime in `Data`, and downloaded updates in `BUILDS`. To remove a game, open the gear menu next to **PLAY** and choose **Uninstall** (or delete its folder in `Games`).
 

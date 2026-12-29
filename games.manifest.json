@@ -66,6 +66,58 @@
           ]
         }
       ]
+    },
+    {
+      "id": "encore",
+      "title": "ENCORE",
+      "subtitle": "Disco-Synth Rhythm Survivors",
+      "tagline": "Rhythm-infused survivors roguelite where every drafted instrument layers into a live procedural track.",
+      "description": "Hit the neon LED dancefloor as Vesper, a disco-synth Bard battling beat-synced swarms and DJ Null. Every instrument skill you draft — from Four-on-the-Floor Drums and Funk Slap Bass to Arp Star Synth, Disco Brass, Laser Strings, 808 Turntables, and Talkbox Vocoder — layers live into a multi-track Web Audio song unique to your run. Nail on-beat Accent Strikes, Groove Dashes, and Encore Drops to unleash Fever Overdrive.",
+      "version": "0.1.0",
+      "stage": "Prototype",
+      "genres": ["Rhythm", "Survivors", "Roguelite"],
+      "players": "Single-Player",
+      "engine": "HTML5 Canvas · Web Audio · TypeScript",
+      "repository": {
+        "owner": "JohnTheKraken",
+        "repo": "encore",
+        "branch": "main",
+        "url": "https://github.com/JohnTheKraken/encore",
+        "localSiblingPath": "../encore"
+      },
+      "launch": {
+        "bundledPath": "./games/encore/index.html",
+        "buildMetadataPath": "./games/encore/.launcher-build.json",
+        "devUrl": "http://localhost:5175",
+        "buildCommand": "npx vite build --base=./",
+        "distDir": "dist"
+      },
+      "artwork": {
+        "hero": "./art/encore-hero.jpg",
+        "cover": "./art/encore-cover.jpg",
+        "accentColor": "#ff3d81"
+      },
+      "controls": [
+        { "keys": "WASD / Arrows", "action": "Move Bard" },
+        { "keys": "LMB / J", "action": "Beat Accent Strike (On-Beat Bonus)" },
+        { "keys": "Space / Shift", "action": "Groove Dash (i-frames & Beat Wake)" },
+        { "keys": "E / RMB", "action": "Encore Drop (Fever Overdrive)" },
+        { "keys": "1 / 2 / 3", "action": "Pick Mix Tape Draft Card" },
+        { "keys": "M", "action": "Mute / Unmute Audio" },
+        { "keys": "ESC", "action": "Pause, Live Stem Mixer & Calibration" }
+      ],
+      "releaseNotes": [
+        {
+          "version": "0.1.0",
+          "date": "Initial Release",
+          "headline": "Disco-Synth Rhythm Survivors & Generative 8-Stem Web Audio Engine",
+          "highlights": [
+            "8 playable instrument weapons that compose a live harmonically-locked disco-synth soundtrack across 3 selectable stage tracks & BPMs.",
+            "Dead-as-Disco hybrid rhythm combat with zero-latency Beat Bar, on-beat Accent Strikes, Groove Dash cooldown refunds, and Fever Overdrive Drops.",
+            "Live Multi-Track EQ HUD, pause-menu Stem Mixer (Mute/Solo), audio latency calibration, and end-of-run custom track playback."
+          ]
+        }
+      ]
     }
   ]
 }
