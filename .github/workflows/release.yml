@@ -7,9 +7,9 @@ on:
   workflow_dispatch:
     inputs:
       tag:
-        description: 'Release tag (e.g. v0.5.0)'
+        description: 'Release tag (e.g. v1.0.0)'
         required: true
-        default: 'v0.5.0'
+        default: 'v1.0.0'
 
 permissions:
   contents: write
@@ -33,48 +33,77 @@ jobs:
           npm run typecheck
           npm test
 
-      - name: Sync all manifest games and build KrakenLauncher.exe
+      - name: Sync all manifest games and build NSIS Installer + Unpacked Launcher
         run: |
           npm run sync:games
           npm run dist:win
 
-      - name: Assemble portable KrakenLauncher-Windows.zip and manifests
+      - name: Assemble KrakenLauncher-Setup.exe, latest.yml, blockmap, and portable ZIP
         shell: pwsh
         env:
           RELEASE_TAG: ${{ github.event_name == 'workflow_dispatch' && inputs.tag || github.ref_name }}
         run: |
-          $unpacked = "release-desktop/win-unpacked"
+          $version = $env:RELEASE_TAG -replace '^v', ''
+          $outDir = "release-desktop"
+          $unpacked = "$outDir/win-unpacked"
+          $versionedSetup = "$outDir/KrakenLauncher-Setup-$version.exe"
+          $blockmap = "$versionedSetup.blockmap"
+          $latestYml = "$outDir/latest.yml"
+
           if (-not (Test-Path "$unpacked/KrakenLauncher.exe")) {
             throw "Expected $unpacked/KrakenLauncher.exe not found!"
           }
-
-          New-Item -ItemType Directory -Force -Path "$unpacked/Games" | Out-Null
-          New-Item -ItemType Directory -Force -Path "$unpacked/Data" | Out-Null
-          New-Item -ItemType Directory -Force -Path "$unpacked/BUILDS" | Out-Null
-          if (Test-Path "public/games") {
-            Copy-Item -Recurse -Force "public/games/*" "$unpacked/Games/"
+          if (-not (Test-Path $versionedSetup)) {
+            throw "Expected NSIS installer $versionedSetup not found!"
           }
-          Copy-Item -Force "runtime/How to play.md" "$unpacked/How to play.md"
+          if (-not (Test-Path $latestYml)) {
+            throw "Expected electron-updater manifest $latestYml not found!"
+          }
 
-          $version = $env:RELEASE_TAG -replace '^v', ''
           New-Item -ItemType Directory -Force -Path "release" | Out-Null
+          Copy-Item -Force $versionedSetup "release/KrakenLauncher-Setup-$version.exe"
+          Copy-Item -Force $versionedSetup "release/KrakenLauncher-Setup.exe"
+          Copy-Item -Force $latestYml "release/latest.yml"
+          if (Test-Path $blockmap) {
+            Copy-Item -Force $blockmap "release/KrakenLauncher-Setup-$version.exe.blockmap"
+          }
+
+          # Build portable ZIP with .portable marker so it keeps Games/Data/BUILDS local
+          $portableStage = "release/_portable_stage"
+          if (Test-Path $portableStage) { Remove-Item -Recurse -Force $portableStage }
+          Copy-Item -Recurse -Force $unpacked $portableStage
+          Set-Content -Path "$portableStage/.portable" -Value "portable=true" -Encoding UTF8
+          New-Item -ItemType Directory -Force -Path "$portableStage/Games" | Out-Null
+          New-Item -ItemType Directory -Force -Path "$portableStage/Data" | Out-Null
+          New-Item -ItemType Directory -Force -Path "$portableStage/BUILDS" | Out-Null
+          if (Test-Path "public/games") {
+            Copy-Item -Recurse -Force "public/games/*" "$portableStage/Games/"
+          }
+          # Avoid duplicating bundled-games inside portable ZIP (Games/ is already at root)
+          if (Test-Path "$portableStage/resources/bundled-games") {
+            Remove-Item -Recurse -Force "$portableStage/resources/bundled-games"
+          }
+          Copy-Item -Force "runtime/How to play.md" "$portableStage/How to play.md"
+
           $zipPath = (Resolve-Path "release").Path + "\KrakenLauncher-Windows.zip"
           $versionedZipName = "KrakenLauncher-Windows-v$version.zip"
           $versionedZipPath = (Resolve-Path "release").Path + "\$versionedZipName"
           if (Test-Path $zipPath) { Remove-Item -Force $zipPath }
           if (Test-Path $versionedZipPath) { Remove-Item -Force $versionedZipPath }
 
-          Push-Location $unpacked
+          Push-Location $portableStage
           7z a -tzip -mx=5 $zipPath * | Out-Null
           Pop-Location
           Copy-Item -Force $zipPath $versionedZipPath
+          Remove-Item -Recurse -Force $portableStage
 
           $manifest = Get-Content "games.manifest.json" -Raw | ConvertFrom-Json
           foreach ($g in $manifest.games) {
             $heroRel = ($g.artwork.hero -replace '^\./', '')
             $heroPath = Join-Path "public" $heroRel
             if (Test-Path $heroPath) {
-              Copy-Item -Force $heroPath "release/$($g.id).jpg"
+              $ext = [System.IO.Path]::GetExtension($heroPath)
+              Copy-Item -Force $heroPath "release/$($g.id)$ext"
             }
           }
 
@@ -91,9 +120,9 @@ jobs:
             date = $nowIso
             size = $zipSize
             notes = @(
-              "Reliable PowerShell Self-Updater: fast async ZIP staging, full Electron child-process wait, spaces-in-path safe, and Data/updater.log diagnostics",
-              "Automatic Studio Game Discovery: new public Kraken Games Studio releases appear automatically in the library without reinstalling the launcher",
-              "Zero-delay GitHub API catalog sync, offline Data/catalog-cache.json persistence, and periodic background checks every 3 minutes"
+              "Battle.net-style Windows Installer (KrakenLauncher-Setup.exe) with official electron-updater differential delta auto-updates",
+              "Universal GitHub Studio Auto-Discovery: every new public game repo under JohnTheKraken populates automatically (update.json, plain .zip releases, and pre-release repos)",
+              "Pre-bundles Project Black, ENCORE, and Pinky Promise — all games & playtime persist cleanly in %LocalAppData%\KrakenGamesStudio"
             )
             download = "https://github.com/JohnTheKraken/kraken-launcher/releases/download/$($env:RELEASE_TAG)/$versionedZipName"
             hash = $zipHash
@@ -123,10 +152,10 @@ jobs:
         run: |
           $version = $env:RELEASE_TAG -replace '^v', ''
           $notes = @(
-            '- **Fixed Self-Updater**: fast async extraction (`tar.exe` / PowerShell), handles spaces in install paths cleanly, waits for all Electron helper processes to exit before swapping files, preserves `Data/` and already-updated `Games/`, and logs diagnostics to `Data/updater.log`',
-            '- **Automatic New Game Discovery**: Kraken Launcher now discovers newly released public repos under `JohnTheKraken` automatically via GitHub API, caches the catalog in `Data/catalog-cache.json`, and checks in the background every 3 minutes',
-            '- **Live Update & Discovery Banners**: shows live MB/s download progress, Restart to Update prompt, and Open Log button on any updater error',
-            '- Pre-bundles **Project Black** and **ENCORE** in `Games/`'
+            '- **Real Windows Installer (`KrakenLauncher-Setup.exe`)**: installs cleanly with Desktop & Start Menu shortcuts and upgrades in place via official **`electron-updater`** differential `.blockmap` updates',
+            '- **Automatic Studio Game Discovery**: any new public game repo pushed under `JohnTheKraken` appears automatically in Kraken Launcher (supporting `update.json`, plain `.zip` releases, and pre-release repos)',
+            '- **All 3 Kraken Games Studio Titles Included**: **Project Black**, **ENCORE**, and **Pinky Promise** come pre-bundled and launch in dedicated native windows',
+            '- Games and playtime persist in `%LocalAppData%\KrakenGamesStudio` across launcher updates (or inside the folder if using the optional portable ZIP)'
           ) -join "`n"
 
           $assets = @(Get-ChildItem -Path "release" -File | ForEach-Object { $_.FullName })

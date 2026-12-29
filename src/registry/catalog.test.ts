@@ -31,11 +31,12 @@ describe('catalog registry', () => {
   it('filters games by title, genre, engine, and repository slug', () => {
     const games = getGames();
     expect(filterGames(games, '')).toHaveLength(games.length);
-    expect(filterGames(games, 'three.js')).toHaveLength(1);
-    expect(filterGames(games, 'Action RPG')).toHaveLength(1);
+    expect(filterGames(games, 'three.js').map((g) => g.id)).toContain('project-black');
+    expect(filterGames(games, 'Action RPG').map((g) => g.id)).toContain('project-black');
     expect(filterGames(games, 'JohnTheKraken/project-black')).toHaveLength(1);
     expect(filterGames(games, 'Rhythm')).toHaveLength(1);
     expect(filterGames(games, 'JohnTheKraken/encore')).toHaveLength(1);
+    expect(filterGames(games, 'JohnTheKraken/pinky-promise')).toHaveLength(1);
     expect(filterGames(games, 'nonexistent-title')).toHaveLength(0);
   });
 

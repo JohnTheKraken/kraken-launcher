@@ -5,6 +5,7 @@ import {
   createWriteStream,
   existsSync,
   mkdirSync,
+  readdirSync,
   readFileSync,
   renameSync,
   rmSync,
@@ -146,11 +147,62 @@ export function inspectInstalledGame(
     installDir,
     latestVersion,
     updateAvailable,
+    releaseAvailable: Boolean(remote?.download),
     updateNotes: remote?.notes ?? [],
     downloadUrl: remote?.download ?? null,
     downloadSize: remote?.size ?? null,
     isPlaying,
   };
+}
+
+export function seedBundledGames(bundledGamesDir: string, targetGamesDir: string): string[] {
+  if (!existsSync(bundledGamesDir)) {
+    return [];
+  }
+  mkdirSync(targetGamesDir, { recursive: true });
+  const seeded: string[] = [];
+
+  for (const entry of readdirSync(bundledGamesDir, { withFileTypes: true })) {
+    if (!entry.isDirectory()) {
+      continue;
+    }
+    const gameId = entry.name;
+    const srcDir = path.join(bundledGamesDir, gameId);
+    if (!existsSync(path.join(srcDir, 'index.html'))) {
+      continue;
+    }
+    const destDir = getSafeGameDir(targetGamesDir, gameId);
+    const destIndex = path.join(destDir, 'index.html');
+
+    let shouldCopy = !existsSync(destIndex);
+    if (!shouldCopy) {
+      try {
+        const srcMeta = JSON.parse(
+          readFileSync(path.join(srcDir, '.launcher-build.json'), 'utf8').replace(/^\uFEFF/, '')
+        ) as Partial<SyncedBuildMetadata>;
+        const destMeta = JSON.parse(
+          readFileSync(path.join(destDir, '.launcher-build.json'), 'utf8').replace(/^\uFEFF/, '')
+        ) as Partial<SyncedBuildMetadata>;
+        if (
+          srcMeta.version &&
+          destMeta.version &&
+          compareSemver(srcMeta.version, destMeta.version) > 0
+        ) {
+          shouldCopy = true;
+        }
+      } catch {
+        shouldCopy = false;
+      }
+    }
+
+    if (shouldCopy) {
+      rmSync(destDir, { recursive: true, force: true });
+      cpSync(srcDir, destDir, { recursive: true });
+      seeded.push(gameId);
+    }
+  }
+
+  return seeded;
 }
 
 export async function fetchJsonWithRedirects<T>(
@@ -165,7 +217,7 @@ export async function fetchJsonWithRedirects<T>(
         currentUrl,
         {
           headers: {
-            'User-Agent': 'KrakenLauncher/0.5.0',
+            'User-Agent': 'KrakenLauncher/1.0.0',
             Accept: 'application/vnd.github+json, application/json',
             'Cache-Control': 'no-cache',
             Pragma: 'no-cache',
@@ -208,16 +260,63 @@ export async function fetchJsonWithRedirects<T>(
   });
 }
 
+interface GitHubLatestReleaseResponse {
+  tag_name?: string;
+  name?: string;
+  body?: string;
+  published_at?: string;
+  assets?: Array<{
+    name: string;
+    size: number;
+    browser_download_url: string;
+  }>;
+}
+
+/**
+ * Resolves the latest downloadable release for a game repository:
+ *  1. Prefers the studio `update.json` manifest on `/releases/latest/download/update.json`.
+ *  2. Falls back to GitHub's `/releases/latest` API and grabs the first `.zip` asset so
+ *     games work even if they didn't publish `update.json`.
+ */
 export async function fetchRepoUpdateManifest(
   owner: string,
   repo: string
 ): Promise<RemoteUpdateManifest | null> {
   const url = `https://github.com/${owner}/${repo}/releases/latest/download/update.json?t=${Date.now()}`;
   const manifest = await fetchJsonWithRedirects<RemoteUpdateManifest>(url);
-  if (!manifest || typeof manifest.version !== 'string') {
+  if (manifest && typeof manifest.version === 'string' && manifest.download) {
+    return manifest;
+  }
+
+  const release = await fetchJsonWithRedirects<GitHubLatestReleaseResponse>(
+    `https://api.github.com/repos/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}/releases/latest`
+  );
+  if (!release || !Array.isArray(release.assets)) {
+    return manifest && typeof manifest.version === 'string' ? manifest : null;
+  }
+
+  const zipAsset = release.assets.find((a) => a.name.toLowerCase().endsWith('.zip'));
+  if (!zipAsset) {
     return null;
   }
-  return manifest;
+
+  const version = (release.tag_name ?? '0.1.0').replace(/^v/i, '');
+  const notes = (release.body ?? '')
+    .split(/\r?\n/)
+    .map((line) => line.replace(/^[-*]\s*/, '').trim())
+    .filter(Boolean)
+    .slice(0, 4);
+
+  return {
+    format: 1,
+    id: repo.toLowerCase(),
+    name: release.name?.replace(/\s+v?\d+\.\d+\.\d+.*$/i, '').trim() || titleCaseFromRepo(repo),
+    version,
+    date: release.published_at ?? new Date().toISOString(),
+    size: zipAsset.size,
+    notes,
+    download: zipAsset.browser_download_url,
+  };
 }
 
 /**
@@ -269,14 +368,17 @@ export function buildAutoDiscoveredGameEntry(
     html_url: string;
     default_branch: string;
   },
-  update: RemoteUpdateManifest
+  update: RemoteUpdateManifest | null,
+  fallbackVersion = '0.1.0'
 ): GameManifestEntry {
   const id = repo.name.toLowerCase();
-  const title = update.name?.trim() || titleCaseFromRepo(repo.name);
+  const title = update?.name?.trim() || titleCaseFromRepo(repo.name);
   const tagline =
-    repo.description?.trim() || `${title} — Kraken Games Studio release.`;
-  const version = update.version || '0.1.0';
-  const heroArt = `https://github.com/${owner}/${repo.name}/releases/latest/download/${repo.name}.jpg`;
+    repo.description?.trim() || `${title} — Kraken Games Studio title.`;
+  const version = update?.version || fallbackVersion;
+  const heroArt = update
+    ? `https://github.com/${owner}/${repo.name}/releases/latest/download/${repo.name}.jpg`
+    : './art/kraken-logo.png';
 
   return {
     id,
@@ -285,8 +387,8 @@ export function buildAutoDiscoveredGameEntry(
     tagline,
     description: tagline,
     version,
-    stage: 'Release',
-    genres: ['Studio Release'],
+    stage: update ? 'Release' : 'In Development',
+    genres: ['Studio Game'],
     players: 'Single-Player',
     engine: 'Kraken Games Studio',
     repository: {
@@ -312,21 +414,27 @@ export function buildAutoDiscoveredGameEntry(
     releaseNotes: [
       {
         version,
-        date: update.date ? update.date.slice(0, 10) : 'Latest Release',
-        headline: `${title} v${version}`,
+        date: update?.date ? update.date.slice(0, 10) : 'Repository Detected',
+        headline: update ? `${title} v${version}` : `${title} — Awaiting First GitHub Release`,
         highlights:
-          update.notes && update.notes.length > 0
+          update?.notes && update.notes.length > 0
             ? update.notes
-            : ['Auto-discovered from Kraken Games Studio GitHub Releases.'],
+            : update
+              ? ['Auto-discovered from Kraken Games Studio GitHub Releases.']
+              : [
+                  'Automatically discovered from github.com/JohnTheKraken.',
+                  'Publish a GitHub Release with a portable ZIP (or push a v* tag) to enable 1-click Install.',
+                ],
       },
     ],
   };
 }
 
 /**
- * Automatically discovers any public game repository under the studio GitHub account
- * that publishes a GitHub Release with `update.json` (even before it is manually
- * added to `games.manifest.json`).
+ * Automatically discovers EVERY public game repository under the studio GitHub account:
+ *  - Repos with a published GitHub Release (`update.json` or `.zip` asset) -> 1-click installable
+ *  - Newly pushed web game repos with `package.json` (even before their first release!) ->
+ *    immediately populated in the launcher library as "In Development" until their first release drops
  */
 export async function discoverStudioGames(
   owner: string,
@@ -351,16 +459,25 @@ export async function discoverStudioGames(
 
   const discovered = await Promise.all(
     candidates.map(async (repo): Promise<GameManifestEntry | null> => {
+      const branch = repo.default_branch || 'main';
       const update = await fetchRepoUpdateManifest(owner, repo.name);
-      if (!update?.download) {
-        return null;
+
+      let pkgVersion = '0.1.0';
+      if (!update) {
+        const pkg = await fetchJsonWithRedirects<{ name?: string; version?: string }>(
+          `https://raw.githubusercontent.com/${owner}/${repo.name}/${branch}/package.json?t=${Date.now()}`
+        );
+        if (!pkg || typeof pkg.name !== 'string') {
+          return null;
+        }
+        pkgVersion = pkg.version || '0.1.0';
       }
 
       // Optional rich studio metadata in repo root (`kraken-game.json`)
       const customMeta = await fetchJsonWithRedirects<Partial<GameManifestEntry>>(
-        `https://raw.githubusercontent.com/${owner}/${repo.name}/${repo.default_branch || 'main'}/kraken-game.json?t=${Date.now()}`
+        `https://raw.githubusercontent.com/${owner}/${repo.name}/${branch}/kraken-game.json?t=${Date.now()}`
       );
-      const base = buildAutoDiscoveredGameEntry(owner, repo, update);
+      const base = buildAutoDiscoveredGameEntry(owner, repo, update, pkgVersion);
       if (!customMeta || typeof customMeta !== 'object') {
         return base;
       }

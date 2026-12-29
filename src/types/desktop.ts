@@ -10,6 +10,7 @@ export interface DesktopGameState {
   installDir: string;
   latestVersion: string | null;
   updateAvailable: boolean;
+  releaseAvailable: boolean;
   updateNotes: string[];
   downloadUrl: string | null;
   downloadSize: number | null;
@@ -56,6 +57,7 @@ export interface DesktopBootInfo {
   platform: string;
   launcherVersion: string;
   portableRoot: string;
+  updateMode: 'nsis' | 'portable' | 'dev';
   manifest: LauncherManifest;
 }
 

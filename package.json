@@ -1,6 +1,6 @@
 {
   "name": "kraken-launcher",
-  "version": "0.5.0",
+  "version": "1.0.0",
   "private": true,
   "type": "module",
   "description": "Standalone desktop launcher for Kraken Games Studio",
@@ -11,7 +11,7 @@
     "build": "tsc --noEmit && vite build",
     "build:electron": "tsc -p tsconfig.electron.json && node -e \"import('node:fs').then(fs => fs.writeFileSync('dist-electron/package.json', JSON.stringify({type:'commonjs'})))\"",
     "build:desktop": "npm run build && npm run build:electron",
-    "dist:win": "npm run build:desktop && electron-builder --win dir",
+    "dist:win": "npm run build:desktop && electron-builder --win nsis dir --publish never",
     "preview": "vite preview --host",
     "typecheck": "tsc --noEmit && tsc -p tsconfig.electron.json --noEmit",
     "test": "vitest run",
@@ -21,11 +21,12 @@
     "release:pack": "node scripts/package-release.mjs"
   },
   "dependencies": {
-    "adm-zip": "^0.7.2"
+    "adm-zip": "^0.7.2",
+    "electron-updater": "^6.8.11"
   },
   "devDependencies": {
-    "@types/adm-zip": "^0.5.8",
-    "@types/node": "^22.20.8",
+    "@types/adm-zip": "^0.5.7",
+    "@types/node": "^22.15.0",
     "electron": "^45.8.2",
     "electron-builder": "^26.18.0",
     "typescript": "^7.1.2",
@@ -34,7 +35,14 @@
   },
   "build": {
     "appId": "com.krakengamesstudio.launcher",
-    "productName": "KrakenLauncher",
+    "productName": "Kraken Launcher",
+    "publish": [
+      {
+        "provider": "github",
+        "owner": "JohnTheKraken",
+        "repo": "kraken-launcher"
+      }
+    ],
     "directories": {
       "buildResources": "build",
       "output": "release-desktop"
@@ -47,10 +55,32 @@
       "build/icon.png",
       "package.json"
     ],
+    "extraResources": [
+      {
+        "from": "public/games",
+        "to": "bundled-games",
+        "filter": [
+          "**/*"
+        ]
+      }
+    ],
     "win": {
-      "target": "dir",
+      "target": [
+        "nsis",
+        "dir"
+      ],
       "icon": "build/icon.ico",
-      "executableName": "KrakenLauncher"
+      "executableName": "KrakenLauncher",
+      "verifyUpdateCodeSignature": false
+    },
+    "nsis": {
+      "oneClick": true,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": false,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Kraken Launcher",
+      "artifactName": "KrakenLauncher-Setup-${version}.exe"
     },
     "mac": {
       "target": "dir",
