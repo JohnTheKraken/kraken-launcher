@@ -274,9 +274,9 @@
       "id": "crawl",
       "title": "CRAWL",
       "subtitle": "Desert Mobile-Base Survival & Modular Tracked Fortress",
-      "tagline": "Command a colossal slow-moving tracked fortress across a vast 4.8 km scarce desert—manage Gasoline, Solar Panels, Food & Water while raiding Caravans, Fortresses & Caves.",
-      "description": "Pilot a massive, building-scale tracked desert platform starting as a 2×2 modular deck and growing up to a 4×4 Leviathan Sovereign across a vast, lonely 4.8 km desert basin. Starts on scarce Gasoline you must scavenge or refine; construct Solar Panel Arrays to crawl at Level 1 speed on sunlight alone, or adapt your engine to Bio-Fuel and Relic Fusion. Deploy your Tarkov-style 3D backpack onto the sand to scavenge Dead Caravans, Raid Leftovers, Desert Fortresses, Bandit Camps, Rock Caves, Wrecks & Oases for Food, Water, Fuel, and materials to build Cannons, blocking Bulwark Walls, Crew Houses, Armories & Smithies.",
-      "version": "0.4.0",
+      "tagline": "Command a colossal street-gridded tracked fortress across a vast 7.2 km desert—discover sprawling Major Desert Towns, 68m Fortresses & Caravans while managing Fuel, Solar, Food & Water.",
+      "description": "Pilot a towering, street-gridded tracked desert platform scaled up +30% relative to the player (starting at 28m × 28m and expanding up to a 53m × 53m Leviathan Sovereign with wide 4m interior streets and perimeter boardwalk promenades) across a massive 7.2 km desert wasteland. Starts on scarce Gasoline; build Solar Panel Arrays to crawl at Level 1 speed on sunlight, or adapt your engine to Bio-Fuel and Relic Fusion. Deploy your Tarkov-style 3D backpack to explore sprawling 120m walled Major Desert Towns (Ironspire Free City, Sunreach Grand Bazaar, Basalt Spire Metropolis), 68m Citadels, Dead Caravans, Raid Leftovers, Bandit Camps, Rock Caves & Oases.",
+      "version": "0.5.0",
       "stage": "Prototype",
       "genres": ["Survival Sim", "First-Person", "Base Building", "Crafting"],
       "players": "Single-Player",
@@ -301,20 +301,30 @@
         "accentColor": "#f0a43b"
       },
       "controls": [
-        { "keys": "WASD / Shift / Space", "action": "Move / Sprint / Jump (Deck & Dunes)" },
+        { "keys": "WASD / Shift / Space", "action": "Move / Sprint / Jump (Deck Streets & Dunes)" },
         { "keys": "Mouse / LMB", "action": "First-Person Look / Fire Crafted Weapon or Deck Cannon" },
         { "keys": "G / I", "action": "Deploy Backpack on Ground / Open Tactical Rig & Pack Grid" },
-        { "keys": "E", "action": "Search Cache, Open/Put On Pack, Offload Cargo, Helm, Build, Craft, Trade" },
+        { "keys": "E", "action": "Search Cache, Open/Put On Pack, Offload Cargo, Helm, Build, Town Broker" },
         { "keys": "R (In Inventory)", "action": "Rotate Held Multi-Cell Item (Shift+Click Quick-Pack)" },
         { "keys": "B", "action": "Open Deck Plot Architect (Solar Panels, Cannons, Walls, Houses, Armory, Smithy)" },
         { "keys": "V", "action": "Switch Active Fuel Drive (Gasoline / Bio-Fuel / Solar / Fusion)" },
         { "keys": "1-4", "action": "Switch Unlocked Crafted Weapons" },
         { "keys": "W/S & A/D (At Helm)", "action": "Set Throttle Notch & Steer Tracks (Keeps Rolling!)" },
-        { "keys": "TAB", "action": "4.8 km Basin Radar Map, Engine & Multi-Fuel Bay, Chassis Upgrades & Contracts" },
+        { "keys": "TAB", "action": "7.2 km Basin Radar Map, Engine & Multi-Fuel Bay, Chassis Upgrades & Contracts" },
         { "keys": "Q / C / X / F", "action": "Drink Water / Eat Food / Medkit / Weld Hull & Walls" },
         { "keys": "H / M / ESC", "action": "Crawler Foghorn / Mute Audio / Pause" }
       ],
       "releaseNotes": [
+        {
+          "version": "0.5.0",
+          "date": "Colossal Scale, Deck Streets & Major Desert Towns Update",
+          "headline": "+30% Colossal Platform with 4m Streets, +50% Vast 7.2 km Desert & Sprawling 120m Major Towns",
+          "highlights": [
+            "Scaled the Crawler platform up ~30% relative to the player (5.8m deck height, enlarged caterpillar treads, taller exhausts & beacon mast, 28m×28m starter rig up to 53m×53m Mk V) with wide ~4.0m walkable steel streets between every building module and a ~4.0m outer perimeter promenade inside the deck railings.",
+            "Expanded desert vastness another +50% to a monumental 7.2 km × 7.2 km expanse (WORLD_RADIUS = 3600, 4.2 km camera draw distance, towering mesas) so open-dune crossings feel genuinely vast and landmarks feel rare.",
+            "Added 3 sprawling 120m × 120m walled Major Desert Towns (Ironspire Free City, Sunreach Grand Bazaar, Basalt Spire Metropolis) with cross-avenue boulevards, 52m City Radio Spires, Town Halls, Market Pavilions, Fuel Depots, Aquifer Water Towers, Taverns, Foundries, Trade Brokers, sandstorm shelter, and 7+ district caches—plus enlarged 68m Desert Fortresses."
+          ]
+        },
         {
           "version": "0.4.0",
           "date": "Multi-Fuel Engine, Solar Panels & Vast Scarce Desert Update",
