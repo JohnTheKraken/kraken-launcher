@@ -202,6 +202,54 @@
           ]
         }
       ]
+    },
+    {
+      "id": "pho-titan",
+      "title": "PHO TITAN",
+      "subtitle": "TiTAN Phở 42069 · Asteroid Diner & Space Forager",
+      "tagline": "2.5D hybrid incremental space pho restaurant sim by day, planet-hopping alien autobattler & QTE herb forager by night.",
+      "description": "Run TiTAN Phở 42069 on a drifting asteroid in Andromeda as Cậu, alongside Krik the mustachioed Mantis waiter, Sally the suit-wearing carnivorous plant janitor, and NUKLE the Blopopod cook & muscle who is obsessed with being 100% human. Simmer broth, serve locals, and conquer daytime rush events — then board the SS Nón Lá at night to battle alien fauna, defeat planet bosses to harvest entire worlds, and hit QTE herb-picking combos for higher-quality ingredients.",
+      "version": "0.1.0",
+      "stage": "Prototype",
+      "genres": ["Incremental", "Restaurant Sim", "Autobattler", "2.5D"],
+      "players": "Single-Player",
+      "engine": "Three.js 0.188 · Vite 6 · TypeScript",
+      "repository": {
+        "owner": "JohnTheKraken",
+        "repo": "pho-titan",
+        "branch": "main",
+        "url": "https://github.com/JohnTheKraken/pho-titan",
+        "localSiblingPath": "../pho-titan"
+      },
+      "launch": {
+        "bundledPath": "./games/pho-titan/index.html",
+        "buildMetadataPath": "./games/pho-titan/.launcher-build.json",
+        "devUrl": "http://localhost:5179",
+        "buildCommand": "npx vite build --base=./",
+        "distDir": "dist"
+      },
+      "artwork": {
+        "hero": "./art/pho-titan-hero.jpg",
+        "cover": "./art/pho-titan-cover.jpg",
+        "accentColor": "#ffd166"
+      },
+      "controls": [
+        { "keys": "Click Pot / Space", "action": "Stir Broth Pot (Cook Speed Boost & Aroma Tips)" },
+        { "keys": "Click Plant / E / Q", "action": "Forage QTE Plant Pick (Golden Ring = Perfect Bonus)" },
+        { "keys": "M", "action": "Mute / Unmute Procedural Web Audio" }
+      ],
+      "releaseNotes": [
+        {
+          "version": "0.1.0",
+          "date": "Initial Release",
+          "headline": "2.5D Asteroid Pho Diner, Crew Autobattler, Planet Progression & Forage QTEs",
+          "highlights": [
+            "Stylized 2.5D Three.js asteroid pho shop (TiTAN Phở 42069) featuring hand-drawn billboarded sprites of Cậu, Krik, Sally, and NUKLE with a rotating pastel-ringed gas giant outside the window.",
+            "Incremental daytime management with broth cauldron stirring, Rush Events, unlockable Vietnamese-cosmic menu dishes, seating/decor upgrades, and crew training.",
+            "Nighttime SS Nón Lá expeditions across Monolith Pink-9, Verdant Spore-X, Cinder Broth-IV, Crystal Ring-7, Neon Bazaar-Zero, and endless deep-space sectors with planet bosses and real-time plant foraging QTEs."
+          ]
+        }
+      ]
     }
   ]
 }
