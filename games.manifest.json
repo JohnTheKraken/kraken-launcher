@@ -274,9 +274,9 @@
       "id": "crawl",
       "title": "CRAWL",
       "subtitle": "Desert Mobile-Base Survival & Modular Tracked Fortress",
-      "tagline": "Command a colossal slow-moving tracked platform—scavenge materials to build Cannons, blocking Bulwark Walls, Crew Houses, Armories & Smithies on your expanding deck.",
-      "description": "Pilot a massive, building-scale tracked desert platform starting as a 2×2 modular deck and growing up to a 4×4 Leviathan Sovereign. Set your Crawler's heading and slow grinding throttle from the forward Helm, leap down the rear boarding ramp to scavenge Scrap, Timber, Alloy, Cloth, Fuel, Water, and Relics, then construct defensive Bulwark Walls that physically block enemy fire, Artillery Cannons, Crew Houses for recovery bonuses, Armories for crafting weapons, and Smithy Forges for armor—all while surviving Raiders, Sand-Skiffs, Dune Stalkers, Sand Wurms, and haboob sandstorms.",
-      "version": "0.3.0",
+      "tagline": "Command a colossal slow-moving tracked fortress across a vast 4.8 km scarce desert—manage Gasoline, Solar Panels, Food & Water while raiding Caravans, Fortresses & Caves.",
+      "description": "Pilot a massive, building-scale tracked desert platform starting as a 2×2 modular deck and growing up to a 4×4 Leviathan Sovereign across a vast, lonely 4.8 km desert basin. Starts on scarce Gasoline you must scavenge or refine; construct Solar Panel Arrays to crawl at Level 1 speed on sunlight alone, or adapt your engine to Bio-Fuel and Relic Fusion. Deploy your Tarkov-style 3D backpack onto the sand to scavenge Dead Caravans, Raid Leftovers, Desert Fortresses, Bandit Camps, Rock Caves, Wrecks & Oases for Food, Water, Fuel, and materials to build Cannons, blocking Bulwark Walls, Crew Houses, Armories & Smithies.",
+      "version": "0.4.0",
       "stage": "Prototype",
       "genres": ["Survival Sim", "First-Person", "Base Building", "Crafting"],
       "players": "Single-Player",
@@ -306,14 +306,25 @@
         { "keys": "G / I", "action": "Deploy Backpack on Ground / Open Tactical Rig & Pack Grid" },
         { "keys": "E", "action": "Search Cache, Open/Put On Pack, Offload Cargo, Helm, Build, Craft, Trade" },
         { "keys": "R (In Inventory)", "action": "Rotate Held Multi-Cell Item (Shift+Click Quick-Pack)" },
-        { "keys": "B", "action": "Open Deck Plot Architect (Build, Rotate, Repair, Dismantle)" },
+        { "keys": "B", "action": "Open Deck Plot Architect (Solar Panels, Cannons, Walls, Houses, Armory, Smithy)" },
+        { "keys": "V", "action": "Switch Active Fuel Drive (Gasoline / Bio-Fuel / Solar / Fusion)" },
         { "keys": "1-4", "action": "Switch Unlocked Crafted Weapons" },
         { "keys": "W/S & A/D (At Helm)", "action": "Set Throttle Notch & Steer Tracks (Keeps Rolling!)" },
-        { "keys": "TAB", "action": "Desert Basin Radar Map, Chassis Upgrades & Contracts" },
-        { "keys": "Q / X / F / R", "action": "Drink Water / Medkit / Weld Hull & Walls / Reload" },
+        { "keys": "TAB", "action": "4.8 km Basin Radar Map, Engine & Multi-Fuel Bay, Chassis Upgrades & Contracts" },
+        { "keys": "Q / C / X / F", "action": "Drink Water / Eat Food / Medkit / Weld Hull & Walls" },
         { "keys": "H / M / ESC", "action": "Crawler Foghorn / Mute Audio / Pause" }
       ],
       "releaseNotes": [
+        {
+          "version": "0.4.0",
+          "date": "Multi-Fuel Engine, Solar Panels & Vast Scarce Desert Update",
+          "headline": "Vast 4.8 km Desert, Scarce Gasoline, Multi-Fuel Adapters, Solar Panel Arrays & Food Survival",
+          "highlights": [
+            "Expanded the desert basin over 3× in diameter to a vast, lonely 4.8 km × 4.8 km wasteland populated with 21 widely spaced Points of Interest: Dead Caravans, Raid Leftovers, Desert Fortresses, Bandit Camps, Natural Rock Caves (natural sandstorm shelter), Derelict Wrecks, Oases, and Frontier Outposts.",
+            "Overhauled Crawler propulsion into a Multi-Fuel Engine: starts on scarce Gasoline (scavenge or craft), construct Solar Panel Arrays on deck plots to unlock Solar Electric Drive (Level 1 powers lowest CREEP speed on sunlight with zero gasoline burn; 2+ unlock CRUISE), and adapt your engine in the Engine Bay [TAB] to run on Bio-Fuel or Relic Fusion ([V] to switch drives).",
+            "Added Food / Nutrition survival ([C] Eat Food, Ration Crates, Stalker/Wurm meat drops, Trade Rations) alongside Hydration and scarce Fuel so every long-distance expedition requires planning around desert POIs."
+          ]
+        },
         {
           "version": "0.3.0",
           "date": "Deployable Backpack & Tarkov Grid Inventory Update",
