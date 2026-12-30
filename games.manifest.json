@@ -72,12 +72,12 @@
       "title": "ENCORE",
       "subtitle": "Rhythm Survivors Roguelite",
       "tagline": "Choose from 3 musical virtuosos — every drafted instrument layers into a live, non-clashing song.",
-      "description": "Step onto the stage as Vesper (EDM Club DJ), Callum (Scottish Highland Bard with bagpipes, lute, bodhrán, and fiddle), or Maestro Valerius (Classical Storm Composer with harpsichord, concert grand, timpani, and pipe organ). Each character transforms the arena, UI theme, Kenney CC0 sprite roster, and 8-instrument procedural Web Audio soundtrack.",
-      "version": "0.2.0",
+      "description": "Step into a stylized low-poly 3D arena as Vesper (EDM Club DJ), Callum (Scottish Highland Bard with bagpipes, lute, bodhrán, and fiddle), or Maestro Valerius (Classical Storm Composer with harpsichord, concert grand, timpani, and pipe organ). Powered by Three.js with animated 3D models, custom 3D musical instruments, themed 3D worlds, and an 8-stem procedural Web Audio soundtrack.",
+      "version": "0.3.0",
       "stage": "Prototype",
-      "genres": ["Rhythm", "Survivors", "Roguelite"],
+      "genres": ["Rhythm", "3D", "Survivors", "Roguelite"],
       "players": "Single-Player",
-      "engine": "HTML5 Canvas · Web Audio · TypeScript",
+      "engine": "Three.js · Web Audio · TypeScript",
       "repository": {
         "owner": "JohnTheKraken",
         "repo": "encore",
@@ -107,6 +107,16 @@
         { "keys": "ESC", "action": "Pause, Live Stem Mixer & Calibration" }
       ],
       "releaseNotes": [
+        {
+          "version": "0.3.0",
+          "date": "3D Megabonk-Style Overhaul",
+          "headline": "Full Three.js 3D Engine, Animated Kenney CC0 GLB Models & 3D Worlds",
+          "highlights": [
+            "Upgraded ENCORE to full angled 3D perspective powered by Three.js with real-time lighting, soft shadows, atmospheric fog, and 3D ground-plane raycast aiming.",
+            "Added 25 rigged Kenney.nl CC0 3D GLB character, enemy, and stage prop models with skeletal walk/sprint animations, hit-flash, boss crowns, and voxel death bursts.",
+            "Mounted custom 3D musical instruments on every hero (Electric Neon Keytar, 3-Drone Highland Bagpipes + Lute, and Golden Conductor's Baton) plus unique 3D stage monuments (DJ Booth, Highland Standing Stone Arch, and Golden Cathedral Pipe Organ)."
+          ]
+        },
         {
           "version": "0.2.0",
           "date": "Major Theme & Asset Overhaul",
