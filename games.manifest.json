@@ -207,9 +207,9 @@
       "id": "pho-titan",
       "title": "PHO TITAN",
       "subtitle": "TiTAN Phở 42069 · Asteroid Diner & Space Forager",
-      "tagline": "2.5D hybrid incremental space pho restaurant sim by day, planet-hopping alien autobattler & QTE herb forager by night.",
-      "description": "Run TiTAN Phở 42069 on a drifting asteroid in Andromeda as Cậu, alongside Krik the mustachioed Mantis waiter, Sally the suit-wearing carnivorous plant janitor, and NUKLE the Blopopod cook & muscle who is obsessed with being 100% human. Simmer broth, serve locals, and conquer daytime rush events — then board the SS Nón Lá at night to battle alien fauna, defeat planet bosses to harvest entire worlds, and hit QTE herb-picking combos for higher-quality ingredients.",
-      "version": "0.1.0",
+      "tagline": "2.5D hybrid incremental space pho restaurant sim by day, RPG-class planet-hopping autobattler & QTE herb forager by night.",
+      "description": "Run TiTAN Phở 42069 on a drifting asteroid in Andromeda as Cậu (Fighter Monk), alongside Manny the mustachioed Mantis waiter (Ranger), Sally the suit-wearing carnivorous plant janitor (Magic User), and NUKLE the Blopopod cook & muscle (Barbarian) who is obsessed with being 100% human. Simmer broth, serve locals, and conquer daytime rush events — then arm your crew with unique class weapons aboard the SS Nón Lá at night to battle alien fauna, defeat planet bosses, and hit QTE herb-picking combos.",
+      "version": "0.2.0",
       "stage": "Prototype",
       "genres": ["Incremental", "Restaurant Sim", "Autobattler", "2.5D"],
       "players": "Single-Player",
@@ -240,11 +240,20 @@
       ],
       "releaseNotes": [
         {
+          "version": "0.2.0",
+          "date": "RPG Adventuring Classes & Weapons Update",
+          "headline": "Fighter Monk Cậu, Ranger Manny, Magic User Sally & Barbarian NUKLE",
+          "highlights": [
+            "Equipped every crew member with a visible 2.5D hand-drawn weapon during night planet expeditions: Cậu's Star-Anise Bamboo Bō (Fighter Monk), Manny's Nebula Recurve Bow (Ranger), Sally's Arcane Nectar Staff (Magic User), and NUKLE's Colossal \"100% Human\" Greataxe (Barbarian).",
+            "Added distinct 3D combat projectiles and class VFX including Ranger plasma arrows, Starlight Arrow Volley, Magic User arcane orbs & Nectar Nova heals, Monk Chi Palm waves, and Barbarian Rage cleaves."
+          ]
+        },
+        {
           "version": "0.1.0",
           "date": "Initial Release",
           "headline": "2.5D Asteroid Pho Diner, Crew Autobattler, Planet Progression & Forage QTEs",
           "highlights": [
-            "Stylized 2.5D Three.js asteroid pho shop (TiTAN Phở 42069) featuring hand-drawn billboarded sprites of Cậu, Krik, Sally, and NUKLE with a rotating pastel-ringed gas giant outside the window.",
+            "Stylized 2.5D Three.js asteroid pho shop (TiTAN Phở 42069) featuring hand-drawn billboarded sprites of Cậu, Manny, Sally, and NUKLE with a rotating pastel-ringed gas giant outside the window.",
             "Incremental daytime management with broth cauldron stirring, Rush Events, unlockable Vietnamese-cosmic menu dishes, seating/decor upgrades, and crew training.",
             "Nighttime SS Nón Lá expeditions across Monolith Pink-9, Verdant Spore-X, Cinder Broth-IV, Crystal Ring-7, Neon Bazaar-Zero, and endless deep-space sectors with planet bosses and real-time plant foraging QTEs."
           ]
