@@ -276,7 +276,7 @@
       "subtitle": "Desert Mobile-Base Survival & Modular Tracked Fortress",
       "tagline": "Command a colossal slow-moving tracked platform—scavenge materials to build Cannons, blocking Bulwark Walls, Crew Houses, Armories & Smithies on your expanding deck.",
       "description": "Pilot a massive, building-scale tracked desert platform starting as a 2×2 modular deck and growing up to a 4×4 Leviathan Sovereign. Set your Crawler's heading and slow grinding throttle from the forward Helm, leap down the rear boarding ramp to scavenge Scrap, Timber, Alloy, Cloth, Fuel, Water, and Relics, then construct defensive Bulwark Walls that physically block enemy fire, Artillery Cannons, Crew Houses for recovery bonuses, Armories for crafting weapons, and Smithy Forges for armor—all while surviving Raiders, Sand-Skiffs, Dune Stalkers, Sand Wurms, and haboob sandstorms.",
-      "version": "0.2.0",
+      "version": "0.2.1",
       "stage": "Prototype",
       "genres": ["Survival Sim", "First-Person", "Base Building", "Crafting"],
       "players": "Single-Player",
@@ -312,6 +312,16 @@
         { "keys": "H / M / ESC", "action": "Crawler Foghorn / Mute Audio / Pause" }
       ],
       "releaseNotes": [
+        {
+          "version": "0.2.1",
+          "date": "Solid Collisions & Tightened 3D Models Update",
+          "headline": "Full Building, World & Enemy Collision Physics + Articulated Enemy & Deck Models",
+          "highlights": [
+            "Added a unified collision engine covering all 9 deck buildings (solid walls, cannons, tanks, workbenches, and forges while keeping Crew House/Medbay/Armory doorways and the rear boarding ramp cleanly walkable), perimeter safety railings, and the Helm console.",
+            "Enforced solid body collisions across all desert entities: Player vs. Enemies, Enemy vs. Enemy pack separation, Enemy vs. Crawler tracks, Crawler & Entities vs. Sandstone Mesas/Rocks/Wrecks/Outposts/Raider Camps, and Projectile vs. World obstacle impacts.",
+            "Tightened 3D models with articulated Raiders, spiked Sand-Skiffs with roll cages and gunners, grounded 6-leg Dune Stalkers with mandibles, spined Sand Wurms, world-space enemy HP bars, Crew House doorway lintels, and Smithy forging hammers."
+          ]
+        },
         {
           "version": "0.2.0",
           "date": "Plot Building, Wall Defense, Armory & Smithy Update",
