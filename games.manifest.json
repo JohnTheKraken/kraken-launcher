@@ -274,11 +274,11 @@
       "id": "crawl",
       "title": "CRAWL",
       "subtitle": "Desert Mobile-Base Survival & Modular Tracked Fortress",
-      "tagline": "Command a colossal slow-moving tracked platform across scorching dunes—build deck modules, raid wrecks on foot while your rig rolls, trade, and survive blinding sandstorms.",
-      "description": "Pilot a massive, building-scale tracked desert platform starting as a 2×2 modular deck and growing up to a 4×4 Leviathan Sovereign. Set your Crawler's heading and slow grinding throttle from the forward Helm, then leap down the rear boarding ramp to scavenge derelict wrecks, harvest fuel and water caches, trade at frontier outposts, and battle Desert Raiders, Sand-Skiffs, Dune Stalkers, and Sand Wurms—all while defending and expanding your rolling base against howling haboob sandstorms.",
-      "version": "0.1.0",
+      "tagline": "Command a colossal slow-moving tracked platform—scavenge materials to build Cannons, blocking Bulwark Walls, Crew Houses, Armories & Smithies on your expanding deck.",
+      "description": "Pilot a massive, building-scale tracked desert platform starting as a 2×2 modular deck and growing up to a 4×4 Leviathan Sovereign. Set your Crawler's heading and slow grinding throttle from the forward Helm, leap down the rear boarding ramp to scavenge Scrap, Timber, Alloy, Cloth, Fuel, Water, and Relics, then construct defensive Bulwark Walls that physically block enemy fire, Artillery Cannons, Crew Houses for recovery bonuses, Armories for crafting weapons, and Smithy Forges for armor—all while surviving Raiders, Sand-Skiffs, Dune Stalkers, Sand Wurms, and haboob sandstorms.",
+      "version": "0.2.0",
       "stage": "Prototype",
-      "genres": ["Survival Sim", "First-Person", "Base Building", "Desert Exploration"],
+      "genres": ["Survival Sim", "First-Person", "Base Building", "Crafting"],
       "players": "Single-Player",
       "engine": "Three.js 0.188 · Vite 6 · TypeScript",
       "repository": {
@@ -302,22 +302,33 @@
       },
       "controls": [
         { "keys": "WASD / Shift / Space", "action": "Move / Sprint / Jump (Deck & Dunes)" },
-        { "keys": "Mouse / LMB", "action": "First-Person Look / Fire Scrap Carbine or Deck Cannon" },
-        { "keys": "E", "action": "Interact (Helm, Mount Cannon, Module, Scavenge, Trade)" },
+        { "keys": "Mouse / LMB", "action": "First-Person Look / Fire Crafted Weapon or Deck Cannon" },
+        { "keys": "E", "action": "Build on Empty Plot, Helm, Cannon, House, Armory, Smithy, Scavenge, Trade" },
+        { "keys": "B", "action": "Open Deck Plot Architect (Build, Rotate, Repair, Dismantle)" },
+        { "keys": "1-4", "action": "Switch Unlocked Crafted Weapons" },
         { "keys": "W/S & A/D (At Helm)", "action": "Set Throttle Notch & Steer Tracks (Keeps Rolling!)" },
-        { "keys": "B", "action": "Open Deck Architect Build Mode (2×2 → 4×4 Grid)" },
         { "keys": "TAB", "action": "Desert Basin Radar Map, Chassis Upgrades & Contracts" },
-        { "keys": "Q / X / F / R", "action": "Drink Water / Medkit / Weld Hull / Reload" },
+        { "keys": "Q / X / F / R", "action": "Drink Water / Medkit / Weld Hull & Walls / Reload" },
         { "keys": "H / M / ESC", "action": "Crawler Foghorn / Mute Audio / Pause" }
       ],
       "releaseNotes": [
+        {
+          "version": "0.2.0",
+          "date": "Plot Building, Wall Defense, Armory & Smithy Update",
+          "headline": "Scavenged Plot Construction, Physical Blocking Walls, Crew House, Armory & Smithy",
+          "highlights": [
+            "Added direct on-plot building ([E] on any empty 10m×10m deck plot or [B] Deck Architect) powered by scavenged Scrap, Desert Timber, Hardened Alloy, and Woven Cloth caches.",
+            "Added 3 new interactive buildings: Crew House (rest for HP/Water/Stamina recovery + 3-minute Well-Rested buff), Armory (craft 4 weapons with unique 3D viewmodels: Scrap Carbine, Dune Scattergun, Rail Lance Rifle, Sun-Core Plasma Repeater + ammo), and Smithy Forge (forge 4 Armor tiers, Reinforced Hull Plating & structure repairs).",
+            "Bulwark Walls now physically intercept and block incoming Raider & Skiff projectiles along their rotated edge, shielding you and buildings behind them with metallic spark deflections and repairable wall HP."
+          ]
+        },
         {
           "version": "0.1.0",
           "date": "Initial Release",
           "headline": "Colossal 2×2→4×4 Modular Crawler, Moving-Platform FPS, Survival & Sandstorms",
           "highlights": [
             "Building-scale tracked desert Crawler (10m×10m plots, 4.4m deck height, rear boarding ramp, animated treads, diesel exhaust plumes) with seamless moving-platform first-person traversal so you can set throttle and raid wrecks on foot while your rig creeps forward.",
-            "7 constructible deck modules (Manual/Auto Deck Cannon, Bulwark Wall, Medical Center, Moisture Condenser, Fuel Refinery, Cargo Silo, Repair Workshop) plus 5 Chassis Expansion tiers from 2×2 Sand Mule up to 4×4 Leviathan Sovereign.",
+            "Constructible deck modules (Manual/Auto Deck Cannon, Bulwark Wall, Medical Center, Moisture Condenser, Fuel Refinery, Cargo Silo) plus 5 Chassis Expansion tiers from 2×2 Sand Mule up to 4×4 Leviathan Sovereign.",
             "Focused desert survival simulation featuring Hydration/Water, Diesel Fuel, Hull Integrity, Haboob Sandstorms, Outpost trading, Contracts, Raiders, Sand-Skiffs, Dune Stalkers, and an apex Sand Wurm."
           ]
         }
