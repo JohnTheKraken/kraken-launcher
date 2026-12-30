@@ -322,6 +322,62 @@
           ]
         }
       ]
+    },
+    {
+      "id": "red-dust",
+      "title": "RED DUST",
+      "subtitle": "Chapter I · The Penitentiary Escape",
+      "tagline": "1834 Colonial Australia third-person outlaw action-adventure — break your leg irons, escape Point Tasman Penitentiary, and fight for freedom from absolute zero.",
+      "description": "Transported to Van Diemen's Land in chains for a crime pinned on you, wake in Cellblock D of Point Tasman Coastal Penitentiary as a storm squall rolls off the Tasman Sea. Pick your cell padlock, shatter your noisy iron leg shackles on the West Smithy anvil, outwit British Redcoat sentries and sweeping watchtower searchlights, steal a Colonial Bushman disguise and silver shillings, crank the North Portcullis, and vanish into the Tasmanian eucalyptus bushland.",
+      "version": "0.1.0",
+      "stage": "Prototype",
+      "genres": ["Action-Adventure", "Stealth", "3D", "Frontier"],
+      "players": "Single-Player",
+      "engine": "Three.js 0.188 · Vite 6 · TypeScript",
+      "repository": {
+        "owner": "JohnTheKraken",
+        "repo": "red-dust",
+        "branch": "main",
+        "url": "https://github.com/JohnTheKraken/red-dust",
+        "localSiblingPath": "../red-dust"
+      },
+      "launch": {
+        "bundledPath": "./games/red-dust/index.html",
+        "buildMetadataPath": "./games/red-dust/.launcher-build.json",
+        "devUrl": "http://localhost:5183",
+        "buildCommand": "npx vite build --base=./",
+        "distDir": "dist"
+      },
+      "artwork": {
+        "hero": "./art/red-dust-hero.jpg",
+        "cover": "./art/red-dust-cover.jpg",
+        "accentColor": "#d9532f"
+      },
+      "controls": [
+        { "keys": "WASD", "action": "Move Jack Mercer" },
+        { "keys": "Mouse / ← →", "action": "Over-the-Shoulder Camera Look" },
+        { "keys": "Shift / C", "action": "Sprint / Stealth Crouch" },
+        { "keys": "E", "action": "Interact / Lockpick / Break Irons / Hide in Cart / Winch" },
+        { "keys": "F", "action": "Silent Takedown (Behind Unaware Guard)" },
+        { "keys": "LMB", "action": "Melee Brawl / Blacksmith Hammer Strike" },
+        { "keys": "Hold RMB", "action": "Frontier Focus (Eagle Eye Highlights)" },
+        { "keys": "Q", "action": "Toss Pebble Distraction" },
+        { "keys": "H", "action": "Consume Rum & Jerky Ration" },
+        { "keys": "TAB / J", "action": "Outlaw Journal & Satchel" },
+        { "keys": "ESC", "action": "Pause & Settings" }
+      ],
+      "releaseNotes": [
+        {
+          "version": "0.1.0",
+          "date": "Initial Release",
+          "headline": "Chapter I — Point Tasman Coastal Sandstone Penitentiary Breakout",
+          "highlights": [
+            "Playable 1834 Van Diemen's Land coastal sandstone penitentiary: Cellblock D, Quarry Courtyard, glowing Prison Smithy, Quartermaster's Shed, sweeping Watchtower searchlights, Warden's Gatehouse Portcullis, sea cliffs, and eucalyptus bushland.",
+            "Tactile leg-iron mechanics (slowed & noisy until shattered on the Smithy anvil), stealable Colonial Bushman disguise, pebble distractions, hay-cart & tree-fern stealth cover, silent takedowns, and Redcoat musket patrols.",
+            "RDR2-inspired circular radar compass with live guard vision cones & searchlights, Health/Stamina/Focus cores, Outlaw Journal, procedural Web Audio frontier soundscape, and persistent Chapter I save data ready for Chapter II open-world expansion."
+          ]
+        }
+      ]
     }
   ]
 }
