@@ -72,12 +72,12 @@
       "title": "ENCORE",
       "subtitle": "Rhythm Survivors Roguelite",
       "tagline": "Choose from 3 musical virtuosos — every drafted instrument layers into a live, non-clashing song.",
-      "description": "Step into a stylized low-poly 3D arena as Vesper (EDM Club DJ), Callum (Scottish Highland Bard with bagpipes, lute, bodhrán, and fiddle), or Maestro Valerius (Classical Storm Composer with harpsichord, concert grand, timpani, and pipe organ). Powered by Three.js with animated 3D models, custom 3D musical instruments, themed 3D worlds, and an 8-stem procedural Web Audio soundtrack.",
-      "version": "0.3.0",
+      "description": "Step into a vibrant PlayStation 1-style low-poly 3D arena as Vesper (EDM Club DJ), Callum (Scottish Highland Bard with bagpipes, lute, bodhrán, and fiddle), or Maestro Valerius (Classical Storm Composer with harpsichord, concert grand, timpani, and pipe organ). Features authentic PS1 Bayer dithering, vertex snapping, low-res pixel textures, rich curated color palettes, animated 3D models, and an 8-stem procedural Web Audio soundtrack.",
+      "version": "0.4.0",
       "stage": "Prototype",
-      "genres": ["Rhythm", "3D", "Survivors", "Roguelite"],
+      "genres": ["Rhythm", "PS1 3D", "Survivors", "Roguelite"],
       "players": "Single-Player",
-      "engine": "Three.js · Web Audio · TypeScript",
+      "engine": "Three.js (PSX) · Web Audio · TypeScript",
       "repository": {
         "owner": "JohnTheKraken",
         "repo": "encore",
@@ -104,9 +104,19 @@
         { "keys": "E / RMB", "action": "Bass Drop / War Reel / Crescendo" },
         { "keys": "1 / 2 / 3", "action": "Pick Arrangement Draft Card" },
         { "keys": "M", "action": "Mute / Unmute Audio" },
-        { "keys": "ESC", "action": "Pause, Live Stem Mixer & Calibration" }
+        { "keys": "ESC", "action": "Pause, Stem Mixer & PS1 Graphics Settings" }
       ],
       "releaseNotes": [
+        {
+          "version": "0.4.0",
+          "date": "PlayStation 1 (PSX) Graphics Overhaul",
+          "headline": "Authentic PS1 Low-Poly Visuals, Bayer Dithering, Low-Res Textures & Rich Color Palettes",
+          "highlights": [
+            "Built a full PlayStation 1 rendering pipeline: low-res nearest-neighbor framebuffer (288p Crisp or 192p Classic), 4×4 ordered Bayer dithering with 15-bit RGB color quantization, clip-space GTE vertex snapping, flat-shaded polygons, hard shadows, and optional CRT scanlines.",
+            "Crafted 64×64 unfiltered pixel-art arena textures and vibrant PS1 color palettes with colored linear fog for all 3 worlds (Wipeout-inspired Electric Indigo/Magenta/Cyan Club, Spyro/MediEvil Emerald-Gold Scottish Highlands, and Castlevania Crimson/Amethyst/Gold Baroque Hall).",
+            "Packed every arena with dense faceted low-poly scenery (layered pine trees, gilded candelabra pillars, neon crystal obelisks, distant fogged horizon peaks) plus a live PS1 Graphics Mode & CRT Scanlines toggle in the Pause menu."
+          ]
+        },
         {
           "version": "0.3.0",
           "date": "3D Megabonk-Style Overhaul",
