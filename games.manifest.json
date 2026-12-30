@@ -269,6 +269,60 @@
           ]
         }
       ]
+    },
+    {
+      "id": "crawl",
+      "title": "CRAWL",
+      "subtitle": "Desert Mobile-Base Survival & Modular Tracked Fortress",
+      "tagline": "Command a colossal slow-moving tracked platform across scorching dunes—build deck modules, raid wrecks on foot while your rig rolls, trade, and survive blinding sandstorms.",
+      "description": "Pilot a massive, building-scale tracked desert platform starting as a 2×2 modular deck and growing up to a 4×4 Leviathan Sovereign. Set your Crawler's heading and slow grinding throttle from the forward Helm, then leap down the rear boarding ramp to scavenge derelict wrecks, harvest fuel and water caches, trade at frontier outposts, and battle Desert Raiders, Sand-Skiffs, Dune Stalkers, and Sand Wurms—all while defending and expanding your rolling base against howling haboob sandstorms.",
+      "version": "0.1.0",
+      "stage": "Prototype",
+      "genres": ["Survival Sim", "First-Person", "Base Building", "Desert Exploration"],
+      "players": "Single-Player",
+      "engine": "Three.js 0.188 · Vite 6 · TypeScript",
+      "repository": {
+        "owner": "JohnTheKraken",
+        "repo": "crawl",
+        "branch": "main",
+        "url": "https://github.com/JohnTheKraken/crawl",
+        "localSiblingPath": "../crawl"
+      },
+      "launch": {
+        "bundledPath": "./games/crawl/index.html",
+        "buildMetadataPath": "./games/crawl/.launcher-build.json",
+        "devUrl": "http://localhost:5181",
+        "buildCommand": "npx vite build --base=./",
+        "distDir": "dist"
+      },
+      "artwork": {
+        "hero": "./art/crawl-hero.jpg",
+        "cover": "./art/crawl-cover.jpg",
+        "accentColor": "#f0a43b"
+      },
+      "controls": [
+        { "keys": "WASD / Shift / Space", "action": "Move / Sprint / Jump (Deck & Dunes)" },
+        { "keys": "Mouse / LMB", "action": "First-Person Look / Fire Scrap Carbine or Deck Cannon" },
+        { "keys": "E", "action": "Interact (Helm, Mount Cannon, Module, Scavenge, Trade)" },
+        { "keys": "W/S & A/D (At Helm)", "action": "Set Throttle Notch & Steer Tracks (Keeps Rolling!)" },
+        { "keys": "B", "action": "Open Deck Architect Build Mode (2×2 → 4×4 Grid)" },
+        { "keys": "TAB", "action": "Desert Basin Radar Map, Chassis Upgrades & Contracts" },
+        { "keys": "Q / X / F / R", "action": "Drink Water / Medkit / Weld Hull / Reload" },
+        { "keys": "H / M / ESC", "action": "Crawler Foghorn / Mute Audio / Pause" }
+      ],
+      "releaseNotes": [
+        {
+          "version": "0.1.0",
+          "date": "Initial Release",
+          "headline": "Colossal 2×2→4×4 Modular Crawler, Moving-Platform FPS, Survival & Sandstorms",
+          "highlights": [
+            "Building-scale tracked desert Crawler (10m×10m plots, 4.4m deck height, rear boarding ramp, animated treads, diesel exhaust plumes) with seamless moving-platform first-person traversal so you can set throttle and raid wrecks on foot while your rig creeps forward.",
+            "7 constructible deck modules (Manual/Auto Deck Cannon, Bulwark Wall, Medical Center, Moisture Condenser, Fuel Refinery, Cargo Silo, Repair Workshop) plus 5 Chassis Expansion tiers from 2×2 Sand Mule up to 4×4 Leviathan Sovereign.",
+            "Focused desert survival simulation featuring Hydration/Water, Diesel Fuel, Hull Integrity, Haboob Sandstorms, Outpost trading, Contracts, Raiders, Sand-Skiffs, Dune Stalkers, and an apex Sand Wurm."
+          ]
+        }
+      ]
     }
   ]
 }
+
