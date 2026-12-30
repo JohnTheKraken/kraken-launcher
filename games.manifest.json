@@ -70,10 +70,10 @@
     {
       "id": "encore",
       "title": "ENCORE",
-      "subtitle": "Disco-Synth Rhythm Survivors",
-      "tagline": "Rhythm-infused survivors roguelite where every drafted instrument layers into a live procedural track.",
-      "description": "Hit the neon LED dancefloor as Vesper, a disco-synth Bard battling beat-synced swarms and DJ Null. Every instrument skill you draft — from Four-on-the-Floor Drums and Funk Slap Bass to Arp Star Synth, Disco Brass, Laser Strings, 808 Turntables, and Talkbox Vocoder — layers live into a multi-track Web Audio song unique to your run. Nail on-beat Accent Strikes, Groove Dashes, and Encore Drops to unleash Fever Overdrive.",
-      "version": "0.1.0",
+      "subtitle": "Rhythm Survivors Roguelite",
+      "tagline": "Choose from 3 musical virtuosos — every drafted instrument layers into a live, non-clashing song.",
+      "description": "Step onto the stage as Vesper (EDM Club DJ), Callum (Scottish Highland Bard with bagpipes, lute, bodhrán, and fiddle), or Maestro Valerius (Classical Storm Composer with harpsichord, concert grand, timpani, and pipe organ). Each character transforms the arena, UI theme, Kenney CC0 sprite roster, and 8-instrument procedural Web Audio soundtrack.",
+      "version": "0.2.0",
       "stage": "Prototype",
       "genres": ["Rhythm", "Survivors", "Roguelite"],
       "players": "Single-Player",
@@ -98,22 +98,32 @@
         "accentColor": "#ff3d81"
       },
       "controls": [
-        { "keys": "WASD / Arrows", "action": "Move Bard" },
+        { "keys": "WASD / Arrows", "action": "Move Virtuoso" },
         { "keys": "LMB / J", "action": "Beat Accent Strike (On-Beat Bonus)" },
         { "keys": "Space / Shift", "action": "Groove Dash (i-frames & Beat Wake)" },
-        { "keys": "E / RMB", "action": "Encore Drop (Fever Overdrive)" },
-        { "keys": "1 / 2 / 3", "action": "Pick Mix Tape Draft Card" },
+        { "keys": "E / RMB", "action": "Bass Drop / War Reel / Crescendo" },
+        { "keys": "1 / 2 / 3", "action": "Pick Arrangement Draft Card" },
         { "keys": "M", "action": "Mute / Unmute Audio" },
         { "keys": "ESC", "action": "Pause, Live Stem Mixer & Calibration" }
       ],
       "releaseNotes": [
         {
+          "version": "0.2.0",
+          "date": "Major Theme & Asset Overhaul",
+          "headline": "3 Playable Virtuosos, Dynamic Themed UIs, Non-Clashing Synths & CC0 Sprites",
+          "highlights": [
+            "Replaced song select with Character Select featuring illustrated portraits: Vesper (126 BPM EDM Club), Callum (118 BPM Scottish Highland Bard with bagpipes, lute, bodhrán, harp & fiddle), and Valerius (134 BPM Classical Storm Composer with harpsichord, concert grand, timpani, cello & pipe organ).",
+            "Rebuilt the Web Audio mix with strict frequency-band EQ and consonant chord voicings so layered instruments never clash.",
+            "Dynamic UI & Arena themes per character powered by Kenney.nl CC0 pixel-art hero, enemy, pickup, and particle sprites."
+          ]
+        },
+        {
           "version": "0.1.0",
           "date": "Initial Release",
           "headline": "Disco-Synth Rhythm Survivors & Generative 8-Stem Web Audio Engine",
           "highlights": [
-            "8 playable instrument weapons that compose a live harmonically-locked disco-synth soundtrack across 3 selectable stage tracks & BPMs.",
-            "Dead-as-Disco hybrid rhythm combat with zero-latency Beat Bar, on-beat Accent Strikes, Groove Dash cooldown refunds, and Fever Overdrive Drops.",
+            "8 playable instrument weapons that compose a live harmonically-locked soundtrack.",
+            "Dead-as-Disco hybrid rhythm combat with zero-latency Beat Bar, on-beat Accent Strikes, Groove Dash cooldown refunds, and Encore Overdrive.",
             "Live Multi-Track EQ HUD, pause-menu Stem Mixer (Mute/Solo), audio latency calibration, and end-of-run custom track playback."
           ]
         }
