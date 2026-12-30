@@ -73,7 +73,7 @@
       "subtitle": "Rhythm Survivors Roguelite",
       "tagline": "Choose from 3 musical virtuosos — every drafted instrument layers into a live, non-clashing song.",
       "description": "Step into a vibrant PlayStation 1-style low-poly 3D arena as Vesper (EDM Club DJ), Callum (Scottish Highland Bard with bagpipes, lute, bodhrán, and fiddle), or Maestro Valerius (Classical Storm Composer with harpsichord, concert grand, timpani, and pipe organ). Features authentic PS1 Bayer dithering, vertex snapping, low-res pixel textures, rich curated color palettes, animated 3D models, and an 8-stem procedural Web Audio soundtrack.",
-      "version": "0.4.0",
+      "version": "0.5.0",
       "stage": "Prototype",
       "genres": ["Rhythm", "PS1 3D", "Survivors", "Roguelite"],
       "players": "Single-Player",
@@ -104,9 +104,19 @@
         { "keys": "E / RMB", "action": "Bass Drop / War Reel / Crescendo" },
         { "keys": "1 / 2 / 3", "action": "Pick Arrangement Draft Card" },
         { "keys": "M", "action": "Mute / Unmute Audio" },
-        { "keys": "ESC", "action": "Pause, Stem Mixer & PS1 Graphics Settings" }
+        { "keys": "ESC", "action": "Pause, Per-Instrument Mixer & PS1 Settings" }
       ],
       "releaseNotes": [
+        {
+          "version": "0.5.0",
+          "date": "True Genre Instruments & Stem Volume Mixer",
+          "headline": "Authentic Celtic & Orchestral Acoustics + Per-Instrument Volume Sliders",
+          "highlights": [
+            "Rebuilt every character's musical identity and rhythms: Callum now plays genuine Scottish Highland reels with Karplus-Strong plucked Celtic lute & harp, droning double-reed bagpipes with grace notes, hand-pitched bodhrán, oak tipper, folk tambourine, bowed tavern fiddle, Carnyx war horn, tin whistle, and Gaelic baritone choir (zero EDM beats or hi-hats).",
+            "Rebuilt Valerius as a true Baroque/Romantic symphony orchestra in a reverberant concert hall: kettle timpani & military snare, bowed storm solo cello, Karplus-Strong quill harpsichord, struck-harmonic concert grand piano, symphonic French horns, ensemble concert violins, Bach pipe organ with chiff, cathedral tubular bells, and opera chorus.",
+            "Added real-time per-instrument volume sliders (0–100%) with dedicated Web Audio mixer buses inside both the Pause menu and End-of-Run track remix screen."
+          ]
+        },
         {
           "version": "0.4.0",
           "date": "PlayStation 1 (PSX) Graphics Overhaul",
