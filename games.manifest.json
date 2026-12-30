@@ -273,10 +273,10 @@
     {
       "id": "crawl",
       "title": "CRAWL",
-      "subtitle": "Desert Mobile-Base Survival & Modular Tracked Fortress",
-      "tagline": "Command a colossal street-gridded tracked fortress across a vast 7.2 km desert—discover sprawling Major Desert Towns, 68m Fortresses & Caravans while managing Fuel, Solar, Food & Water.",
-      "description": "Pilot a towering, street-gridded tracked desert platform scaled up +30% relative to the player (starting at 28m × 28m and expanding up to a 53m × 53m Leviathan Sovereign with wide 4m interior streets and perimeter boardwalk promenades) across a massive 7.2 km desert wasteland. Starts on scarce Gasoline; build Solar Panel Arrays to crawl at Level 1 speed on sunlight, or adapt your engine to Bio-Fuel and Relic Fusion. Deploy your Tarkov-style 3D backpack to explore sprawling 120m walled Major Desert Towns (Ironspire Free City, Sunreach Grand Bazaar, Basalt Spire Metropolis), 68m Citadels, Dead Caravans, Raid Leftovers, Bandit Camps, Rock Caves & Oases.",
-      "version": "0.5.0",
+      "subtitle": "Desert Mobile-Base Survival & Megalithic Tracked Landship",
+      "tagline": "Command a 300%-scale megalithic tracked landship across dramatic rolling desert dunes—discover rare Major Desert Towns, Fortresses & Caravans while managing Fuel, Solar, Food & Water.",
+      "description": "Pilot a colossal 300%-scale tracked desert landship (towering 16.5m high, starting at 86m × 86m and expanding up to a 158m × 158m Leviathan Sovereign with wide 14m interior avenues and outer boulevards) over sweeping rolling sand dunes, sculpted ridges, and sunken valleys across a vast 7.2 km desert basin with 50% sparser landmarks. Starts on scarce Gasoline; build Solar Panel Arrays to crawl at Level 1 speed on sunlight, or adapt your engine to Bio-Fuel and Relic Fusion. Deploy your Tarkov-style 3D backpack to explore rare 120m walled Major Desert Towns (Ironspire Free City, Sunreach Grand Bazaar), 68m Citadels, Dead Caravans, Raid Leftovers, Bandit Camps, Rock Caves & Oases.",
+      "version": "0.6.0",
       "stage": "Prototype",
       "genres": ["Survival Sim", "First-Person", "Base Building", "Crafting"],
       "players": "Single-Player",
@@ -301,7 +301,7 @@
         "accentColor": "#f0a43b"
       },
       "controls": [
-        { "keys": "WASD / Shift / Space", "action": "Move / Sprint / Jump (Deck Streets & Dunes)" },
+        { "keys": "WASD / Shift / Space", "action": "Move / Sprint / Jump (Deck Avenues & Rolling Dunes)" },
         { "keys": "Mouse / LMB", "action": "First-Person Look / Fire Crafted Weapon or Deck Cannon" },
         { "keys": "G / I", "action": "Deploy Backpack on Ground / Open Tactical Rig & Pack Grid" },
         { "keys": "E", "action": "Search Cache, Open/Put On Pack, Offload Cargo, Helm, Build, Town Broker" },
@@ -315,6 +315,16 @@
         { "keys": "H / M / ESC", "action": "Crawler Foghorn / Mute Audio / Pause" }
       ],
       "releaseNotes": [
+        {
+          "version": "0.6.0",
+          "date": "300% Megalithic Platform, Rolling Dunes & Sparse Desert Update",
+          "headline": "300%-Scale Landship (86m–158m), Dramatic Rolling Sand Dunes & 50% Sparser Landmarks",
+          "highlights": [
+            "Scaled the Crawler platform up 300% relative to the human-scale 1.75m player (16.5m deck height, 86m×86m starter rig up to 158m×158m Leviathan Sovereign, 11.5m-wide caterpillar treads, 2.2× monumental deck buildings, 14m steel avenues between modules, wide outer boulevards, and a 36m dune-adapting rear boarding ramp).",
+            "Sculpted dramatic rolling sand dunes, windward dune crests, high desert plateaus, and deep sunken valleys (~76m vertical floor relief) with 4-stop elevation terrain shading and crest-clearing Crawler pitch/roll suspension.",
+            "Preserved the 7.2 km desert basin while cutting world POI, loot cache, mesa, and scenic prop density by 50% (12 rare landmarks across all 9 archetypes, 15 open-desert caches, 7 mesas, 75 props) so every discovery across the dunes feels genuinely rare."
+          ]
+        },
         {
           "version": "0.5.0",
           "date": "Colossal Scale, Deck Streets & Major Desert Towns Update",
