@@ -276,7 +276,7 @@
       "subtitle": "Desert Mobile-Base Survival & Megalithic Tracked Landship",
       "tagline": "Command a 300%-scale megalithic tracked landship across rolling dunes—weld ~60s deck structures and conquer 9 rare landmarks guarded by named Champions.",
       "description": "Pilot a colossal 300%-scale tracked desert landship (towering 16.5m high, 86m × 86m up to 158m × 158m with 14m interior avenues and outer boulevards) over sweeping rolling sand dunes across a vast 7.2 km desert basin. Lay deck blueprints and weld monumental buildings over ~60-second timed builds with rising 3D scaffolding and live progress bars. Venture across 9 rare, high-stakes landmarks (Ironspire Free City, Iron-Gate Citadel, Scorch-Track Holdout, Whispering Basalt Cavern, Hulk of the Red Mammoth, Caravans, Raid Sites & Oases)—each with field lore, named Boss Champions, live zone objectives, and Conqueror Vault rewards.",
-      "version": "0.7.0",
+      "version": "0.7.1",
       "stage": "Prototype",
       "genres": ["Survival Sim", "First-Person", "Base Building", "Crafting"],
       "players": "Single-Player",
@@ -316,6 +316,16 @@
         { "keys": "H / M / ESC", "action": "Crawler Foghorn / Mute Audio / Pause" }
       ],
       "releaseNotes": [
+        {
+          "version": "0.7.1",
+          "date": "Physical Sandstorm Wind-Collision & Cover Shelter Update",
+          "headline": "Sandstorms Physically Collide with Rocks, Walls, Buildings & Crawler Hull — Duck Behind Cover to Stop Storm Damage",
+          "highlights": [
+            "Replaced generic storm shelter with real upwind raycast physics: hide on the downwind (leeward) side of any desert boulder, sandstone mesa, wreck hull, town/fortress wall, outpost bunker, Bulwark Wall, deck building, or your colossal Crawler hull itself to block the haboob and immediately stop taking HP damage.",
+            "3D blowing sandstorm particles now physically collide with solid world objects, deck buildings, and the Crawler hull—slamming into upwind faces and casting visible calm wind-shadow pockets behind cover.",
+            "Added a live Wind Direction & Cover indicator on the Weather HUD (e.g. WIND BLOWING → SE · HIDE ON SE SIDE / SHELTERED · BEHIND COVER) plus muffled storm wind audio the moment you step behind cover."
+          ]
+        },
         {
           "version": "0.7.0",
           "date": "Timed Building Construction, Sparse 9-POI Basin & Landmark Conquest Update",
