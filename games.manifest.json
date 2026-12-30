@@ -274,9 +274,9 @@
       "id": "crawl",
       "title": "CRAWL",
       "subtitle": "Desert Mobile-Base Survival & Megalithic Tracked Landship",
-      "tagline": "Command a 300%-scale megalithic tracked landship across dramatic rolling desert dunes—discover rare Major Desert Towns, Fortresses & Caravans while managing Fuel, Solar, Food & Water.",
-      "description": "Pilot a colossal 300%-scale tracked desert landship (towering 16.5m high, starting at 86m × 86m and expanding up to a 158m × 158m Leviathan Sovereign with wide 14m interior avenues and outer boulevards) over sweeping rolling sand dunes, sculpted ridges, and sunken valleys across a vast 7.2 km desert basin with 50% sparser landmarks. Starts on scarce Gasoline; build Solar Panel Arrays to crawl at Level 1 speed on sunlight, or adapt your engine to Bio-Fuel and Relic Fusion. Deploy your Tarkov-style 3D backpack to explore rare 120m walled Major Desert Towns (Ironspire Free City, Sunreach Grand Bazaar), 68m Citadels, Dead Caravans, Raid Leftovers, Bandit Camps, Rock Caves & Oases.",
-      "version": "0.6.0",
+      "tagline": "Command a 300%-scale megalithic tracked landship across rolling dunes—weld ~60s deck structures and conquer 9 rare landmarks guarded by named Champions.",
+      "description": "Pilot a colossal 300%-scale tracked desert landship (towering 16.5m high, 86m × 86m up to 158m × 158m with 14m interior avenues and outer boulevards) over sweeping rolling sand dunes across a vast 7.2 km desert basin. Lay deck blueprints and weld monumental buildings over ~60-second timed builds with rising 3D scaffolding and live progress bars. Venture across 9 rare, high-stakes landmarks (Ironspire Free City, Iron-Gate Citadel, Scorch-Track Holdout, Whispering Basalt Cavern, Hulk of the Red Mammoth, Caravans, Raid Sites & Oases)—each with field lore, named Boss Champions, live zone objectives, and Conqueror Vault rewards.",
+      "version": "0.7.0",
       "stage": "Prototype",
       "genres": ["Survival Sim", "First-Person", "Base Building", "Crafting"],
       "players": "Single-Player",
@@ -303,18 +303,29 @@
       "controls": [
         { "keys": "WASD / Shift / Space", "action": "Move / Sprint / Jump (Deck Avenues & Rolling Dunes)" },
         { "keys": "Mouse / LMB", "action": "First-Person Look / Fire Crafted Weapon or Deck Cannon" },
+        { "keys": "E / F (At Scaffold)", "action": "Start or Pause ~60s Timed Building Construction" },
         { "keys": "G / I", "action": "Deploy Backpack on Ground / Open Tactical Rig & Pack Grid" },
         { "keys": "E", "action": "Search Cache, Open/Put On Pack, Offload Cargo, Helm, Build, Town Broker" },
         { "keys": "R (In Inventory)", "action": "Rotate Held Multi-Cell Item (Shift+Click Quick-Pack)" },
-        { "keys": "B", "action": "Open Deck Plot Architect (Solar Panels, Cannons, Walls, Houses, Armory, Smithy)" },
+        { "keys": "B", "action": "Open Deck Blueprints (Solar, Cannons, Walls, Houses, Armory, Smithy)" },
         { "keys": "V", "action": "Switch Active Fuel Drive (Gasoline / Bio-Fuel / Solar / Fusion)" },
         { "keys": "1-4", "action": "Switch Unlocked Crafted Weapons" },
         { "keys": "W/S & A/D (At Helm)", "action": "Set Throttle Notch & Steer Tracks (Keeps Rolling!)" },
-        { "keys": "TAB", "action": "7.2 km Basin Radar Map, Engine & Multi-Fuel Bay, Chassis Upgrades & Contracts" },
+        { "keys": "TAB", "action": "7.2 km Radar, Landmark Field Log, Engine Bay, Chassis & Contracts" },
         { "keys": "Q / C / X / F", "action": "Drink Water / Eat Food / Medkit / Weld Hull & Walls" },
         { "keys": "H / M / ESC", "action": "Crawler Foghorn / Mute Audio / Pause" }
       ],
       "releaseNotes": [
+        {
+          "version": "0.7.0",
+          "date": "Timed Building Construction, Sparse 9-POI Basin & Landmark Conquest Update",
+          "headline": "~60-Second Timed Building Construction with Progress Bars, 25% Sparser POIs & Named Landmark Bosses",
+          "highlights": [
+            "Overhauled deck construction into a tactile ~50–70 second timed build process: laying a blueprint erects 3D industrial scaffolding with pulsing amber strobes and a floating world-space progress gauge; weld at the site ([E]/[F]) with sparks, hammer audio, a live center-bottom progress bar, and rising 3D structure geometry (progress saves if you pause to fight, and canceling an unfinished blueprint refunds 100%).",
+            "Cut POI & open-desert cache density by another 25% (12 → 9 unique landmarks across the 7.2 km rolling-dune basin, 11 lone desert caches) with towering landmark signal columns and desert pennants so every landmark is a distinct expedition.",
+            "Transformed POIs into rewarding sites to explore and conquer: live POI Zone Objective Banners (Hostiles Remaining, Caches Looted, Threat Rating), named Boss Champions with glowing 3D Warlord crests & HUD Boss Health Bars (Warlord Korr, Scorch Captain Vex, Brood Matriarch, Jackal Gunner, Wreck-Baron), Garrison Conquest Bounties + Conqueror Vault Packs, Safe-Site Exploration Bonuses, cleared ✓ Radar/Compass markers, and a Landmark Field Log in [TAB]."
+          ]
+        },
         {
           "version": "0.6.0",
           "date": "300% Megalithic Platform, Rolling Dunes & Sparse Desert Update",
