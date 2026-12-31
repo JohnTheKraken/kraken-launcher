@@ -276,7 +276,7 @@
       "subtitle": "Arrakis Mobile-Base Survival & Articulated Tracked Landship",
       "tagline": "Rebuilt in Godot 4.8 Forward+ with finalized AI Dune × S.T.A.L.K.E.R. PBR art — command a colossal flexing tracked landship across bleak rolling dunes.",
       "description": "Pilot a colossal 300%-scale flexing tracked desert landship (towering 16.5m high, 86m × 86m up to 158m × 158m) across sweeping dark Arrakis dunes under a brooding S.T.A.L.K.E.R.-inspired overcast ash-bronze sky. Rebuilt natively in Blender 4.0.2 & Godot 4.8 Forward+ with finalized AI-generated seamless 1024×1024 PBR + Normal + ORM textures, articulated accordion flex seams & bowing hydraulic multi-bogie tank tracks, SDFGI global illumination, heavy Volumetric Fog haboobs, moody sodium deck work-lamps, 61 beveled Blender models, Tarkov deployable backpacks, and native expedition save/load.",
-      "version": "1.2.1",
+      "version": "1.2.2",
       "stage": "Release",
       "genres": ["Survival Sim", "First-Person", "Base Building", "Crafting"],
       "players": "Single-Player",
@@ -318,6 +318,15 @@
         { "keys": "F5 / H / M / ESC", "action": "Quick-Save / Crawler Foghorn / Mute Audio / Pause" }
       ],
       "releaseNotes": [
+        {
+          "version": "1.2.2",
+          "date": "Zero-Latency Audio & Rich Bass Mastering",
+          "headline": "Eliminated SFX Trigger Delay & Boosted Bass/Low-Mid Punch Across All 37 Sound Effects",
+          "highlights": [
+            "Eliminated audio delay completely: converted all 35 one-shot SFX to uncompressed 16-bit 44.1 kHz PCM WAV (zero OGG decode startup delay) with deterministic 2 ms transient-onset alignment, wired synchronous 0-frame audio event dispatch + immediate LMB firing + snappy walk-start footsteps, and set a 10 ms low-latency WASAPI audio buffer.",
+            "Boosted bass & warm low-mid body across every firearm, artillery cannon, explosion, steel/sand footstep, welding hammer, UI latch, diesel engine, and howling Arrakis wind — plus added a Master Bus 6-band Bass/Warmth EQ & Limiter to eliminate hollow thinness."
+          ]
+        },
         {
           "version": "1.2.1",
           "date": "CC0 Recorded Audio Pack Overhaul",
