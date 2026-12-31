@@ -276,7 +276,7 @@
       "subtitle": "Arrakis Mobile-Base Survival & Articulated Tracked Landship",
       "tagline": "Rebuilt in Godot 4.8 Forward+ with finalized AI Dune × S.T.A.L.K.E.R. PBR art — command a colossal flexing tracked landship across bleak rolling dunes.",
       "description": "Pilot a colossal 300%-scale flexing tracked desert landship (towering 16.5m high, 86m × 86m up to 158m × 158m) across sweeping dark Arrakis dunes under a brooding S.T.A.L.K.E.R.-inspired overcast ash-bronze sky. Rebuilt natively in Blender 4.0.2 & Godot 4.8 Forward+ with finalized AI-generated seamless 1024×1024 PBR + Normal + ORM textures, articulated accordion flex seams & bowing hydraulic multi-bogie tank tracks, SDFGI global illumination, heavy Volumetric Fog haboobs, moody sodium deck work-lamps, 61 beveled Blender models, Tarkov deployable backpacks, and native expedition save/load.",
-      "version": "1.2.0",
+      "version": "1.2.1",
       "stage": "Release",
       "genres": ["Survival Sim", "First-Person", "Base Building", "Crafting"],
       "players": "Single-Player",
@@ -318,6 +318,16 @@
         { "keys": "F5 / H / M / ESC", "action": "Quick-Save / Crawler Foghorn / Mute Audio / Pause" }
       ],
       "releaseNotes": [
+        {
+          "version": "1.2.1",
+          "date": "CC0 Recorded Audio Pack Overhaul",
+          "headline": "Replaced All Electronic Beeps with 37 Mastered CC0 Recorded Sound Effects & Ambient Loops",
+          "highlights": [
+            "Replaced every synthetic oscillator sound with 37 mastered 44.1 kHz OGG Vorbis recordings from verified CC0 packs (Kenney, Red Eclipse, OpenGameArt Foley, SoundKit, Longshot Ballistics, qubodup/Za-Games/GameAudio, PlinkFX).",
+            "Distinct weapon audio for all 4 firearms (.308 Carbine, booming Scattergun, .338 Rail Lance, Plasma Repeater) plus mechanical magazine reload & dry-fire clicks, heavy artillery cannons, and 3-variant shrapnel explosions.",
+            "Seamless stereo diesel Crawler engine rumble & eerie howling Arrakis desert wind with real-time low-pass shelter muffling behind rocks, bunkers, and the Crawler hull, plus a colossal Dune-style landship foghorn, multi-variant metal/sand footsteps, heavy steel hammer welding, and tactile backpack/bulkhead UI foley."
+          ]
+        },
         {
           "version": "1.2.0",
           "date": "Dune × S.T.A.L.K.E.R. Generative AI Art Overhaul",
