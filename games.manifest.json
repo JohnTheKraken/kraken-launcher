@@ -646,7 +646,7 @@
       "subtitle": "Cute Neon Fuzz · Hellish Slaughter",
       "tagline": "Cute neon Blender-furry mutant beans with ridiculous eye sets racing across a fiery UE5-style Hell obstacle course suspended over molten lava pits!",
       "description": "Drop into a volcanic Hell chasm suspended by heavy chains high above churning rivers of molten lava, billowing red-lit smoke clouds, and rising fire embers! Customize an adorable, blazingly neon furry jelly-bean covered in Blender-style hair with ridiculous eye sets (1 Giant Eye, 8 Spider Eyes, Side-of-Head Eyes, or 3 Goofy Eyes) and mutant bodies (Classic, Two-Headed, or Siamese Twins) — then survive forged hell-iron nail-bats, molten-track buzzsaws, gothic iron guillotines, bear traps, executioner axes, and war-grinder drums across 3 brutal courses!",
-      "version": "0.2.0",
+      "version": "0.2.1",
       "stage": "Prototype",
       "genres": ["Party", "Obstacle Course", "3D", "Cartoon Gore"],
       "players": "Single-Player",
@@ -680,6 +680,15 @@
         { "keys": "M / ESC", "action": "Mute Audio / Pause & Gore Settings" }
       ],
       "releaseNotes": [
+        {
+          "version": "0.2.1",
+          "date": "Deep Volcanic Canyon Abyss",
+          "headline": "High-Altitude Suspended Platforms Over a Deep Smoky Red-Lit Hell Canyon",
+          "highlights": [
+            "Sank the molten lava far down into the bottom of a towering basalt canyon veiled by dense crimson chasm haze and rising red-lit smoke clouds, so from the high platforms you only see billowing smoke, sheer cliffs, rising embers, and fiery red light radiating from below.",
+            "Deepened the canyon fall plunge (`voidY = -28`) with downward-looking abyss camera tracking when falling off platforms."
+          ]
+        },
         {
           "version": "0.2.0",
           "date": "Hellscape UE5 & Mutant Neon Fur Overhaul",
