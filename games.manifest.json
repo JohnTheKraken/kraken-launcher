@@ -664,8 +664,8 @@
       "title": "CHOP CHOP!",
       "subtitle": "Cute Neon Fuzz · Hellish Slaughter",
       "tagline": "Cute neon Blender-furry mutant beans with ridiculous eye sets racing across a fiery UE5-style Hell obstacle course suspended over molten lava pits!",
-      "description": "Drop into a volcanic Hell chasm suspended by heavy chains high above churning rivers of molten lava, billowing red-lit smoke clouds, and rising fire embers! Customize an adorable, blazingly neon furry jelly-bean covered in Blender-style hair with ridiculous eye sets (1 Giant Eye, 8 Spider Eyes, Side-of-Head Eyes, or 3 Goofy Eyes) and mutant bodies (Classic, Two-Headed, or Siamese Twins) — then survive forged hell-iron nail-bats, molten-track buzzsaws, gothic iron guillotines, bear traps, executioner axes, and war-grinder drums across 3 brutal courses!",
-      "version": "0.2.1",
+      "description": "Drop into a volcanic Hell canyon suspended by heavy chains high above billowing red-lit smoke clouds, sheer basalt cliffs, and rising fire embers! Customize an adorable, blazingly neon furry jelly-bean covered in Blender-style hair with ridiculous eye sets (1 Giant Eye, 8 Spider Eyes, Side-of-Head Eyes, or 3 Goofy Eyes) and mutant bodies (Classic, Two-Headed, or Siamese Twins) — then survive forged hell-iron nail-bats, molten-track buzzsaws, gothic guillotines, oscillating moving platforms, vertical elevators, and war-grinder drums across 6 escalating courses, culminating in Trinity Crown Clash where 3 equidistant starting arms race inward to claim the center Crown!",
+      "version": "0.3.0",
       "stage": "Prototype",
       "genres": ["Party", "Obstacle Course", "3D", "Cartoon Gore"],
       "players": "Single-Player",
@@ -699,6 +699,16 @@
         { "keys": "M / ESC", "action": "Mute Audio / Pause & Gore Settings" }
       ],
       "releaseNotes": [
+        {
+          "version": "0.3.0",
+          "date": "6-Round Parkour Expansion & 3-Way Crown Finale",
+          "headline": "Added Harder Parkour Levels 4 & 5 + 3-Way Equidistant Level 6 Crown Convergence",
+          "highlights": [
+            "Round 4 (Obsidian Hopscotch): Harder parkour featuring staggered narrow stepping pillars, 4 horizontally oscillating sliding stone platforms under swinging battle-axes, twin parallel narrow balance catwalks, and double volcanic geyser saw-gaps.",
+            "Round 5 (Abyssal Nightmare): Extreme parkour with tight zig-zagging pads, vertical bobbing elevator slabs, fast counter-sliding bridges under triple pendulums, narrow reverse-conveyor guillotine/crusher gauntlet, crossing mid-air saws, and a final moving slider leap.",
+            "Round 6 (Trinity Crown Clash): 20 contestants spawn across 3 equal-distance starting pads spaced 120° apart (122m from center) and race inward simultaneously along three identical hell-parkour arms converging on a central spinning Molten Crown Arena!"
+          ]
+        },
         {
           "version": "0.2.1",
           "date": "Deep Volcanic Canyon Abyss",
