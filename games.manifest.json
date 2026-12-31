@@ -745,11 +745,11 @@
       "subtitle": "Kyoto Anime Foot Massage & Reflexology Salon",
       "tagline": "Give deeply tactile, mouse-driven Japanese foot massages to 4 expressive anime guests across a 5-stage Kyoto spa ritual.",
       "description": "Step into a sunlit Kyoto wooden foot sanctuary and master the art of traditional Japanese foot massage and ashitsubo reflexology using intuitive mouse-movement physics. Swirl steaming hinoki herbal footbaths, pat dry with warm cotton towels, glide fragrant camellia oils in long effleurage strokes, knead stubborn muscle knots with tight circular mouse motions while tuning pressure with your scroll wheel, pulse glowing meridian acupressure points, stretch all 10 articulated toes, and finish with heated Mt. Fuji basalt stones. Earn Yen and affection hearts across 4 anime guests to unlock spa shop upgrades, or unwind anytime in Free Relaxation sandbox mode.",
-      "version": "0.5.0",
+      "version": "0.6.0",
       "stage": "Prototype",
-      "genres": ["Simulation", "Cozy", "Anime", "Tactile"],
+      "genres": ["Simulation", "Cozy", "Anime", "Hybrid 3D"],
       "players": "Single-Player",
-      "engine": "HTML5 Canvas · Generative AI Art · Web Audio · TypeScript",
+      "engine": "Three.js 3D (Blender PBR GLB) · HTML5 Canvas · Web Audio · TypeScript",
       "repository": {
         "owner": "JohnTheKraken",
         "repo": "sakura-sole-spa",
@@ -773,12 +773,23 @@
         { "keys": "Hold LMB & Move", "action": "Swirl Bath, Glide Oil, Knead Circles, Hold Shiatsu Points, or Stretch Toes" },
         { "keys": "Scroll Wheel / ↑ ↓", "action": "Tune Pressure (Feather → Gentle → Firm → Deep Shiatsu)" },
         { "keys": "Hold RMB", "action": "Temporary Deep Shiatsu Pressure Boost" },
-        { "keys": "F", "action": "Flip Between Sole (Plantar) & Top (Instep) View" },
+        { "keys": "F", "action": "Smooth 3D Flip Between Sole (Plantar) & Top (Instep) View" },
+        { "keys": "V", "action": "Toggle 3D Spa-Chair Perspective Angle & Subtle Parallax" },
         { "keys": "T", "action": "Toggle Therapist Sense (Meridian & Knot Vision)" },
         { "keys": "1 – 8", "action": "Switch Active Spa Tool" },
         { "keys": "M", "action": "Mute / Unmute Kyoto Spa Soundscape" }
       ],
       "releaseNotes": [
+        {
+          "version": "0.6.0",
+          "date": "Blender 3D Sculpted Feet & PBR Hybrid Renderer",
+          "headline": "4 Anatomically Sculpted 3D Blender Foot Pairs Layered Over the Cozy 2D Kyoto Spa",
+          "highlights": [
+            "Modeled, sculpted, UV-mapped, and PBR-textured 4 unique 3D foot pairs in Blender 4.0 (feet-hana.glb, feet-ren.glb, feet-aoi.glb, feet-yuki.glb) matching each guest's anatomy (High-Arch Pointe, Broad Flat-Arch Greek Sprinter, Petite Soft-Cushioned, and Long Narrow Seiza Instep) complete with 1024×1024 anatomical skin albedo/roughness/normal maps, curved 3D gel toenails, and sculpted 3D anklets.",
+            "Composited a transparent Three.js WebGL 3D layer cleanly between the 2D Kyoto spa backdrops (hinoki tub & linen ottoman) and 2D HUD overlays—preserving all 24 anime emotion portraits and zero full-3D overhead while adding warm golden-hour 3-point PBR studio lighting and soft shadows cast directly onto the spa towel.",
+            "Added smooth 3D Sole ↔ Top flipping animations, real-time 3D soft-tissue vertex indentation under mouse pressure (with subtle rim tissue displacement), dynamic PBR oil specular clearcoat and rosy warmth maps painted directly onto the 3D skin UVs, and a toggleable 3D Angle [V] perspective tilt."
+          ]
+        },
         {
           "version": "0.5.0",
           "date": "Anatomical Foot Structures & Technique Specialization",
