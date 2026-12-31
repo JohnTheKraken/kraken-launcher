@@ -274,13 +274,13 @@
       "id": "crawl",
       "title": "CRAWL",
       "subtitle": "Desert Mobile-Base Survival & Megalithic Tracked Landship",
-      "tagline": "Command a 300%-scale megalithic tracked landship across rolling dunes—weld ~60s deck structures and conquer 9 rare landmarks guarded by named Champions.",
-      "description": "Pilot a colossal 300%-scale tracked desert landship (towering 16.5m high, 86m × 86m up to 158m × 158m with 14m interior avenues and outer boulevards) over sweeping rolling sand dunes across a vast 7.2 km desert basin. Lay deck blueprints and weld monumental buildings over ~60-second timed builds with rising 3D scaffolding and live progress bars. Venture across 9 rare, high-stakes landmarks (Ironspire Free City, Iron-Gate Citadel, Scorch-Track Holdout, Whispering Basalt Cavern, Hulk of the Red Mammoth, Caravans, Raid Sites & Oases)—each with field lore, named Boss Champions, live zone objectives, and Conqueror Vault rewards.",
-      "version": "0.7.2",
-      "stage": "Prototype",
+      "tagline": "Rebuilt natively in Blender 4.0.2 & Godot 4.8 Forward+ — command a colossal tracked landship across rolling dunes, weld ~60s deck structures, and conquer 9 rare landmarks.",
+      "description": "Pilot a colossal 300%-scale tracked desert landship (towering 16.5m high, 86m × 86m up to 158m × 158m with 14m interior avenues and outer boulevards) over sweeping rolling sand dunes across a vast 7.2 km desert basin. Rebuilt natively in Blender 4.0.2 & Godot 4.8 Forward+ with SDFGI global illumination, Volumetric Fog haboob sandstorms, 20 seamless 1024×1024 PBR + ORM + Normal material sets, 59 beveled Blender models, 2048px Cycles Nishita HDRI sky, Tarkov deployable backpacks, and native expedition save/load.",
+      "version": "1.0.0",
+      "stage": "Release",
       "genres": ["Survival Sim", "First-Person", "Base Building", "Crafting"],
       "players": "Single-Player",
-      "engine": "Three.js 0.188 · Vite 6 · TypeScript",
+      "engine": "Godot 4.8 Forward+ · Blender 4.0.2",
       "repository": {
         "owner": "JohnTheKraken",
         "repo": "crawl",
@@ -289,11 +289,13 @@
         "localSiblingPath": "../crawl"
       },
       "launch": {
-        "bundledPath": "./games/crawl/index.html",
+        "bundledPath": "./games/crawl/Crawl.exe",
         "buildMetadataPath": "./games/crawl/.launcher-build.json",
         "devUrl": "http://localhost:5181",
-        "buildCommand": "npx vite build --base=./",
-        "distDir": "dist"
+        "buildCommand": "",
+        "distDir": "build",
+        "runtime": "native",
+        "executable": "Crawl.exe"
       },
       "artwork": {
         "hero": "./art/crawl-hero.jpg",
@@ -313,9 +315,19 @@
         { "keys": "W/S & A/D (At Helm)", "action": "Set Throttle Notch & Steer Tracks (Keeps Rolling!)" },
         { "keys": "TAB", "action": "7.2 km Radar, Landmark Field Log, Engine Bay, Chassis & Contracts" },
         { "keys": "Q / C / X / F", "action": "Drink Water / Eat Food / Medkit / Weld Hull & Walls" },
-        { "keys": "H / M / ESC", "action": "Crawler Foghorn / Mute Audio / Pause" }
+        { "keys": "F5 / H / M / ESC", "action": "Quick-Save / Crawler Foghorn / Mute Audio / Pause" }
       ],
       "releaseNotes": [
+        {
+          "version": "1.0.0",
+          "date": "Blender 4.0.2 & Godot 4.8 Forward+ Native Windows Rebuild",
+          "headline": "Full Native Windows Rebuild with SDFGI, Volumetric Fog, 1024px PBR+ORM+Normal Maps & 59 Beveled Blender Models",
+          "highlights": [
+            "Rebuilt natively on Godot 4.8 Forward+ (Vulkan/D3D12) with SDFGI global illumination, Volumetric Fog haboob sandstorms, SSAO/SSIL/SSR, ACES Filmic bloom, 4-cascade 4096px soft shadows, and a 2048px Cycles Nishita desert sky HDRI.",
+            "Upgraded all 20 PBR material families to 1024×1024 Albedo + OpenGL Normal + packed ORM (AO/Roughness/Metallic) maps and rebuilt all 59 Blender 4.0.2 .glb models with chamfered bevels and Cycles volumetric VFX.",
+            "Retains 100% of Crawl mechanics (timed ~60s deck construction, 9 POIs + Champions, multi-fuel + solar, Tarkov deployable backpacks, physical wind-shelter raycasting, interact movement-halt) plus native [F5] JSON save/load."
+          ]
+        },
         {
           "version": "0.7.2",
           "date": "Smooth Sprint Hysteresis, Stamina HUD & Downhill Movement Fix",

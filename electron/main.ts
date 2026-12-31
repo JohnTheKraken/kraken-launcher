@@ -6,7 +6,7 @@ import {
   type BrowserWindowConstructorOptions,
 } from 'electron';
 import { autoUpdater } from 'electron-updater';
-import { spawn } from 'node:child_process';
+import { spawn, type ChildProcess } from 'node:child_process';
 import {
   appendFileSync,
   createReadStream,
@@ -32,6 +32,7 @@ import {
   extractGameArchive,
   fetchRemoteCatalogManifest,
   fetchRepoUpdateManifest,
+  findInstalledGameEntry,
   getSafeGameDir,
   inspectInstalledGame,
   loadCachedCatalog,
@@ -200,6 +201,7 @@ let checkUpdatesInFlight: Promise<{
 }> | null = null;
 let lastCheckCompletedAt = 0;
 const activeGameWindows = new Map<string, BrowserWindow>();
+const activeNativeProcesses = new Map<string, ChildProcess>();
 
 function writeUpdaterLog(message: string): void {
   try {
@@ -212,7 +214,7 @@ function writeUpdaterLog(message: string): void {
 }
 
 function getLauncherVersion(): string {
-  return app.getVersion() || '1.0.0';
+  return app.getVersion() || '1.1.0';
 }
 
 function getAllGameStates(): Record<string, DesktopGameState> {
@@ -222,7 +224,7 @@ function getAllGameStates(): Record<string, DesktopGameState> {
       portableDirs.games,
       game,
       remoteCache.get(game.id) ?? null,
-      activeGameWindows.has(game.id)
+      activeGameWindows.has(game.id) || activeNativeProcesses.has(game.id)
     );
   }
   return result;
@@ -612,20 +614,96 @@ function createMainWindow(): void {
   }
 }
 
+function launchNativeGameProcess(
+  game: GameManifestEntry,
+  executablePath: string,
+  options?: { fullscreen?: boolean }
+): void {
+  const existing = activeNativeProcesses.get(game.id);
+  if (existing && !existing.killed) {
+    return;
+  }
+
+  const startedAt = Date.now();
+  const args: string[] = [];
+  if (options?.fullscreen && game.engine.toLowerCase().includes('godot')) {
+    args.push('--fullscreen');
+  }
+
+  writeUpdaterLog(`Launching native executable for ${game.id}: ${executablePath}`);
+  const child = spawn(executablePath, args, {
+    cwd: path.dirname(executablePath),
+    stdio: 'ignore',
+    windowsHide: false,
+  });
+
+  activeNativeProcesses.set(game.id, child);
+  broadcastGameStates();
+
+  let finished = false;
+  const finishSession = (): void => {
+    if (finished) {
+      return;
+    }
+    finished = true;
+    activeNativeProcesses.delete(game.id);
+    const elapsedSeconds = Math.max(1, Math.floor((Date.now() - startedAt) / 1000));
+    if (mainWindow && !mainWindow.isDestroyed()) {
+      mainWindow.webContents.send('kraken:game-session-ended', {
+        gameId: game.id,
+        elapsedSeconds,
+      });
+      broadcastGameStates();
+    }
+  };
+
+  child.on('exit', finishSession);
+  child.on('error', (err) => {
+    writeUpdaterLog(`ERROR launching native game ${game.id}: ${err.message}`);
+    finishSession();
+  });
+}
+
 function launchDedicatedGameWindow(
   game: GameManifestEntry,
   options?: { customUrl?: string; fullscreen?: boolean }
 ): void {
+  const hasCustomUrl = Boolean(options?.customUrl && options.customUrl.trim() !== '');
+  if (!hasCustomUrl) {
+    const installDir = getSafeGameDir(portableDirs.games, game.id);
+    const remote = remoteCache.get(game.id) ?? null;
+    const metaPath = path.join(installDir, '.launcher-build.json');
+    let metaExe: string | null = null;
+    if (existsSync(metaPath)) {
+      try {
+        const parsed = JSON.parse(readFileSync(metaPath, 'utf8').replace(/^\uFEFF/, '')) as {
+          executable?: string;
+        };
+        metaExe = parsed.executable ?? null;
+      } catch {
+        metaExe = null;
+      }
+    }
+    const entry = findInstalledGameEntry(
+      installDir,
+      metaExe ?? remote?.entry ?? game.launch.executable ?? null,
+      game.id
+    );
+    if (entry?.runtime === 'native') {
+      launchNativeGameProcess(game, entry.entryFile, options);
+      return;
+    }
+  }
+
   const existing = activeGameWindows.get(game.id);
   if (existing && !existing.isDestroyed()) {
     existing.focus();
     return;
   }
 
-  const targetUrl =
-    options?.customUrl && options.customUrl.trim() !== ''
-      ? options.customUrl.trim()
-      : `http://127.0.0.1:${internalPort}/games/${game.id}/index.html`;
+  const targetUrl = hasCustomUrl
+    ? options!.customUrl!.trim()
+    : `http://127.0.0.1:${internalPort}/games/${game.id}/index.html`;
 
   const startedAt = Date.now();
   const gameWin = new BrowserWindow({
@@ -847,7 +925,14 @@ function registerIpcHandlers(): void {
         message: `Installing ${game.title} into Games/${game.id}...`,
       });
 
-      extractGameArchive(zipDest, portableDirs.games, game, version, 'github-release');
+      extractGameArchive(
+        zipDest,
+        portableDirs.games,
+        game,
+        version,
+        'github-release',
+        remote.entry ?? game.launch.executable ?? null
+      );
 
       emitProgress({
         gameId: game.id,
@@ -883,6 +968,15 @@ function registerIpcHandlers(): void {
     const openWin = activeGameWindows.get(game.id);
     if (openWin && !openWin.isDestroyed()) {
       openWin.close();
+    }
+    const nativeProc = activeNativeProcesses.get(game.id);
+    if (nativeProc && !nativeProc.killed) {
+      try {
+        nativeProc.kill();
+      } catch {
+        // Ignore kill failures
+      }
+      activeNativeProcesses.delete(game.id);
     }
     uninstallGameDir(portableDirs.games, game.id);
     const updated = getAllGameStates();

@@ -12,6 +12,8 @@ export interface GameLaunchConfig {
   devUrl: string;
   buildCommand: string;
   distDir: string;
+  runtime?: 'web' | 'native';
+  executable?: string;
 }
 
 export interface GameArtwork {
@@ -66,6 +68,8 @@ export interface SyncedBuildMetadata {
   commit: string;
   source: string;
   builtAt: string;
+  runtime?: 'web' | 'native';
+  executable?: string;
 }
 
 export type LaunchSourceMode = 'auto' | 'bundled' | 'dev' | 'custom';

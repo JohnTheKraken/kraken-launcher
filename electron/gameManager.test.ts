@@ -156,4 +156,50 @@ describe('electron gameManager', () => {
     expect(entry.stage).toBe('In Development');
     expect(entry.artwork.cover).toBe('./art/kraken-logo.png');
   });
+
+  it('extracts and detects native Windows .exe archives (e.g. Godot Game/Crawl.exe + Crawl.pck)', () => {
+    const tmp = mkdtempSync(path.join(os.tmpdir(), 'kraken-exe-'));
+    try {
+      const dirs = ensurePortableDirs(tmp);
+      const crawl = getGameById('crawl')!;
+
+      const zip = new AdmZip();
+      zip.addFile('Game/Crawl.exe', Buffer.from('MZ-godot-native-binary'));
+      zip.addFile('Game/Crawl.pck', Buffer.from('GDPC-pack-data'));
+      const zipPath = path.join(dirs.builds, 'Crawl-Portable.zip');
+      zip.writeZip(zipPath);
+
+      extractGameArchive(zipPath, dirs.games, crawl, '1.0.0', 'github-release', 'Crawl.exe');
+
+      const state = inspectInstalledGame(dirs.games, crawl, {
+        version: '1.0.0',
+        runtime: 'native',
+        entry: 'Crawl.exe',
+        download: 'https://example.com/Crawl-Portable.zip',
+      });
+
+      expect(state.installed).toBe(true);
+      expect(state.installedVersion).toBe('1.0.0');
+      expect(state.updateAvailable).toBe(false);
+      expect(existsSync(path.join(state.installDir, 'Crawl.exe'))).toBe(true);
+      expect(existsSync(path.join(state.installDir, 'Crawl.pck'))).toBe(true);
+
+      const meta = JSON.parse(
+        readFileSync(path.join(state.installDir, '.launcher-build.json'), 'utf8')
+      ) as { runtime?: string; executable?: string };
+      expect(meta.runtime).toBe('native');
+      expect(meta.executable).toBe('Crawl.exe');
+
+      // Reject archive with neither index.html nor .exe
+      const badZip = new AdmZip();
+      badZip.addFile('README.txt', Buffer.from('nothing runnable'));
+      const badZipPath = path.join(dirs.builds, 'Bad.zip');
+      badZip.writeZip(badZipPath);
+      expect(() => extractGameArchive(badZipPath, dirs.games, crawl, '1.0.1')).toThrow(
+        /index\.html or a Windows \.exe/
+      );
+    } finally {
+      rmSync(tmp, { recursive: true, force: true });
+    }
+  });
 });

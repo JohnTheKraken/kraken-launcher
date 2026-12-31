@@ -26,11 +26,112 @@ export interface RemoteUpdateManifest {
   id?: string;
   name?: string;
   version: string;
+  runtime?: 'web' | 'native';
+  entry?: string;
+  engine?: string;
   date?: string;
   size?: number;
   notes?: string[];
   download?: string;
   hash?: string;
+}
+
+export interface InstalledGameEntry {
+  runtime: 'web' | 'native';
+  entryFile: string;
+  entryRelPath: string;
+}
+
+const IGNORED_HELPER_EXE = /^(unins\d*|unitycrashhandler.*|crashreport.*|vc_redist.*|dxsetup.*|.*console.*)\.exe$/i;
+
+function pickPreferredExe(dir: string, gameId?: string): string | null {
+  if (!existsSync(dir)) {
+    return null;
+  }
+  const entries = readdirSync(dir, { withFileTypes: true });
+  const topExes = entries
+    .filter((e) => e.isFile() && e.name.toLowerCase().endsWith('.exe'))
+    .map((e) => e.name)
+    .filter((name) => !IGNORED_HELPER_EXE.test(name));
+
+  if (topExes.length > 0) {
+    if (gameId) {
+      const normalizedId = gameId.toLowerCase().replace(/[^a-z0-9]/g, '');
+      const match = topExes.find(
+        (name) => name.replace(/\.exe$/i, '').toLowerCase().replace(/[^a-z0-9]/g, '') === normalizedId
+      );
+      if (match) {
+        return match;
+      }
+    }
+    return topExes.sort()[0] ?? null;
+  }
+
+  // Fallback: check 1 directory level deep (e.g. Game/Crawl.exe or bin/Game.exe)
+  for (const sub of entries) {
+    if (!sub.isDirectory()) {
+      continue;
+    }
+    const subDir = path.join(dir, sub.name);
+    const subExes = readdirSync(subDir, { withFileTypes: true })
+      .filter((e) => e.isFile() && e.name.toLowerCase().endsWith('.exe'))
+      .map((e) => e.name)
+      .filter((name) => !IGNORED_HELPER_EXE.test(name));
+    if (subExes.length > 0) {
+      return path.posix.join(sub.name, subExes.sort()[0]!);
+    }
+  }
+
+  return null;
+}
+
+export function findInstalledGameEntry(
+  installDir: string,
+  preferredEntry?: string | null,
+  gameId?: string
+): InstalledGameEntry | null {
+  if (!existsSync(installDir)) {
+    return null;
+  }
+
+  // 1. Respect explicit preferred executable/entry when present inside installDir
+  if (preferredEntry && preferredEntry.trim() !== '') {
+    const cleanRel = preferredEntry.replace(/\\/g, '/').replace(/^\.\//, '').replace(/^\/+/, '');
+    const candidate = path.resolve(installDir, cleanRel);
+    if (
+      candidate.startsWith(path.resolve(installDir) + path.sep) &&
+      existsSync(candidate)
+    ) {
+      const isExe = cleanRel.toLowerCase().endsWith('.exe');
+      return {
+        runtime: isExe ? 'native' : 'web',
+        entryFile: candidate,
+        entryRelPath: cleanRel,
+      };
+    }
+  }
+
+  // 2. Web build (index.html)
+  const indexFile = path.join(installDir, 'index.html');
+  if (existsSync(indexFile)) {
+    return {
+      runtime: 'web',
+      entryFile: indexFile,
+      entryRelPath: 'index.html',
+    };
+  }
+
+  // 3. Native Windows executable (*.exe)
+  const detectedExe = pickPreferredExe(installDir, gameId);
+  if (detectedExe) {
+    return {
+      runtime: 'native',
+      entryFile: path.resolve(installDir, detectedExe),
+      entryRelPath: detectedExe,
+    };
+  }
+
+  return null;
 }
 
 export interface PortableDirs {
@@ -113,12 +214,10 @@ export function inspectInstalledGame(
   isPlaying = false
 ): DesktopGameState {
   const installDir = getSafeGameDir(gamesDir, game.id);
-  const indexFile = path.join(installDir, 'index.html');
   const metaFile = path.join(installDir, '.launcher-build.json');
 
-  const installed = existsSync(indexFile);
   let meta: Partial<SyncedBuildMetadata> | null = null;
-  if (installed && existsSync(metaFile)) {
+  if (existsSync(metaFile)) {
     try {
       meta = JSON.parse(readFileSync(metaFile, 'utf8').replace(/^\uFEFF/, '')) as Partial<
         SyncedBuildMetadata
@@ -127,6 +226,10 @@ export function inspectInstalledGame(
       meta = null;
     }
   }
+
+  const preferredEntry = meta?.executable ?? remote?.entry ?? game.launch.executable ?? null;
+  const entry = findInstalledGameEntry(installDir, preferredEntry, game.id);
+  const installed = entry !== null;
 
   const installedVersion = installed ? (meta?.version ?? game.version) : null;
   const latestVersion = remote?.version ?? null;
@@ -168,13 +271,12 @@ export function seedBundledGames(bundledGamesDir: string, targetGamesDir: string
     }
     const gameId = entry.name;
     const srcDir = path.join(bundledGamesDir, gameId);
-    if (!existsSync(path.join(srcDir, 'index.html'))) {
+    if (!findInstalledGameEntry(srcDir, null, gameId)) {
       continue;
     }
     const destDir = getSafeGameDir(targetGamesDir, gameId);
-    const destIndex = path.join(destDir, 'index.html');
 
-    let shouldCopy = !existsSync(destIndex);
+    let shouldCopy = !findInstalledGameEntry(destDir, null, gameId);
     if (!shouldCopy) {
       try {
         const srcMeta = JSON.parse(
@@ -711,14 +813,18 @@ export function extractGameArchive(
   gamesDir: string,
   game: GameManifestEntry,
   version: string,
-  source = 'github-release'
+  source = 'github-release',
+  preferredEntry?: string | null
 ): void {
   const targetDir = getSafeGameDir(gamesDir, game.id);
   const zip = new AdmZip(zipPath);
   const entries = zip.getEntries();
 
   // Detect whether the portable ZIP nests game files inside a top-level "Game/" directory
-  const hasGamePrefix = entries.some((entry) => entry.entryName === 'Game/index.html');
+  const hasGamePrefix = entries.some((entry) => {
+    const normalized = entry.entryName.replace(/\\/g, '/');
+    return normalized === 'Game/index.html' || /^Game\/[^/]+\.exe$/i.test(normalized);
+  });
   const tempExtractDir = `${targetDir}.__staging_${Date.now()}`;
 
   rmSync(tempExtractDir, { recursive: true, force: true });
@@ -746,8 +852,15 @@ export function extractGameArchive(
       writeFileSync(destFile, entry.getData());
     }
 
-    if (!existsSync(path.join(tempExtractDir, 'index.html'))) {
-      throw new Error(`Archive for "${game.title}" does not contain index.html`);
+    const detected = findInstalledGameEntry(
+      tempExtractDir,
+      preferredEntry ?? game.launch.executable ?? null,
+      game.id
+    );
+    if (!detected) {
+      throw new Error(
+        `Archive for "${game.title}" does not contain index.html or a Windows .exe executable`
+      );
     }
 
     const metadata: SyncedBuildMetadata = {
@@ -757,6 +870,8 @@ export function extractGameArchive(
       commit: 'release',
       source,
       builtAt: new Date().toISOString(),
+      runtime: detected.runtime,
+      executable: detected.runtime === 'native' ? detected.entryRelPath : undefined,
     };
     writeFileSync(
       path.join(tempExtractDir, '.launcher-build.json'),
@@ -940,7 +1055,8 @@ export function buildWindowsUpdaterScript(
     '    $gId = $_.Name',
     '    $destGameDir = Join-Path $destGames $gId',
     '    $destIndex = Join-Path $destGameDir "index.html"',
-    '    if (-not (Test-Path -LiteralPath $destIndex)) {',
+    '    $destHasExe = (Test-Path -LiteralPath $destGameDir) -and (@(Get-ChildItem -LiteralPath $destGameDir -Filter "*.exe" -File -ErrorAction SilentlyContinue).Count -gt 0)',
+    '    if ((-not (Test-Path -LiteralPath $destIndex)) -and (-not $destHasExe)) {',
     '      Write-Log "Installing newly bundled game: $gId"',
     '      & robocopy $_.FullName $destGameDir /E /R:6 /W:1 /NFL /NDL /NJH /NJS | Out-Null',
     '    } else {',

@@ -95,12 +95,19 @@ function resolveSourceDir(game) {
 
 function syncGame(game) {
   console.log(`\n[kraken-launcher] Syncing ${game.title} (${game.id})`);
+  if (game.launch?.runtime === 'native') {
+    console.log(
+      `  ↷ Skipping Vite bundle for native executable game (${game.launch.executable ?? '.exe'}) — installed on demand from GitHub Releases.`
+    );
+    return;
+  }
   const { dir: sourceDir, source } = resolveSourceDir(game);
 
   if (!existsSync(path.join(sourceDir, 'package.json'))) {
-    throw new Error(
-      `No package.json found in ${sourceDir}. Make sure branch "${game.repository.branch}" is checked out.`
+    console.log(
+      `  ↷ No package.json in ${sourceDir} (likely a native engine build) — skipping Vite bundle.`
     );
+    return;
   }
 
   if (!existsSync(path.join(sourceDir, 'node_modules'))) {
