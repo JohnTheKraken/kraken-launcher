@@ -276,7 +276,7 @@
       "subtitle": "Desert Mobile-Base Survival & Megalithic Tracked Landship",
       "tagline": "Rebuilt natively in Blender 4.0.2 & Godot 4.8 Forward+ — command a colossal tracked landship across rolling dunes, weld ~60s deck structures, and conquer 9 rare landmarks.",
       "description": "Pilot a colossal 300%-scale tracked desert landship (towering 16.5m high, 86m × 86m up to 158m × 158m with 14m interior avenues and outer boulevards) over sweeping rolling sand dunes across a vast 7.2 km desert basin. Rebuilt natively in Blender 4.0.2 & Godot 4.8 Forward+ with SDFGI global illumination, Volumetric Fog haboob sandstorms, 20 seamless 1024×1024 PBR + ORM + Normal material sets, 59 beveled Blender models, 2048px Cycles Nishita HDRI sky, Tarkov deployable backpacks, and native expedition save/load.",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "stage": "Release",
       "genres": ["Survival Sim", "First-Person", "Base Building", "Crafting"],
       "players": "Single-Player",
@@ -318,6 +318,16 @@
         { "keys": "F5 / H / M / ESC", "action": "Quick-Save / Crawler Foghorn / Mute Audio / Pause" }
       ],
       "releaseNotes": [
+        {
+          "version": "1.1.0",
+          "date": "Articulated Flex-Seam Deck & Hydraulic Suspension Tracks",
+          "headline": "Terrain-Bending Modular Platform with Accordion Flex Seams & Live Bowing Suspension Tank Tracks",
+          "highlights": [
+            "Every (col, row) modular deck bay and the forward Helm Bow Apron now independently pitch, roll, and articulate over sweeping desert dunes, joined by mechanical Blender accordion bellows & hydraulic flex-seam hinges.",
+            "Replaced rigid track pods with 10–18 independently sprung hydraulic bogie carriages per side, telescoping chrome suspension pistons, spinning toothed drive/idler sprockets, and continuous live-deforming caterpillar track belts that bow and curve with the desert surface.",
+            "Continuous bilinear flexing walking surface lets you run smoothly across bending flex seams while deck modules, backpacks, and tread sand wakes ride their articulated bays seamlessly."
+          ]
+        },
         {
           "version": "1.0.0",
           "date": "Blender 4.0.2 & Godot 4.8 Forward+ Native Windows Rebuild",
