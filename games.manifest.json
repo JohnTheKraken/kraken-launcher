@@ -534,7 +534,7 @@
       "subtitle": "Orangevale, CA 3D Arcade Disc Golf",
       "tagline": "Tiger Woods precision aiming & True-Swing throws meet Mario Tennis Zone Super Shots inside a vibrant PaRappa paper-cutout 3D Shady Oaks Park!",
       "description": "Tee off across all 18 real-distance holes (Par 54, 5,152 ft) of Orangevale, California's iconic Shady Oaks Disc Golf Course rendered as a joyful 3D PaRappa the Rapper paper-cutout diorama built from 100% generative AI art. Shape backhand and forehand hyzer/anhyzer lines past sprawling California Valley Oaks, the Final 9 Pro Shop, wooden creek footbridges, Harry's Hill, Mando Right, and the Amphitheater Hazard. Charge your Groove meter through floating Star Rings, unleash rainbow Zone Super Shots, and tap mid-air Air Curl boosts straight into rattling Mach-X chains!",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "stage": "Prototype",
       "genres": ["Sports", "Arcade", "3D", "Disc Golf"],
       "players": "Single-Player",
@@ -568,6 +568,15 @@
         { "keys": "Mid-Air A / D / Space", "action": "Tiger Woods Air Curl & Turbo Boost" }
       ],
       "releaseNotes": [
+        {
+          "version": "0.1.1",
+          "date": "Hill Settling Physics Fix",
+          "headline": "Fixed Endless Incline Sliding with Coulomb Grass Friction & Creek-Bank Settling",
+          "highlights": [
+            "Replaced viscous-only ground drag with static & Coulomb kinetic grass friction so discs landing on hills (like Harry's Hill #7 and creek banks) always grip and settle cleanly instead of creeping downhill forever.",
+            "Added creek-bank roll-in splash detection and a guaranteed ground settle fail-safe."
+          ]
+        },
         {
           "version": "0.1.0",
           "date": "Initial Release",
