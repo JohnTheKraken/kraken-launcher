@@ -276,7 +276,7 @@
       "subtitle": "Road Warrior × Waterworld Tracked War-Rig Survival",
       "tagline": "Rebuilt in Godot 4.8 Forward+ with 2K HD Road Warrior × Waterworld PBR textures & 2D art — command a colossal welded-steel tracked War-Rig across scorched dunes & dried salt flats.",
       "description": "Pilot a colossal 300%-scale flexing tracked War-Rig landship (towering 16.5m high, 86m × 86m up to 158m × 158m) patched from salvaged oil-tanker steel, tattered Mariner wind-sails, and bowing bulldozer tank tracks across sweeping Outback dunes and dried salt flats. Rebuilt natively in Blender 4.0.2 & Godot 4.8 Forward+ with 2048×2048 HD seamless PBR + Normal maps, illustrated 2D inventory item icons, riveted steel HUD frames, a salvaged marine-brass radar dial, articulated flex-seam deck bays, zero-latency bass-mastered CC0 audio, Tarkov deployable packs, and native expedition save/load.",
-      "version": "1.3.0",
+      "version": "1.3.1",
       "stage": "Release",
       "genres": ["Survival Sim", "First-Person", "Base Building", "Crafting"],
       "players": "Single-Player",
@@ -318,6 +318,16 @@
         { "keys": "F5 / H / M / ESC", "action": "Quick-Save / Crawler Foghorn / Mute Audio / Pause" }
       ],
       "releaseNotes": [
+        {
+          "version": "1.3.1",
+          "date": "Crawler Gravity Physics, Sealed Flex Hub & Fuel-Reactive Exhaust",
+          "headline": "Downward Gravity & Ground-Colliding Tank Tracks, Center Deck Patch & Combustion-Only Smoke Stacks",
+          "highlights": [
+            "Crawler Downward Gravity & Colliding Tank Tracks: upgraded the articulated chassis and all 20+ independent bogies to a 4-substep Newtonian gravity + spring-damper suspension & ground-collision solver with differential counter-rotating tracks when steering, slope gravity drag, dune-impact sand bursts, and real Godot chassis/bogie/terrain physics colliders.",
+            "Sealed Center Flex-Seam Hole: added heavy bolted steel universal-joint deck patches across the center and bow flex-crease crossings plus flush seam bridge plates so there are no gaps anywhere on the deck.",
+            "Fuel- & Engine-Reactive Rear Exhaust Stacks: rear smoke stacks plume heavy smoke only when burning Gasoline or Bio-Fuel with the engine running, and shut off completely on Solar Electric, Relic Fusion, or when the engine is off."
+          ]
+        },
         {
           "version": "1.3.0",
           "date": "Road Warrior × Waterworld 2K HD Overhaul",
