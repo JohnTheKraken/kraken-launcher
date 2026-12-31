@@ -643,10 +643,10 @@
     {
       "id": "chop-chop",
       "title": "CHOP CHOP!",
-      "subtitle": "Happy Pastel · Horrific Traps",
-      "tagline": "Happy-go-lucky Fall Guys-style 3D obstacle course gameshow where soft bumpers are replaced with buzzsaws, nail-bats, guillotines, bear traps, and glorious cartoon carnage!",
-      "description": "Bounce onto a sunny candy-pastel sky obstacle course as an adorable, smiling jelly-bean contestant in a mini crown, rubber duck, or froggy hat — then survive a gloriously brutal slaughterhouse gauntlet! Dodge spinning nail-studded baseball bats, sliding circular buzzsaws, pastel pink guillotines, snapping steel bear traps, pop-up floor spikes, clapping spiked wall crushers, battle-axe pendulums, and rolling meat-grinder drums across 3 multi-zone courses. Paint the cheerful tiles in persistent crimson splatters as 19 goofy AI bean rivals get shredded around you — or press F to shove them straight into the blades!",
-      "version": "0.1.0",
+      "subtitle": "Cute Neon Fuzz · Hellish Slaughter",
+      "tagline": "Cute neon Blender-furry mutant beans with ridiculous eye sets racing across a fiery UE5-style Hell obstacle course suspended over molten lava pits!",
+      "description": "Drop into a volcanic Hell chasm suspended by heavy chains high above churning rivers of molten lava, billowing red-lit smoke clouds, and rising fire embers! Customize an adorable, blazingly neon furry jelly-bean covered in Blender-style hair with ridiculous eye sets (1 Giant Eye, 8 Spider Eyes, Side-of-Head Eyes, or 3 Goofy Eyes) and mutant bodies (Classic, Two-Headed, or Siamese Twins) — then survive forged hell-iron nail-bats, molten-track buzzsaws, gothic iron guillotines, bear traps, executioner axes, and war-grinder drums across 3 brutal courses!",
+      "version": "0.2.0",
       "stage": "Prototype",
       "genres": ["Party", "Obstacle Course", "3D", "Cartoon Gore"],
       "players": "Single-Player",
@@ -668,26 +668,35 @@
       "artwork": {
         "hero": "./art/chop-chop-hero.jpg",
         "cover": "./art/chop-chop-cover.jpg",
-        "accentColor": "#ff3b7f"
+        "accentColor": "#ff3b1f"
       },
       "controls": [
-        { "keys": "WASD / Arrows", "action": "Run & Steer Jelly-Bean" },
+        { "keys": "WASD / Arrows", "action": "Run & Steer Neon Furry Bean" },
         { "keys": "Space", "action": "Jump (Coyote Time & Buffer)" },
         { "keys": "Shift / Ctrl / LMB", "action": "Belly-Flop Dive Lunge" },
-        { "keys": "F / RMB", "action": "Shove Rival Beans into Traps" },
+        { "keys": "F / RMB", "action": "Shove Rival Beans into Blades" },
         { "keys": "Mouse Drag / Q E", "action": "Third-Person Orbit Camera" },
-        { "keys": "R", "action": "Quick Respawn at Last Checkpoint" },
+        { "keys": "R", "action": "Quick Respawn at Last Hellgate" },
         { "keys": "M / ESC", "action": "Mute Audio / Pause & Gore Settings" }
       ],
       "releaseNotes": [
         {
+          "version": "0.2.0",
+          "date": "Hellscape UE5 & Mutant Neon Fur Overhaul",
+          "headline": "Volcanic Hell Inferno, Red-Lit Smoke & Lava Pits + Neon Furry Two-Headed & Siamese-Twin Beans",
+          "highlights": [
+            "Transformed all 3 courses (Brimstone Slicer, Inferno Woodchipper, The Final Chop) into a dramatic UE5-style volcanic Hellscape: fractured magma rivers far below, jagged basalt crags, gothic iron chains, red-underlit billowing smoke clouds, rising embers, and forged blackened hell-iron traps with PBR bump/roughness/emissive maps.",
+            "Upgraded all 20 contestants into cute, blazingly bright neon furry characters covered in Blender-style multi-shell fur + spiky instanced hair tufts across 8 neon palettes.",
+            "Added the Mutant Neon Bean Lab with 4 ridiculous eye sets (1 Giant Eye, 8 Spider Eyes, Side-of-Head Eyes, 3 Goofy Eyes) and 3 body types (Classic Bean, Two-Headed with dual bobbing heads & hats, and contrasting-color Siamese Twins with bonus twin gib bursts)."
+          ]
+        },
+        {
           "version": "0.1.0",
           "date": "Initial Release",
-          "headline": "3 Lethal Pastel Courses, 9 Brutal Trap Types, Persistent Cartoon Gore & 19 AI Bean Rivals",
+          "headline": "3 Lethal Courses, 9 Brutal Trap Types, Persistent Cartoon Gore & 19 AI Bean Rivals",
           "highlights": [
-            "3 multi-zone courses (Sunny Slicer Sprint, Whirligig Woodchipper, and The Final Chop crown summit) playable as a 3-Round Show or Quick Play, with optional 1-Life Hardcore Mode.",
-            "9 over-the-top lethal traps & launchers: nail-studded spinning baseball bats, zipping circular buzzsaws, pastel pink guillotines, snapping bear traps, pop-up chrome floor spikes, swinging battle-axe pendulums, clapping spiked wall crushers, rolling meat-grinder drums, and spring bounce pads.",
-            "Live 3D bean customizer (8 glossy jelly colors & 8 cute hats), sliced bean halves with cartoon bones, persistent crimson floor splatters (plus a Berry Jam toggle), shove-kill feed, and procedural 136 BPM gameshow Web Audio."
+            "3 multi-zone courses playable as a 3-Round Show or Quick Play, with optional 1-Life Hardcore Mode.",
+            "9 over-the-top lethal traps & launchers with persistent crimson floor splatters (plus Berry Jam toggle), shove-kill feed, and procedural 136 BPM gameshow Web Audio."
           ]
         }
       ]
