@@ -672,6 +672,58 @@
           ]
         }
       ]
+    },
+    {
+      "id": "sakura-sole-spa",
+      "title": "SAKURA SOLE SPA",
+      "subtitle": "Kyoto Anime Foot Massage & Reflexology Salon",
+      "tagline": "Give deeply tactile, mouse-driven Japanese foot massages to 4 expressive anime guests across a 5-stage Kyoto spa ritual.",
+      "description": "Step into a sunlit Kyoto wooden foot sanctuary and master the art of traditional Japanese foot massage and ashitsubo reflexology using intuitive mouse-movement physics. Swirl steaming hinoki herbal footbaths, pat dry with warm cotton towels, glide fragrant camellia oils in long effleurage strokes, knead stubborn muscle knots with tight circular mouse motions while tuning pressure with your scroll wheel, pulse glowing meridian acupressure points, stretch all 10 articulated toes, and finish with heated Mt. Fuji basalt stones. Earn Yen and affection hearts across 4 anime guests to unlock spa shop upgrades, or unwind anytime in Free Relaxation sandbox mode.",
+      "version": "0.1.0",
+      "stage": "Prototype",
+      "genres": ["Simulation", "Cozy", "Anime", "Tactile"],
+      "players": "Single-Player",
+      "engine": "HTML5 Canvas · Web Audio · Vite 6 · TypeScript",
+      "repository": {
+        "owner": "JohnTheKraken",
+        "repo": "sakura-sole-spa",
+        "branch": "main",
+        "url": "https://github.com/JohnTheKraken/sakura-sole-spa",
+        "localSiblingPath": "../sakura-sole-spa"
+      },
+      "launch": {
+        "bundledPath": "./games/sakura-sole-spa/index.html",
+        "buildMetadataPath": "./games/sakura-sole-spa/.launcher-build.json",
+        "devUrl": "http://localhost:5187",
+        "buildCommand": "npx vite build --base=./",
+        "distDir": "dist"
+      },
+      "artwork": {
+        "hero": "./art/sakura-sole-spa-hero.jpg",
+        "cover": "./art/sakura-sole-spa-cover.jpg",
+        "accentColor": "#e26d93"
+      },
+      "controls": [
+        { "keys": "Hold LMB & Move", "action": "Swirl Bath, Glide Oil, Knead Circles, Hold Shiatsu Points, or Stretch Toes" },
+        { "keys": "Scroll Wheel / ↑ ↓", "action": "Tune Pressure (Feather → Gentle → Firm → Deep Shiatsu)" },
+        { "keys": "Hold RMB", "action": "Temporary Deep Shiatsu Pressure Boost" },
+        { "keys": "F", "action": "Flip Between Sole (Plantar) & Top (Instep) View" },
+        { "keys": "T", "action": "Toggle Therapist Sense (Meridian & Knot Vision)" },
+        { "keys": "1 – 8", "action": "Switch Active Spa Tool" },
+        { "keys": "M", "action": "Mute / Unmute Kyoto Spa Soundscape" }
+      ],
+      "releaseNotes": [
+        {
+          "version": "0.1.0",
+          "date": "Initial Release",
+          "headline": "5-Stage Tactile Foot Massage Ritual, 4 Anime Guests, Ashitsubo Reflexology & Kyoto Spa Shop",
+          "highlights": [
+            "Real-time mouse gesture physics recognizing circular knot kneading, smooth effleurage oil gliding, back-and-forth warm towel sweeps, breathing acupressure holds, and spring-physics individual toe stretching across both Sole and Top/Instep views.",
+            "4 expressive anime salon guests (Hana Mizuki, Ren Takahashi, Aoi Shimizu, and Yuki Kurosawa) with bespoke studio anime portraits, custom anatomical tension knots, pressure/oil preferences, ticklishness physics, dialogue reactions, and affection hearts.",
+            "Procedural Kyoto Web Audio soundscape (pentatonic koto & kalimba, garden breeze, velocity-modulated tactile massage foley, singing-bowl chimes, and toe-release pops), Spa Emporium upgrades, and instant Free Relaxation sandbox mode."
+          ]
+        }
+      ]
     }
   ]
 }
