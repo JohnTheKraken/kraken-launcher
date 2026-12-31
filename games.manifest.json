@@ -707,7 +707,7 @@
       "subtitle": "Kyoto Anime Foot Massage & Reflexology Salon",
       "tagline": "Give deeply tactile, mouse-driven Japanese foot massages to 4 expressive anime guests across a 5-stage Kyoto spa ritual.",
       "description": "Step into a sunlit Kyoto wooden foot sanctuary and master the art of traditional Japanese foot massage and ashitsubo reflexology using intuitive mouse-movement physics. Swirl steaming hinoki herbal footbaths, pat dry with warm cotton towels, glide fragrant camellia oils in long effleurage strokes, knead stubborn muscle knots with tight circular mouse motions while tuning pressure with your scroll wheel, pulse glowing meridian acupressure points, stretch all 10 articulated toes, and finish with heated Mt. Fuji basalt stones. Earn Yen and affection hearts across 4 anime guests to unlock spa shop upgrades, or unwind anytime in Free Relaxation sandbox mode.",
-      "version": "0.2.0",
+      "version": "0.3.0",
       "stage": "Prototype",
       "genres": ["Simulation", "Cozy", "Anime", "Tactile"],
       "players": "Single-Player",
@@ -741,6 +741,16 @@
         { "keys": "M", "action": "Mute / Unmute Kyoto Spa Soundscape" }
       ],
       "releaseNotes": [
+        {
+          "version": "0.3.0",
+          "date": "Live Emotion Portraits & Stage 3 Auto-Flip Fix",
+          "headline": "24 Custom Anime Emotion Portraits (6 Per Guest) + Zero-Softlock Stage 3 View-Flip Flow",
+          "highlights": [
+            "Generated dedicated studio-grade anime emotion portraits for all 4 salon guests across every in-game mood (Settling In, Relaxed, Pure Bliss, Ticklish!, Too Firm!, and Cozy & Dreamy) with smooth visual-novel crossfading.",
+            "Fixed the Stage 3 (80%) progression block when the 5th knot sits on the opposite foot view: clearing all knots on one side now automatically flips feet to the remaining side and displays a prominent banner Flip View button.",
+            "Enabled the Kyoto Jade Roller to melt tension knots in Stage 3 as well as oil gliding."
+          ]
+        },
         {
           "version": "0.2.0",
           "date": "Studio Anime Foot Art Overhaul",
