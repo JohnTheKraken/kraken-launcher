@@ -273,14 +273,14 @@
     {
       "id": "crawl",
       "title": "CRAWL",
-      "subtitle": "Desert Mobile-Base Survival & Megalithic Tracked Landship",
-      "tagline": "Rebuilt natively in Blender 4.0.2 & Godot 4.8 Forward+ — command a colossal tracked landship across rolling dunes, weld ~60s deck structures, and conquer 9 rare landmarks.",
-      "description": "Pilot a colossal 300%-scale tracked desert landship (towering 16.5m high, 86m × 86m up to 158m × 158m with 14m interior avenues and outer boulevards) over sweeping rolling sand dunes across a vast 7.2 km desert basin. Rebuilt natively in Blender 4.0.2 & Godot 4.8 Forward+ with SDFGI global illumination, Volumetric Fog haboob sandstorms, 20 seamless 1024×1024 PBR + ORM + Normal material sets, 59 beveled Blender models, 2048px Cycles Nishita HDRI sky, Tarkov deployable backpacks, and native expedition save/load.",
-      "version": "1.1.0",
+      "subtitle": "Arrakis Mobile-Base Survival & Articulated Tracked Landship",
+      "tagline": "Rebuilt in Godot 4.8 Forward+ with finalized AI Dune × S.T.A.L.K.E.R. PBR art — command a colossal flexing tracked landship across bleak rolling dunes.",
+      "description": "Pilot a colossal 300%-scale flexing tracked desert landship (towering 16.5m high, 86m × 86m up to 158m × 158m) across sweeping dark Arrakis dunes under a brooding S.T.A.L.K.E.R.-inspired overcast ash-bronze sky. Rebuilt natively in Blender 4.0.2 & Godot 4.8 Forward+ with finalized AI-generated seamless 1024×1024 PBR + Normal + ORM textures, articulated accordion flex seams & bowing hydraulic multi-bogie tank tracks, SDFGI global illumination, heavy Volumetric Fog haboobs, moody sodium deck work-lamps, 61 beveled Blender models, Tarkov deployable backpacks, and native expedition save/load.",
+      "version": "1.2.0",
       "stage": "Release",
       "genres": ["Survival Sim", "First-Person", "Base Building", "Crafting"],
       "players": "Single-Player",
-      "engine": "Godot 4.8 Forward+ · Blender 4.0.2",
+      "engine": "Godot 4.8 Forward+ · Blender 4.0.2 · AI PBR",
       "repository": {
         "owner": "JohnTheKraken",
         "repo": "crawl",
@@ -300,7 +300,7 @@
       "artwork": {
         "hero": "./art/crawl-hero.jpg",
         "cover": "./art/crawl-cover.jpg",
-        "accentColor": "#f0a43b"
+        "accentColor": "#c98532"
       },
       "controls": [
         { "keys": "WASD / Shift / Space", "action": "Move / Sprint / Jump (Deck Avenues & Rolling Dunes)" },
@@ -318,6 +318,16 @@
         { "keys": "F5 / H / M / ESC", "action": "Quick-Save / Crawler Foghorn / Mute Audio / Pause" }
       ],
       "releaseNotes": [
+        {
+          "version": "1.2.0",
+          "date": "Dune × S.T.A.L.K.E.R. Generative AI Art Overhaul",
+          "headline": "Finalized AI PBR Material Suite, Dark Overcast Arrakis Lighting, Sodium Deck Work-Lamps & AI Key Art",
+          "highlights": [
+            "Rebuilt all 20 × 1024px seamless PBR material sets (60 Albedo + OpenGL Tangent Normal + Packed ORM maps) from finalized generative AI art inspired by Frank Herbert's Dune novel and S.T.A.L.K.E.R.'s bleak gritty realism — covering Arrakis dunes, Shield-Wall basalt/sandstone, oil-stained harvester steel, flaking riveted hull armor, forged caterpillar treads, brutalist bunker concrete, Fremen canvas, and obsidian Sand-Wurm chitin.",
+            "Re-rendered the 2048px 32-bit Cycles HDRI into a dark, dust-choked overcast Arrakis sky and tuned Godot 4.8 Forward+ with desaturated ACES color grading, deeper SSAO, heavier volumetric dust haze, and glowing warm sodium-vapor work-lamps along the Crawler's hull corners, helm, and boarding ramp.",
+            "Added full-bleed generative AI Title Screen key art (and matching Kraken Launcher artwork) paired with a darker S.T.A.L.K.E.R.-inspired charcoal-olive & oxidized-amber tactical HUD."
+          ]
+        },
         {
           "version": "1.1.0",
           "date": "Articulated Flex-Seam Deck & Hydraulic Suspension Tracks",
