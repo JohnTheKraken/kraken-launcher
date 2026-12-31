@@ -689,11 +689,11 @@
       "subtitle": "Kyoto Anime Foot Massage & Reflexology Salon",
       "tagline": "Give deeply tactile, mouse-driven Japanese foot massages to 4 expressive anime guests across a 5-stage Kyoto spa ritual.",
       "description": "Step into a sunlit Kyoto wooden foot sanctuary and master the art of traditional Japanese foot massage and ashitsubo reflexology using intuitive mouse-movement physics. Swirl steaming hinoki herbal footbaths, pat dry with warm cotton towels, glide fragrant camellia oils in long effleurage strokes, knead stubborn muscle knots with tight circular mouse motions while tuning pressure with your scroll wheel, pulse glowing meridian acupressure points, stretch all 10 articulated toes, and finish with heated Mt. Fuji basalt stones. Earn Yen and affection hearts across 4 anime guests to unlock spa shop upgrades, or unwind anytime in Free Relaxation sandbox mode.",
-      "version": "0.1.0",
+      "version": "0.2.0",
       "stage": "Prototype",
       "genres": ["Simulation", "Cozy", "Anime", "Tactile"],
       "players": "Single-Player",
-      "engine": "HTML5 Canvas · Web Audio · Vite 6 · TypeScript",
+      "engine": "HTML5 Canvas · Generative AI Art · Web Audio · TypeScript",
       "repository": {
         "owner": "JohnTheKraken",
         "repo": "sakura-sole-spa",
@@ -723,6 +723,16 @@
         { "keys": "M", "action": "Mute / Unmute Kyoto Spa Soundscape" }
       ],
       "releaseNotes": [
+        {
+          "version": "0.2.0",
+          "date": "Studio Anime Foot Art Overhaul",
+          "headline": "Studio-Grade AI Anime Foot Sprites (Sole & Top/Instep Views) + Alpha-Clipped Skin Shaders",
+          "highlights": [
+            "Replaced procedural foot silhouettes with custom studio-grade cel-shaded AI anime foot sprites for both Sole (Plantar) and Top (Dorsal Instep & painted sakura toenails) views, chroma-keyed with green-despill for razor-clean edges and grounded shadows over the spa towel and hinoki tub.",
+            "Added offscreen alpha-masked skin compositing (`source-atop`) so glistening aromatic oil trails, rosy circulation blush, real-time soft-tissue press dimples, water droplets, and per-client lighting tints clip pixel-perfectly to the anime foot artwork.",
+            "Recalibrated all tension knots, ashitsubo meridian points, and all 10 interactive toe-stretch landmarks directly to the AI foot anatomy with crisp high-contrast pull guides."
+          ]
+        },
         {
           "version": "0.1.0",
           "date": "Initial Release",
