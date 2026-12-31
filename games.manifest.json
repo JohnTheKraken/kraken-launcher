@@ -273,14 +273,14 @@
     {
       "id": "crawl",
       "title": "CRAWL",
-      "subtitle": "Arrakis Mobile-Base Survival & Articulated Tracked Landship",
-      "tagline": "Rebuilt in Godot 4.8 Forward+ with finalized AI Dune × S.T.A.L.K.E.R. PBR art — command a colossal flexing tracked landship across bleak rolling dunes.",
-      "description": "Pilot a colossal 300%-scale flexing tracked desert landship (towering 16.5m high, 86m × 86m up to 158m × 158m) across sweeping dark Arrakis dunes under a brooding S.T.A.L.K.E.R.-inspired overcast ash-bronze sky. Rebuilt natively in Blender 4.0.2 & Godot 4.8 Forward+ with finalized AI-generated seamless 1024×1024 PBR + Normal + ORM textures, articulated accordion flex seams & bowing hydraulic multi-bogie tank tracks, SDFGI global illumination, heavy Volumetric Fog haboobs, moody sodium deck work-lamps, 61 beveled Blender models, Tarkov deployable backpacks, and native expedition save/load.",
-      "version": "1.2.2",
+      "subtitle": "Road Warrior × Waterworld Tracked War-Rig Survival",
+      "tagline": "Rebuilt in Godot 4.8 Forward+ with 2K HD Road Warrior × Waterworld PBR textures & 2D art — command a colossal welded-steel tracked War-Rig across scorched dunes & dried salt flats.",
+      "description": "Pilot a colossal 300%-scale flexing tracked War-Rig landship (towering 16.5m high, 86m × 86m up to 158m × 158m) patched from salvaged oil-tanker steel, tattered Mariner wind-sails, and bowing bulldozer tank tracks across sweeping Outback dunes and dried salt flats. Rebuilt natively in Blender 4.0.2 & Godot 4.8 Forward+ with 2048×2048 HD seamless PBR + Normal maps, illustrated 2D inventory item icons, riveted steel HUD frames, a salvaged marine-brass radar dial, articulated flex-seam deck bays, zero-latency bass-mastered CC0 audio, Tarkov deployable packs, and native expedition save/load.",
+      "version": "1.3.0",
       "stage": "Release",
       "genres": ["Survival Sim", "First-Person", "Base Building", "Crafting"],
       "players": "Single-Player",
-      "engine": "Godot 4.8 Forward+ · Blender 4.0.2 · AI PBR",
+      "engine": "Godot 4.8 Forward+ · Blender 4.0.2 · 2K HD PBR",
       "repository": {
         "owner": "JohnTheKraken",
         "repo": "crawl",
@@ -300,7 +300,7 @@
       "artwork": {
         "hero": "./art/crawl-hero.jpg",
         "cover": "./art/crawl-cover.jpg",
-        "accentColor": "#c98532"
+        "accentColor": "#d1842e"
       },
       "controls": [
         { "keys": "WASD / Shift / Space", "action": "Move / Sprint / Jump (Deck Avenues & Rolling Dunes)" },
@@ -318,6 +318,15 @@
         { "keys": "F5 / H / M / ESC", "action": "Quick-Save / Crawler Foghorn / Mute Audio / Pause" }
       ],
       "releaseNotes": [
+        {
+          "version": "1.3.0",
+          "date": "Road Warrior × Waterworld 2K HD Overhaul",
+          "headline": "2048×2048 HD Salvage-Punk PBR Textures, Riveted Steel 2D HUD, Brass Radar Dial & 14 Illustrated Item Icons",
+          "highlights": [
+            "Upgraded all 20 seamless PBR material families (60 maps) to 2048×2048 HD Albedo + 2048×2048 HD OpenGL Normal maps inspired by Mad Max 2: The Road Warrior & Waterworld — welded oil-tanker patchwork hull steel, salt-scoured diamond-plate decks, Atoll corrugated scrap, Mariner stitched sailcloth, weathered driftwood planks, studded biker leather, bolted truck-tire rubber armor, bulldozer tank treads, chipped caution stripes, corroded marine brass, and Outback red sand/salt flats.",
+            "Overhauled all 2D art: 2560×1440 QHD Road Warrior × Waterworld War-Rig Hero Key Art (with matching Kraken Launcher hero & cover art), riveted weathered steel 9-patch HUD & modal frames, a corroded marine-brass basin radar dial with live sonar sweep, and 14 bespoke illustrated 2D HD Tarkov inventory item icons."
+          ]
+        },
         {
           "version": "1.2.2",
           "date": "Zero-Latency Audio & Rich Bass Mastering",
