@@ -527,7 +527,60 @@
           ]
         }
       ]
+    },
+    {
+      "id": "shady-oaks-disc-jam",
+      "title": "SHADY OAKS DISC JAM!",
+      "subtitle": "Orangevale, CA 3D Arcade Disc Golf",
+      "tagline": "Tiger Woods precision aiming & True-Swing throws meet Mario Tennis Zone Super Shots inside a vibrant PaRappa paper-cutout 3D Shady Oaks Park!",
+      "description": "Tee off across all 18 real-distance holes (Par 54, 5,152 ft) of Orangevale, California's iconic Shady Oaks Disc Golf Course rendered as a joyful 3D PaRappa the Rapper paper-cutout diorama built from 100% generative AI art. Shape backhand and forehand hyzer/anhyzer lines past sprawling California Valley Oaks, the Final 9 Pro Shop, wooden creek footbridges, Harry's Hill, Mando Right, and the Amphitheater Hazard. Charge your Groove meter through floating Star Rings, unleash rainbow Zone Super Shots, and tap mid-air Air Curl boosts straight into rattling Mach-X chains!",
+      "version": "0.1.0",
+      "stage": "Prototype",
+      "genres": ["Sports", "Arcade", "3D", "Disc Golf"],
+      "players": "Single-Player",
+      "engine": "Three.js 0.172 · Vite 6 · Generative AI Art",
+      "repository": {
+        "owner": "JohnTheKraken",
+        "repo": "shady-oaks-disc-jam",
+        "branch": "main",
+        "url": "https://github.com/JohnTheKraken/shady-oaks-disc-jam",
+        "localSiblingPath": "../shady-oaks-disc-jam"
+      },
+      "launch": {
+        "bundledPath": "./games/shady-oaks-disc-jam/index.html",
+        "buildMetadataPath": "./games/shady-oaks-disc-jam/.launcher-build.json",
+        "devUrl": "http://localhost:5185",
+        "buildCommand": "npx vite build --base=./",
+        "distDir": "dist"
+      },
+      "artwork": {
+        "hero": "./art/shady-oaks-disc-jam-hero.jpg",
+        "cover": "./art/shady-oaks-disc-jam-cover.jpg",
+        "accentColor": "#ff6b2c"
+      },
+      "controls": [
+        { "keys": "A / D / ← → / Drag", "action": "Rotate Aim Around Tee or Lie" },
+        { "keys": "Q / E", "action": "Adjust Hyzer / Anhyzer Release Tilt" },
+        { "keys": "Drag ↓→↑ / Hold Space", "action": "Tiger Woods True-Swing or Rhythm Snap Throw" },
+        { "keys": "1 – 4", "action": "Swap Disc (Sun Blazer, Shady Hawk, Creek Frog, Chain Jammer)" },
+        { "keys": "C / R", "action": "Toggle Scout Pin Camera / Reset Aim to Pin" },
+        { "keys": "Z", "action": "Activate ★ Zone Super Shot (50% Groove)" },
+        { "keys": "Mid-Air A / D / Space", "action": "Tiger Woods Air Curl & Turbo Boost" }
+      ],
+      "releaseNotes": [
+        {
+          "version": "0.1.0",
+          "date": "Initial Release",
+          "headline": "18-Hole Orangevale Shady Oaks Course, 100% Generative AI PaRappa Cutout Art & Mario Tennis Action",
+          "highlights": [
+            "Playable 18-hole Shady Oaks Disc Golf Course (Orangevale, CA — Par 54, 5,152 ft) with Final 9 Pro Shop, Valley & Live Oaks, animated turquoise creek & arched wooden footbridges, Harry's Hill (#7), Mando Right (#8), and Amphitheater Hazard (#9).",
+            "100% AI-generated PaRappa-style paper-cutout art & animations: 8 golfer poses with paper-flip turns and beat-bounce, 4 custom disc stamps, Mach-X baskets with bursting chain frames, cheering squirrel/dog/frog/duck spectators, and Orangevale sky panorama.",
+            "Tiger Woods True-Swing / Hold-Release snap meter, Scout Pin camera, Hyzer/Anhyzer & Backhand/Forehand shaping, plus Mario Tennis Flat Laser, Hyzer Spike, S-Curve Flex, 50% Groove ★ Super Shots, floating Star Rings, mid-air Air Curl boosts, and funky 112 BPM Web Audio synth groove."
+          ]
+        }
+      ]
     }
   ]
 }
+
 
