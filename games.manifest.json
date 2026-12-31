@@ -604,7 +604,7 @@
       "subtitle": "Orangevale, CA 3D Arcade Disc Golf",
       "tagline": "Tiger Woods precision aiming & True-Swing throws meet Mario Tennis Zone Super Shots inside a vibrant PaRappa paper-cutout 3D Shady Oaks Park!",
       "description": "Tee off across all 18 real-distance holes (Par 54, 5,152 ft) of Orangevale, California's iconic Shady Oaks Disc Golf Course rendered as a joyful 3D PaRappa the Rapper paper-cutout diorama built from 100% generative AI art. Shape backhand and forehand hyzer/anhyzer lines past sprawling California Valley Oaks, the Final 9 Pro Shop, wooden creek footbridges, Harry's Hill, Mando Right, and the Amphitheater Hazard. Charge your Groove meter through floating Star Rings, unleash rainbow Zone Super Shots, and tap mid-air Air Curl boosts straight into rattling Mach-X chains!",
-      "version": "0.1.1",
+      "version": "0.1.2",
       "stage": "Prototype",
       "genres": ["Sports", "Arcade", "3D", "Disc Golf"],
       "players": "Single-Player",
@@ -630,14 +630,25 @@
       },
       "controls": [
         { "keys": "A / D / ← → / Drag", "action": "Rotate Aim Around Tee or Lie" },
+        { "keys": "Scroll Wheel / + -", "action": "Smooth Camera Zoom In / Out" },
         { "keys": "Q / E", "action": "Adjust Hyzer / Anhyzer Release Tilt" },
         { "keys": "Drag ↓→↑ / Hold Space", "action": "Tiger Woods True-Swing or Rhythm Snap Throw" },
         { "keys": "1 – 4", "action": "Swap Disc (Sun Blazer, Shady Hawk, Creek Frog, Chain Jammer)" },
         { "keys": "C / R", "action": "Toggle Scout Pin Camera / Reset Aim to Pin" },
         { "keys": "Z", "action": "Activate ★ Zone Super Shot (50% Groove)" },
-        { "keys": "Mid-Air A / D / Space", "action": "Tiger Woods Air Curl & Turbo Boost" }
+        { "keys": "Mid-Air A / D / Space", "action": "Tiger Woods Air Curl & Turbo Boost" },
+        { "keys": "ESC / ⚙️", "action": "Settings (Max Camera Zoom Distance & Audio)" }
       ],
       "releaseNotes": [
+        {
+          "version": "0.1.2",
+          "date": "Camera Zoom & Settings Update",
+          "headline": "World of Warcraft-Style Scroll Wheel Camera Zoom & In-Game Settings Modal",
+          "highlights": [
+            "Added smooth mouse scroll-wheel camera zoom (plus + / - keys) across behind-the-golfer aiming, Scout Pin, disc chase-cam, and victory orbit cameras with a transient zoom readout.",
+            "Added an in-game Settings modal (⚙️ button or ESC) featuring a persisted Max Camera Zoom Distance slider (1.2x Close up to 4.0x WoW Max bird's-eye view), Scroll Zoom Speed slider, Invert Scroll toggle, Reset Zoom button, and Groove Music / SFX toggles."
+          ]
+        },
         {
           "version": "0.1.1",
           "date": "Hill Settling Physics Fix",
