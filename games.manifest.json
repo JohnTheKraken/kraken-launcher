@@ -716,7 +716,7 @@
       "subtitle": "Kyoto Anime Foot Massage & Reflexology Salon",
       "tagline": "Give deeply tactile, mouse-driven Japanese foot massages to 4 expressive anime guests across a 5-stage Kyoto spa ritual.",
       "description": "Step into a sunlit Kyoto wooden foot sanctuary and master the art of traditional Japanese foot massage and ashitsubo reflexology using intuitive mouse-movement physics. Swirl steaming hinoki herbal footbaths, pat dry with warm cotton towels, glide fragrant camellia oils in long effleurage strokes, knead stubborn muscle knots with tight circular mouse motions while tuning pressure with your scroll wheel, pulse glowing meridian acupressure points, stretch all 10 articulated toes, and finish with heated Mt. Fuji basalt stones. Earn Yen and affection hearts across 4 anime guests to unlock spa shop upgrades, or unwind anytime in Free Relaxation sandbox mode.",
-      "version": "0.4.0",
+      "version": "0.5.0",
       "stage": "Prototype",
       "genres": ["Simulation", "Cozy", "Anime", "Tactile"],
       "players": "Single-Player",
@@ -750,6 +750,16 @@
         { "keys": "M", "action": "Mute / Unmute Kyoto Spa Soundscape" }
       ],
       "releaseNotes": [
+        {
+          "version": "0.5.0",
+          "date": "Anatomical Foot Structures & Technique Specialization",
+          "headline": "4 Distinct Anatomical Foot Structures Requiring Unique Massage Techniques",
+          "highlights": [
+            "Re-illustrated and calibrated all 4 guests with genuinely distinct foot bone structures, silhouettes, proportions, and natural resting stances: Hana (High-Arch Pointe with ballet turnout & satin ribbon), Ren (Broad Flat-Arch Sprinter with wide sturdy heels), Aoi (Petite Soft-Cushioned compact rounded feet), and Yuki (Long Narrow Seiza Instep with refined tendon contours).",
+            "Each foot structure now demands its own tactile mouse technique: Hana rewards curved inner-arch sweeps, tight circular knot kneading & 7/10 toe decompression; Ren requires firm runner strips (2.5+), Deep Shiatsu/RMB boosts & 3-pulse heel anchors; Aoi rewards slow silky glides (<265 px/s), gentle cushions & extra basalt warmth; Yuki requires oil gliding on BOTH Soles & Top Insteps plus breath-synced meridian holds across 5 points.",
+            "Added Foot Structure assessment badges on lobby cards, a Technique Guide card in the guest sidebar, and live technique bonus / coaching feedback pills."
+          ]
+        },
         {
           "version": "0.4.0",
           "date": "Unique Per-Guest Anime Foot Variety",
