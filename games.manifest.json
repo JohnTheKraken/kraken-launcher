@@ -473,6 +473,60 @@
           ]
         }
       ]
+    },
+    {
+      "id": "grocery-bird",
+      "title": "GROCERY BIRD",
+      "subtitle": "Supermarket Bird Survival",
+      "tagline": "3D third-person supermarket bird survival — soar through warm aisles and rafters, scavenge bakery treats, weave hidden nests, and dodge security trying to shoo you back into the winter blizzard.",
+      "description": "It's -12°C outside in a howling winter blizzard, and you've slipped through the sliding glass doors of Mega Mart. Pick your species—House Sparrow, City Pigeon, Clever Crow, or Bold Seagull—then fly freely between towering stocked aisles, warm bakery ovens, produce crates, and high steel rafters. Charm nice shoppers for tossed crumbs, haul twigs, twine, tissue, and shiny coins up to build a 4-tier Grand Rafter Sanctuary, and outsmart grumpy shoppers and net-wielding security guards trying to shoo you back out into the cold world.",
+      "version": "0.1.0",
+      "stage": "Prototype",
+      "genres": ["Survival", "Cozy-Chaotic", "3D", "Stealth"],
+      "players": "Single-Player",
+      "engine": "Three.js 0.188 · Vite 6 · TypeScript",
+      "repository": {
+        "owner": "JohnTheKraken",
+        "repo": "grocery-bird",
+        "branch": "main",
+        "url": "https://github.com/JohnTheKraken/grocery-bird",
+        "localSiblingPath": "../grocery-bird"
+      },
+      "launch": {
+        "bundledPath": "./games/grocery-bird/index.html",
+        "buildMetadataPath": "./games/grocery-bird/.launcher-build.json",
+        "devUrl": "http://localhost:5182",
+        "buildCommand": "npx vite build --base=./",
+        "distDir": "dist"
+      },
+      "artwork": {
+        "hero": "./art/grocery-bird-hero.jpg",
+        "cover": "./art/grocery-bird-cover.jpg",
+        "accentColor": "#e59029"
+      },
+      "controls": [
+        { "keys": "WASD", "action": "Hop on Shelves / Steer Flight" },
+        { "keys": "Space", "action": "Take Off / Flap Wings Upward" },
+        { "keys": "Shift", "action": "Tuck Wings & Dive / Swoop Fast" },
+        { "keys": "Mouse / ← →", "action": "Third-Person Orbit Camera Look" },
+        { "keys": "E", "action": "Eat Food / Grab Nest Material / Build Nest / Snatch Cart" },
+        { "keys": "R", "action": "Carry Food in Beak / Eat Carried Snack" },
+        { "keys": "Q / RMB", "action": "Chirp (Charm Nice Shoppers) or Caw (Lure Guards)" },
+        { "keys": "T / F", "action": "Sleep Until Morning / Eat from Nest Stash" },
+        { "keys": "M / ESC", "action": "Mute Audio / Pause" }
+      ],
+      "releaseNotes": [
+        {
+          "version": "0.1.0",
+          "date": "Initial Release",
+          "headline": "4 Playable Bird Species, Full 3D Mega Mart & Winter Blizzard, 4-Tier Rafter Nests, Shoppers & Security Net Chases",
+          "highlights": [
+            "Play as House Sparrow, City Pigeon, Clever Crow, or Bold Seagull—each with distinct 3D articulated plumage, procedural Web Audio calls, flight agility, stealth, warmth insulation, carry capacity, and unique perks (cart snatching, guard-luring caws, shopper charm).",
+            "Full 3D Mega Mart interior (Warm Bakery, Produce Market & Pergola, Deli Counter, 4 Grocery Aisles with illuminated signs, Chilled Frozen Foods, Floral & Craft Corner, Checkouts, Upper Steel Rafters & Warm HVAC Ducts) plus automatic sliding glass doors and a secret upper louver vent opening to a -12°C snowy winter parking lot.",
+            "Dynamic Nice/Neutral/Mean shoppers, 4-tier elevated shelter & nest building with food stash and overnight sleeping, live store radar minimap, and Security Guards armed with bird-catcher nets who chase and shoo you back out into the freezing cold."
+          ]
+        }
+      ]
     }
   ]
 }
