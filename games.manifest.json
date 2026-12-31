@@ -620,6 +620,58 @@
           ]
         }
       ]
+    },
+    {
+      "id": "chop-chop",
+      "title": "CHOP CHOP!",
+      "subtitle": "Happy Pastel · Horrific Traps",
+      "tagline": "Happy-go-lucky Fall Guys-style 3D obstacle course gameshow where soft bumpers are replaced with buzzsaws, nail-bats, guillotines, bear traps, and glorious cartoon carnage!",
+      "description": "Bounce onto a sunny candy-pastel sky obstacle course as an adorable, smiling jelly-bean contestant in a mini crown, rubber duck, or froggy hat — then survive a gloriously brutal slaughterhouse gauntlet! Dodge spinning nail-studded baseball bats, sliding circular buzzsaws, pastel pink guillotines, snapping steel bear traps, pop-up floor spikes, clapping spiked wall crushers, battle-axe pendulums, and rolling meat-grinder drums across 3 multi-zone courses. Paint the cheerful tiles in persistent crimson splatters as 19 goofy AI bean rivals get shredded around you — or press F to shove them straight into the blades!",
+      "version": "0.1.0",
+      "stage": "Prototype",
+      "genres": ["Party", "Obstacle Course", "3D", "Cartoon Gore"],
+      "players": "Single-Player",
+      "engine": "Three.js 0.188 · Vite 6 · TypeScript",
+      "repository": {
+        "owner": "JohnTheKraken",
+        "repo": "chop-chop",
+        "branch": "main",
+        "url": "https://github.com/JohnTheKraken/chop-chop",
+        "localSiblingPath": "../chop-chop"
+      },
+      "launch": {
+        "bundledPath": "./games/chop-chop/index.html",
+        "buildMetadataPath": "./games/chop-chop/.launcher-build.json",
+        "devUrl": "http://localhost:5186",
+        "buildCommand": "npx vite build --base=./",
+        "distDir": "dist"
+      },
+      "artwork": {
+        "hero": "./art/chop-chop-hero.jpg",
+        "cover": "./art/chop-chop-cover.jpg",
+        "accentColor": "#ff3b7f"
+      },
+      "controls": [
+        { "keys": "WASD / Arrows", "action": "Run & Steer Jelly-Bean" },
+        { "keys": "Space", "action": "Jump (Coyote Time & Buffer)" },
+        { "keys": "Shift / Ctrl / LMB", "action": "Belly-Flop Dive Lunge" },
+        { "keys": "F / RMB", "action": "Shove Rival Beans into Traps" },
+        { "keys": "Mouse Drag / Q E", "action": "Third-Person Orbit Camera" },
+        { "keys": "R", "action": "Quick Respawn at Last Checkpoint" },
+        { "keys": "M / ESC", "action": "Mute Audio / Pause & Gore Settings" }
+      ],
+      "releaseNotes": [
+        {
+          "version": "0.1.0",
+          "date": "Initial Release",
+          "headline": "3 Lethal Pastel Courses, 9 Brutal Trap Types, Persistent Cartoon Gore & 19 AI Bean Rivals",
+          "highlights": [
+            "3 multi-zone courses (Sunny Slicer Sprint, Whirligig Woodchipper, and The Final Chop crown summit) playable as a 3-Round Show or Quick Play, with optional 1-Life Hardcore Mode.",
+            "9 over-the-top lethal traps & launchers: nail-studded spinning baseball bats, zipping circular buzzsaws, pastel pink guillotines, snapping bear traps, pop-up chrome floor spikes, swinging battle-axe pendulums, clapping spiked wall crushers, rolling meat-grinder drums, and spring bounce pads.",
+            "Live 3D bean customizer (8 glossy jelly colors & 8 cute hats), sliced bean halves with cartoon bones, persistent crimson floor splatters (plus a Berry Jam toggle), shove-kill feed, and procedural 136 BPM gameshow Web Audio."
+          ]
+        }
+      ]
     }
   ]
 }
