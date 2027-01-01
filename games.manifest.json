@@ -378,7 +378,7 @@
       "subtitle": "Road Warrior × Waterworld Tracked War-Rig Survival",
       "tagline": "Rebuilt in Blender 4 & Godot 4.8 Forward+ — command a colossal 4-acre flexing tracked War-Rig from its panoramic Yellow Bow Helm, maintain its Belly Engine Room, and conquer the desert.",
       "description": "Pilot a colossal 4-acre (128m × 128m) articulated tracked War-Rig across 7.2 km of scorched Outback dunes & dried salt flats. Drive from the pushed-forward Yellow Split-Level Panoramic Bow Helm with unobstructed glass views above the deck and underneath through the chin cupola ([C] toggle), a live 3D marine-brass Radar Panel beside the fitted seat, opposite top side doors, and a rear interior companionway into the Belly Engine Room — where you repair fires, fuel leaks, gearboxes, and boulder keel breaches hands-on like Sea of Thieves. Climb 4 steel boarding ladders (with retract/lower deck levers on the front pair), fire colossal weathered-blue 90°-sector Siege Dome Cannons, physically loot every fallen enemy corpse, and watch RigidBody3D shrapnel tumble across the dunes.",
-      "version": "2.3.0",
+      "version": "2.4.0",
       "stage": "Release",
       "genres": [
         "Survival Sim",
@@ -472,6 +472,17 @@
         }
       ],
       "releaseNotes": [
+        {
+          "version": "2.4.0",
+          "date": "4 Evenly Spaced Rows of Articulated Crawler Tracks (8 Pods · 40 Bogies · 272 3D Cleats)",
+          "headline": "Two New Inner Mid-Platform Track Rows Supporting the 4-Acre War-Rig with High-Clearance Suspension Trusses & Proportional 4-Row Differential Steering",
+          "highlights": [
+            "4 Evenly Spaced Longitudinal Track Rows (8 Giant Pods on Mk I): added two inner mid-platform track rows (±26.5m on Mk I, scaling up to ±47.2m on Mk V) alongside the outer flanks (±67.0m), evenly supporting the massive platform while leaving wide 4.8m service aisles flanking the Belly Engine Room.",
+            "40 Independent Hydraulic Bogies & 272 Marching 3D Steel Grouser Cleats: every inner and outer track pod runs full downward gravity, terrain-contour collision, live-bowing curved caterpillar belts, spinning 1:1 spoked road wheels, 16 toothed drive/idler sprockets, 16 return rollers, and 4-row sand wakes.",
+            "High-Clearance Under-Deck Steel Suspension Trusses: replaced low inboard bay pans with heavy overhead steel suspension beams (11.9m above sand) directly bolting into the inner hydraulic cylinders with 5m+ of open suspension travel daylight.",
+            "True Turn-Radius 4-Row Differential Steering & Tight 3D Colliders: outer and inner rows counter-rotate proportionally during tank turns and carry cached triangle-tight 3D trimesh collision borders (6,133 total shapes across the world)."
+          ]
+        },
         {
           "version": "2.3.0",
           "date": "Zero-Shift 6-DOF Terrain Physics & Triangle-Tight 3D Model Colliders",
