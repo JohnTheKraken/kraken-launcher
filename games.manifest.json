@@ -276,7 +276,7 @@
       "subtitle": "Road Warrior × Waterworld Tracked War-Rig Survival",
       "tagline": "Rebuilt in Blender 4 & Godot 4.8 Forward+ — command a colossal 4-acre flexing tracked War-Rig from its panoramic Yellow Bow Helm, maintain its Belly Engine Room, and conquer the desert.",
       "description": "Pilot a colossal 4-acre (128m × 128m) articulated tracked War-Rig across 7.2 km of scorched Outback dunes & dried salt flats. Drive from the pushed-forward Yellow Split-Level Panoramic Bow Helm with unobstructed glass views above the deck and underneath through the chin cupola ([C] toggle), a live 3D marine-brass Radar Panel beside the fitted seat, opposite top side doors, and a rear interior companionway into the Belly Engine Room — where you repair fires, fuel leaks, gearboxes, and boulder keel breaches hands-on like Sea of Thieves. Climb 4 steel boarding ladders (with retract/lower deck levers on the front pair), fire colossal weathered-blue 90°-sector Siege Dome Cannons, physically loot every fallen enemy corpse, and watch RigidBody3D shrapnel tumble across the dunes.",
-      "version": "2.0.0",
+      "version": "2.1.0",
       "stage": "Release",
       "genres": ["Survival Sim", "First-Person", "Base Building", "Crafting"],
       "players": "Single-Player",
@@ -304,21 +304,33 @@
       },
       "controls": [
         { "keys": "WASD / Shift / Space", "action": "Move / Sprint / Jump / Climb 4 Boarding Ladders" },
-        { "keys": "Mouse / LMB", "action": "First-Person Look / Fire Crafted Weapon or 90° Blue Siege Cannon" },
-        { "keys": "E", "action": "Sit at Helm, Climb Ladders, Flip Winch Levers, Loot Corpses, Repair Engine Room, Build, Trade" },
+        { "keys": "Mouse / LMB", "action": "First-Person Look / Fire Crafted Weapon or 90° Tank-Slit Siege Cannon" },
+        { "keys": "F", "action": "Toggle Tactical Halogen Flashlight (On-Foot, Helm & Siege Cannon)" },
+        { "keys": "E", "action": "Sit at Helm, Climb Ladders, Flip Winch Levers, Weld Scaffolds, Repair Engine Room, Loot Corpses, Trade" },
         { "keys": "C (In Helm Seat)", "action": "Toggle Upper Panoramic Bridge vs. Underbelly Chin Glass View" },
-        { "keys": "F (At Scaffold / Engine)", "action": "Weld Blueprint / Repair Damaged Belly Engine Room Station / Field Hull Weld" },
+        { "keys": "T", "action": "Emergency Field Hull Weld (+35 Hull)" },
         { "keys": "G / I", "action": "Deploy Backpack on Ground / Open Tactical Rig & Corpse Loot Grid" },
         { "keys": "R (In Inventory)", "action": "Rotate Held Multi-Cell Item (Shift+Click Quick-Transfer)" },
-        { "keys": "B", "action": "Open Deck Blueprints (Solar, 90° Cannons, Walls, Houses, Armory, Smithy)" },
+        { "keys": "B", "action": "Open Deck Blueprints (Quarter-Walls, 90° Cannons, Solar, Houses, Armory, Smithy)" },
         { "keys": "V", "action": "Switch Active Fuel Drive (Gasoline / Bio-Fuel / Solar / Fusion)" },
         { "keys": "1-4", "action": "Switch Unlocked Crafted Weapons" },
         { "keys": "W/S & A/D (At Helm)", "action": "Set Throttle Notch & Differential Track Steer" },
         { "keys": "TAB", "action": "Basin Radar, Belly Engine Diagnostics, Multi-Fuel Bay, Chassis & Contracts" },
         { "keys": "Q / C / X", "action": "Drink Water / Eat Food / Apply Field Medkit" },
-        { "keys": "F5 / H / M / ESC", "action": "Quick-Save / Crawler Foghorn / Mute Audio / Pause" }
+        { "keys": "F5 / H / M / ESC", "action": "Quick-Save / Crawler Foghorn / Mute Audio / Pause & 4-Tab Options Menu" }
       ],
       "releaseNotes": [
+        {
+          "version": "2.1.0",
+          "date": "Visible Moving Tank Tracks, Airtight Helm/Engine Collisions, [F] Flashlight, Old-Tank Cannon Viewport & 4-Tab Options Menu",
+          "headline": "Spinning Spoked Quad Tank Tracks & 3D Cleats, Airtight Multi-Level Floors, [F] Tactical Flashlight, 3D Tank Vision-Slit Turret, Quarter-Crawler Red L-Walls & Full Options Menu",
+          "highlights": [
+            "Visible Moving Quad Tank Tracks & Spinning Wheels: raised the upper side hull fascia for 10.3m of open daylight and replaced oversized stationary drums with 1:1 dual-rim spoked road wheels, upper return rollers, and 14-tooth drive sprockets that visibly spin inside 4 live-bowing caterpillar belts with 136 marching 3D steel grouser cleats.",
+            "Airtight Yellow Bow Helm, Driver's Seat & Belly Engine Room Traversal: reconfigured both opposite Helm side doors squarely onto wide solid deck, closed every floor gap across the Helm gallery, cockpit steps, and 12m enclosed companionway stairwell doghouse, and decoupled aboard-rig state from jump/stair contact so you never fall through walls or floors.",
+            "3D Old-Tank Vision-Slit Cannon Cockpit & [F] Tactical Flashlight: eliminated cannon camera clipping by placing gunners inside a riveted 3D steel tank compartment looking out a rectangular bolted tank viewport past the recoiling barrel, plus added a toggleable [F] Tactical Halogen Flashlight and brighter baseline desert readability.",
+            "Quarter-Crawler Bastion Wall Node, Hushed Sand Footsteps & 4-Tab Options Menu: rebuilt the Wall Node with a walkable Orange Reinforced Blast-Steel Floor wrapped by towering Red L-Shaped Perimeter Steel Walls protecting that quarter of the rig, hushed sand footsteps by -10 dB with a dedicated Footsteps Volume slider, and added a persistent 4-Tab Options Menu (Graphics, Audio, Gameplay, Controls) on the Title & Pause screens."
+          ]
+        },
         {
           "version": "2.0.0",
           "date": "Colossal 4-Acre Crawler Redesign, Belly Engine Room & Next-Gen Physics",
