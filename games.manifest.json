@@ -378,7 +378,7 @@
       "subtitle": "Road Warrior × Waterworld Tracked War-Rig Survival",
       "tagline": "Rebuilt in Blender 4 & Godot 4.8 Forward+ — command a colossal 4-acre flexing tracked War-Rig from its panoramic Yellow Bow Helm, maintain its Belly Engine Room, and conquer the desert.",
       "description": "Pilot a colossal 4-acre (128m × 128m) articulated tracked War-Rig across 7.2 km of scorched Outback dunes & dried salt flats. Drive from the pushed-forward Yellow Split-Level Panoramic Bow Helm with unobstructed glass views above the deck and underneath through the chin cupola ([C] toggle), a live 3D marine-brass Radar Panel beside the fitted seat, opposite top side doors, and a rear interior companionway into the Belly Engine Room — where you repair fires, fuel leaks, gearboxes, and boulder keel breaches hands-on like Sea of Thieves. Climb 4 steel boarding ladders (with retract/lower deck levers on the front pair), fire colossal weathered-blue 90°-sector Siege Dome Cannons, physically loot every fallen enemy corpse, and watch RigidBody3D shrapnel tumble across the dunes.",
-      "version": "2.5.0",
+      "version": "2.6.0",
       "stage": "Release",
       "genres": [
         "Survival Sim",
@@ -456,7 +456,7 @@
         },
         {
           "keys": "W/S & A/D (At Helm)",
-          "action": "Set Throttle Notch & Differential Track Steer"
+          "action": "Set Throttle Notch & Hydraulic Ship Rudder Steer"
         },
         {
           "keys": "TAB",
@@ -472,6 +472,17 @@
         }
       ],
       "releaseNotes": [
+        {
+          "version": "2.6.0",
+          "date": "Volumetric Exhaust Smoke Clouds & Ship-Scale Turning Physics",
+          "headline": "Towering 3D Volumetric Exhaust Smoke Clouds + Clean-Energy Stealth & Efficiency + Heavy Ship-Like Size-Scaled Turning",
+          "highlights": [
+            "Colossal 3D Volumetric Exhaust Smoke Clouds: burning Gasoline or Bio-Fuel now unleashes huge billowing multi-lobed 3D animated clouds rising 100-170+ m into the sky and trailing behind the Crawler with sunlit Arrakis tops, dark soot undersides, and stack-mouth ember glow.",
+            "Clean-Energy Stealth & Efficiency Advantage: combustion plumes broadcast your position across the dunes (up to 1.85x enemy detection signature); switching to Solar Electric or Relic Fusion cuts exhaust to zero (0.62x stealth signature) with faster Solar charging and lower clean-energy drain.",
+            "Ship-Like Size-Scaled Turning Physics: replaced snappy pinpoint spinning with smooth hydraulic rudder slew, rotational inertia ramp-up & coasting momentum, sweeping underway arcs vs. sluggish stationary pivot, and slower turn rates as your Crawler expands from Mk I (2×2) to Mk V (4×4).",
+            "Helm Rudder & Signature Telemetry: live HUD readouts now track hydraulic rudder deflection, turn rate (°/s), and active smoke/stealth visibility multiplier."
+          ]
+        },
         {
           "version": "2.5.0",
           "date": "Indestructible Base Crawler & Two-Tier Maintenance / Overhaul System",
