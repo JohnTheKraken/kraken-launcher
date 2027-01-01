@@ -762,10 +762,10 @@
     {
       "id": "grocery-bird",
       "title": "GROCERY BIRD",
-      "subtitle": "Supermarket Bird Survival",
-      "tagline": "3D third-person supermarket bird survival \u2014 soar through warm aisles and rafters, scavenge bakery treats, weave hidden nests, and dodge security trying to shoo you back into the winter blizzard.",
-      "description": "It's -12\u00b0C outside in a howling winter blizzard, and you've slipped through the sliding glass doors of Mega Mart. Pick your species\u2014House Sparrow, City Pigeon, Clever Crow, or Bold Seagull\u2014then fly freely between towering stocked aisles, warm bakery ovens, produce crates, and high steel rafters. Charm nice shoppers for tossed crumbs, haul twigs, twine, tissue, and shiny coins up to build a 4-tier Grand Rafter Sanctuary, and outsmart grumpy shoppers and net-wielding security guards trying to shoo you back out into the cold world.",
-      "version": "0.1.0",
+      "subtitle": "Supercenter Bird Survival & Mischief",
+      "tagline": "Colossal Super Walmart-scale 3D bird survival — soar across 10 biomes, ride warm Bakery thermals and the Floor Zamboni, splat guards from above, and build a hidden rafter sanctuary.",
+      "description": "It's -12°C outside in a howling winter blizzard, and you've slipped into the colossal 168m × 108m Mega Supercenter. Pick your species—House Sparrow, City Pigeon, Clever Crow, or Bold Seagull—then soar across 10 distinct departments (Warm Bakery & Hearth, Produce Market, Deli, 6 Grocery/Toy Aisles, Pet Aisle, Frozen Tundra, Garden Center Greenhouse, Electronics 4K TV Wall, Grand Checkouts, and the Employees-Only Backroom Warehouse). Ride golden thermal updrafts, hitch a ride on the Floor Zamboni, knock over soda-can pyramids, blast the 4K TV wall, dive-bomb security guards with [G] Aerial Drops, and complete your Bird Bucket List!",
+      "version": "0.2.0",
       "stage": "Prototype",
       "genres": [
         "Survival",
@@ -774,7 +774,7 @@
         "Stealth"
       ],
       "players": "Single-Player",
-      "engine": "Three.js 0.188 \u00b7 Vite 6 \u00b7 TypeScript",
+      "engine": "Three.js 0.188 · Vite 6 · TypeScript",
       "repository": {
         "owner": "JohnTheKraken",
         "repo": "grocery-bird",
@@ -805,15 +805,19 @@
         },
         {
           "keys": "Shift",
-          "action": "Tuck Wings & Dive / Swoop Fast"
+          "action": "Tuck Wings & Dive / Smash Displays"
         },
         {
-          "keys": "Mouse / \u2190 \u2192",
+          "keys": "Mouse / ← →",
           "action": "Third-Person Orbit Camera Look"
         },
         {
           "keys": "E",
-          "action": "Eat Food / Grab Nest Material / Build Nest / Snatch Cart"
+          "action": "Eat / Grab / Build Nest / Blast TV Wall / Tip Displays / Snatch Cart"
+        },
+        {
+          "keys": "G",
+          "action": "Aerial Drop Splat (Stuns Guards & Mean Shoppers!)"
         },
         {
           "keys": "R",
@@ -834,12 +838,22 @@
       ],
       "releaseNotes": [
         {
+          "version": "0.2.0",
+          "date": "Supercenter & Mischief Update",
+          "headline": "Super Walmart-Scale 10-Biome Mega Supercenter, Thermals, Floor Zamboni, Aerial Drops [G], Knockable Displays & Bird Bucket List",
+          "highlights": [
+            "Expanded Mega Mart to a colossal 168m × 108m Supercenter (15.6m tall ceiling) with 10 distinct biomes: Warm Bakery & Hearth, Produce Market, Deli, 6 Grocery & Toy Aisles (bouncy ball cage, hanging bike, pop-up tent), Pet Aisle (Gourmet Birdseed!), Frozen Tundra, Garden Center Greenhouse (potted trees & moss), Electronics 4K TV Wall, 8-Lane Checkouts, and the Employees-Only Backroom Warehouse.",
+            "Added rising golden Warm Updraft Thermals (soar effortlessly to the rafters with free stamina), a cruising perchable Ride-On Floor Zamboni, and 10 elevated Shelter/Nest Sites across every wing.",
+            "Added full Chaos & Mischief systems: [G] Aerial Drop splat bombing (stuns Security Guards & Mean Shoppers!), 14 knockable 3D Soda-Can Pyramids & Top-Shelf Cereal Stacks with tumbling physics, interactive 4K TV Wall distraction, live 3-note chime Store PA Intercom events, dynamic 'WANTED: CROISSANT BANDIT' pillar posters, and an 8-challenge Bird Bucket List HUD tracker."
+          ]
+        },
+        {
           "version": "0.1.0",
           "date": "Initial Release",
           "headline": "4 Playable Bird Species, Full 3D Mega Mart & Winter Blizzard, 4-Tier Rafter Nests, Shoppers & Security Net Chases",
           "highlights": [
-            "Play as House Sparrow, City Pigeon, Clever Crow, or Bold Seagull\u2014each with distinct 3D articulated plumage, procedural Web Audio calls, flight agility, stealth, warmth insulation, carry capacity, and unique perks (cart snatching, guard-luring caws, shopper charm).",
-            "Full 3D Mega Mart interior (Warm Bakery, Produce Market & Pergola, Deli Counter, 4 Grocery Aisles with illuminated signs, Chilled Frozen Foods, Floral & Craft Corner, Checkouts, Upper Steel Rafters & Warm HVAC Ducts) plus automatic sliding glass doors and a secret upper louver vent opening to a -12\u00b0C snowy winter parking lot.",
+            "Play as House Sparrow, City Pigeon, Clever Crow, or Bold Seagull—each with distinct 3D articulated plumage, procedural Web Audio calls, flight agility, stealth, warmth insulation, carry capacity, and unique perks (cart snatching, guard-luring caws, shopper charm).",
+            "Full 3D Mega Mart interior plus automatic sliding glass doors and a secret upper louver vent opening to a -12°C snowy winter parking lot.",
             "Dynamic Nice/Neutral/Mean shoppers, 4-tier elevated shelter & nest building with food stash and overnight sleeping, live store radar minimap, and Security Guards armed with bird-catcher nets who chase and shoo you back out into the freezing cold."
           ]
         }
