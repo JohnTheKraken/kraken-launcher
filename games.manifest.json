@@ -1061,7 +1061,7 @@
       "subtitle": "Kyoto Anime Foot Massage & Reflexology Salon",
       "tagline": "Give deeply tactile, mouse-driven Japanese foot massages to 4 expressive anime guests across a 5-stage Kyoto spa ritual.",
       "description": "Step into a sunlit Kyoto wooden foot sanctuary and master the art of traditional Japanese foot massage and ashitsubo reflexology using intuitive mouse-movement physics. Swirl steaming hinoki herbal footbaths, pat dry with warm cotton towels, glide fragrant camellia oils in long effleurage strokes, knead stubborn muscle knots with tight circular mouse motions while tuning pressure with your scroll wheel, pulse glowing meridian acupressure points, stretch all 10 articulated toes, and finish with heated Mt. Fuji basalt stones. Earn Yen and affection hearts across 4 anime guests to unlock spa shop upgrades, or unwind anytime in Free Relaxation sandbox mode.",
-      "version": "1.1.0",
+      "version": "1.2.0",
       "stage": "Release",
       "genres": [
         "Simulation",
@@ -1127,6 +1127,17 @@
         }
       ],
       "releaseNotes": [
+        {
+          "version": "1.2.0",
+          "date": "Soft Anime-CG Realism Polish",
+          "headline": "Kyoto Studio HDRI IBL Reflections, Softened Mid-Sole Skin, Razor-Sharp 2K Gel Nails, Grounded Shadows & Asymmetric Resting Pose",
+          "highlights": [
+            "Softened harsh dry mid-sole compression wrinkles by ~60% (both mesh and 2K normal/cavity maps) while preserving youthful sculpted arch curves, fleshy heel/ball pads, and delicate skin contours.",
+            "Upgraded toenail painting to razor-sharp 2048×2048 per-pixel analytical SDF masking inside all 5 sculpted nail beds, eliminating jagged edges on dark polishes like Yuki's camellia crimson and catching crisp mirror-gloss clearcoat reflections.",
+            "Added a real synthesized Kyoto Shoji-Screen Studio HDRI sky for physical IBL skin sheen, PBR-calibrated multi-tone warm skin palettes (zero chalky highlight blowouts on fair skin), and a delicate peach-rose dermal Fresnel translucency rim glow.",
+            "Grounded both feet onto the folded linen towel with tighter front-window shadows, soft heel/ankle contact-shadow cushion decals, a slenderer supramalleolar ankle waist taper, and a relaxed asymmetric resting pose & toe cascade."
+          ]
+        },
         {
           "version": "1.1.0",
           "date": "3D Photogrammetry Foot Scan Overhaul",
