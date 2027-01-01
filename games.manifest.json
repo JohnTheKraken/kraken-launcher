@@ -781,11 +781,11 @@
       "subtitle": "Kyoto Anime Foot Massage & Reflexology Salon",
       "tagline": "Give deeply tactile, mouse-driven Japanese foot massages to 4 expressive anime guests across a 5-stage Kyoto spa ritual.",
       "description": "Step into a sunlit Kyoto wooden foot sanctuary and master the art of traditional Japanese foot massage and ashitsubo reflexology using intuitive mouse-movement physics. Swirl steaming hinoki herbal footbaths, pat dry with warm cotton towels, glide fragrant camellia oils in long effleurage strokes, knead stubborn muscle knots with tight circular mouse motions while tuning pressure with your scroll wheel, pulse glowing meridian acupressure points, stretch all 10 articulated toes, and finish with heated Mt. Fuji basalt stones. Earn Yen and affection hearts across 4 anime guests to unlock spa shop upgrades, or unwind anytime in Free Relaxation sandbox mode.",
-      "version": "0.7.0",
-      "stage": "Prototype",
-      "genres": ["Simulation", "Cozy", "Anime", "Hybrid 3D"],
+      "version": "1.0.0",
+      "stage": "Release",
+      "genres": ["Simulation", "Cozy", "Anime", "3D"],
       "players": "Single-Player",
-      "engine": "Three.js 3D (Blender PBR GLB) · HTML5 Canvas · Web Audio · TypeScript",
+      "engine": "Godot 4.8 Forward+ · Blender 4.0 · MakeHuman CC0",
       "repository": {
         "owner": "JohnTheKraken",
         "repo": "sakura-sole-spa",
@@ -794,11 +794,13 @@
         "localSiblingPath": "../sakura-sole-spa"
       },
       "launch": {
-        "bundledPath": "./games/sakura-sole-spa/index.html",
+        "bundledPath": "./games/sakura-sole-spa/SakuraSoleSpa.exe",
         "buildMetadataPath": "./games/sakura-sole-spa/.launcher-build.json",
         "devUrl": "http://localhost:5187",
-        "buildCommand": "npx vite build --base=./",
-        "distDir": "dist"
+        "buildCommand": "",
+        "distDir": "build",
+        "runtime": "native",
+        "executable": "SakuraSoleSpa.exe"
       },
       "artwork": {
         "hero": "./art/sakura-sole-spa-hero.jpg",
@@ -816,6 +818,16 @@
         { "keys": "M", "action": "Mute / Unmute Kyoto Spa Soundscape" }
       ],
       "releaseNotes": [
+        {
+          "version": "1.0.0",
+          "date": "Godot 4.8 Forward+ Native Windows Rebuild & MakeHuman CC0 Sculpted 3D Feet",
+          "headline": "Native Windows SakuraSoleSpa.exe with Real MakeHuman/MPFB2 3D Anatomy & Engine-Level Dermal SSS Shaders",
+          "highlights": [
+            "Replaced procedural math foot cages with genuine artist-sculpted CC0 MakeHuman/MPFB2 human anatomical base meshes morphed & sculpted uniquely in Blender 4.0 for each guest: Hana (High-Arch Pointe with deep cavus arch, Egyptian toes, French sakura almond nails & snug pink satin ribbon), Ren (Broad Flat-Arch Sprinter with longer 2nd Greek toe, sporty squoval amber nails, sunlit golden-tan skin & braided orange cord), Aoi (Petite Soft-Cushioned mochi proportions, rounded Giselle toes, pastel-lavender nails & silver crescent-moon anklet), and Yuki (Long Narrow Seiza Instep with refined dorsal tendons, camellia-crimson lacquer nails & braided kumihimo cord).",
+            "Rebuilt the entire game natively in Godot 4.8 Forward+ (Windows SakuraSoleSpa.exe) featuring true engine-level sss_mode_skin Subsurface Scattering, SSAO, 4× MSAA, 4096px soft directional shadows onto the Kyoto linen ottoman, and live 256×256 oil clearcoat & rosy warmth UV painting.",
+            "Upgraded the massageable soft-tissue mechanic to GPU-accelerated vertex indentation (with volume-preserving rim cushion bulge weighted by anatomical fat-pad softness) plus MakeHuman bone-weighted real-time 5-toe 3D stretching, tickle toe-scrunching, and arch reflex curling."
+          ]
+        },
         {
           "version": "0.7.0",
           "date": "Pure-Quad Anatomical 3D Foot Remodel & Per-Toe Articulation",
