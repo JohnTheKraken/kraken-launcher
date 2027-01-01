@@ -378,7 +378,7 @@
       "subtitle": "Road Warrior × Waterworld Tracked War-Rig Survival",
       "tagline": "Rebuilt in Blender 4 & Godot 4.8 Forward+ — command a colossal 4-acre flexing tracked War-Rig from its panoramic Yellow Bow Helm, maintain its Belly Engine Room, and conquer the desert.",
       "description": "Pilot a colossal 4-acre (128m × 128m) articulated tracked War-Rig across 7.2 km of scorched Outback dunes & dried salt flats. Drive from the pushed-forward Yellow Split-Level Panoramic Bow Helm with unobstructed glass views above the deck and underneath through the chin cupola ([C] toggle), a live 3D marine-brass Radar Panel beside the fitted seat, opposite top side doors, and a rear interior companionway into the Belly Engine Room — where you repair fires, fuel leaks, gearboxes, and boulder keel breaches hands-on like Sea of Thieves. Climb 4 steel boarding ladders (with retract/lower deck levers on the front pair), fire colossal weathered-blue 90°-sector Siege Dome Cannons, physically loot every fallen enemy corpse, and watch RigidBody3D shrapnel tumble across the dunes.",
-      "version": "2.2.0",
+      "version": "2.3.0",
       "stage": "Release",
       "genres": [
         "Survival Sim",
@@ -472,6 +472,17 @@
         }
       ],
       "releaseNotes": [
+        {
+          "version": "2.3.0",
+          "date": "Zero-Shift 6-DOF Terrain Physics & Triangle-Tight 3D Model Colliders",
+          "headline": "Eliminated Crawler Hitbox Shift Over Hills & Dips + Millimeter-Tight 3D Trimesh Borders on Every Model & Projectile",
+          "highlights": [
+            "Zero-Shift 6-DOF Moving-Platform Physics: rebuilt the simulation and player controller around a zero-lag _physics_process Phase A/B/C loop with full 6-DOF boot anchoring onto live articulated floor meshes, eliminating walking under floors when the Crawler climbs hills, crests ridges, or crosses dune dips.",
+            "Welded Bow Helm, Companionway Stairs & Belly Engine Room: aligned the Yellow Bow Helm 1:1 to terrain flex, welded the Belly Engine Room companionway landing flush to the Rear Helm Door threshold across steep dunes, fixed the inverted stair ramp collider slope, and locked the seated Helm & Underbelly Glass cameras in 6-DOF.",
+            "Triangle-Tight 3D Trimesh Colliders on ALL Models: generated cached ConcavePolygonShape3D mesh-accurate borders across every Crawler bay, flex seam/hub, Bow Helm, Belly Engine Room & stations, all 10 deck modules, track pods, 7 mesas, 75 desert boulders/trees/pylons, all 9 named POIs, supply caches, backpacks, and enemies.",
+            "Precision 3D Capsule Movement & Exact Projectile Silhouettes: upgraded on-foot collision to a sub-stepped 3D capsule solver with 5-ray floor & headroom checks, plus exact 3D mesh-triangle projectile raycasting for tight cover, clean doorway shots, and tilted Quarter-Wall defense."
+          ]
+        },
         {
           "version": "2.2.0",
           "date": "Full Poly Haven CC0 3D Model Overhaul (53 Photogrammetry Scans)",
