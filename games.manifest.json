@@ -769,7 +769,7 @@
       "subtitle": "Kyoto Anime Foot Massage & Reflexology Salon",
       "tagline": "Give deeply tactile, mouse-driven Japanese foot massages to 4 expressive anime guests across a 5-stage Kyoto spa ritual.",
       "description": "Step into a sunlit Kyoto wooden foot sanctuary and master the art of traditional Japanese foot massage and ashitsubo reflexology using intuitive mouse-movement physics. Swirl steaming hinoki herbal footbaths, pat dry with warm cotton towels, glide fragrant camellia oils in long effleurage strokes, knead stubborn muscle knots with tight circular mouse motions while tuning pressure with your scroll wheel, pulse glowing meridian acupressure points, stretch all 10 articulated toes, and finish with heated Mt. Fuji basalt stones. Earn Yen and affection hearts across 4 anime guests to unlock spa shop upgrades, or unwind anytime in Free Relaxation sandbox mode.",
-      "version": "0.6.0",
+      "version": "0.7.0",
       "stage": "Prototype",
       "genres": ["Simulation", "Cozy", "Anime", "Hybrid 3D"],
       "players": "Single-Player",
@@ -804,6 +804,16 @@
         { "keys": "M", "action": "Mute / Unmute Kyoto Spa Soundscape" }
       ],
       "releaseNotes": [
+        {
+          "version": "0.7.0",
+          "date": "Pure-Quad Anatomical 3D Foot Remodel & Per-Toe Articulation",
+          "headline": "4 Uniquely Built Pure-Quad Subsurf 3D Feet, Zero-Seam 3D PBR Skin, SSS Shader & Live 3D Toe Articulation",
+          "highlights": [
+            "Completely remodeled all 4 guests' 3D feet from scratch in Blender 4.0 from bespoke turnaround reference sheets using a 100% pure-quad branched Catmull-Clark Subsurf topology (21,410 smooth vertices per foot, zero voxel webbing or seams): Hana (High-Arch Pointe with deep cavus vault, Egyptian toe cascade, almond French sakura nails & folded satin ballet ribbon), Ren (Broad Flat-Arch Sprinter with longer 2nd Morton's toe, sporty squoval amber nails, sunlit golden-tan skin & braided orange cord), Aoi (Petite Soft-Cushioned compact mochi proportions, rounded Giselle toes, lavender nails & silver crescent-moon chain), and Yuki (Long Narrow Seiza Instep with fanning extensor tendons, camellia-crimson lacquer nails & braided kumihimo cord).",
+            "Built a Zero-Seam 3D-Coordinate & 3D-Normal PBR Texture Baker (1024×1024 Skin BaseColor/Roughness/Normal + 512×512 Nail BaseColor with lunulae & gradients) paired with a custom Three.js warm dermal Subsurface Scattering (SSS) wrap-lighting shader.",
+            "Upgraded the massageable 3D soft-tissue physics with anatomical fat-pad squish weighting (plush heel/ball/toe cushions vs. firmer malleoli) plus real-time per-toe 3D articulation (individual 3D toe & nail stretching, playful tickle toe-scrunch/flutter, and arch reflex curl)."
+          ]
+        },
         {
           "version": "0.6.0",
           "date": "Blender 3D Sculpted Feet & PBR Hybrid Renderer",
