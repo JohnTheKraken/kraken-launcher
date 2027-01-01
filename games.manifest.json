@@ -378,7 +378,7 @@
       "subtitle": "Road Warrior × Waterworld Tracked War-Rig Survival",
       "tagline": "Rebuilt in Blender 4 & Godot 4.8 Forward+ — command a colossal 4-acre flexing tracked War-Rig from its panoramic Yellow Bow Helm, maintain its Belly Engine Room, and conquer the desert.",
       "description": "Pilot a colossal 4-acre (128m × 128m) articulated tracked War-Rig across 7.2 km of scorched Outback dunes & dried salt flats. Drive from the pushed-forward Yellow Split-Level Panoramic Bow Helm with unobstructed glass views above the deck and underneath through the chin cupola ([C] toggle), a live 3D marine-brass Radar Panel beside the fitted seat, opposite top side doors, and a rear interior companionway into the Belly Engine Room — where you repair fires, fuel leaks, gearboxes, and boulder keel breaches hands-on like Sea of Thieves. Climb 4 steel boarding ladders (with retract/lower deck levers on the front pair), fire colossal weathered-blue 90°-sector Siege Dome Cannons, physically loot every fallen enemy corpse, and watch RigidBody3D shrapnel tumble across the dunes.",
-      "version": "2.4.1",
+      "version": "2.5.0",
       "stage": "Release",
       "genres": [
         "Survival Sim",
@@ -424,7 +424,7 @@
         },
         {
           "keys": "E",
-          "action": "Sit at Helm, Climb Ladders, Flip Winch Levers, Weld Scaffolds, Repair Engine Room, Loot Corpses, Trade"
+          "action": "Sit at Helm, Climb Ladders, Flip Winch Levers, Weld Scaffolds, Wrench/Overhaul Engine Room & Broken Nodes, Loot Corpses, Trade"
         },
         {
           "keys": "C (In Helm Seat)",
@@ -432,7 +432,7 @@
         },
         {
           "keys": "T",
-          "action": "Emergency Field Hull Weld (+35 Hull)"
+          "action": "Wrench-Repair Targeted Damaged Deck Node (Free) or Field Hull Weld (+40 Hull)"
         },
         {
           "keys": "G / I",
@@ -472,6 +472,17 @@
         }
       ],
       "releaseNotes": [
+        {
+          "version": "2.5.0",
+          "date": "Indestructible Base Crawler & Two-Tier Maintenance / Overhaul System",
+          "headline": "Crawler Can Never Be Permanently Destroyed + 2-Tier Wrench vs. Spare-Parts Overhaul for Engine Room & Building Nodes + Bare Base Crawler Start",
+          "highlights": [
+            "Indestructible Core Crawler Chassis: hitting 0 Hull HP no longer destroys your Crawler or ends the expedition — it cripples and locks main drive until you weld hull plating [T] or repair Belly Keel bulkheads.",
+            "Two-Tier Engine Room Repair System: catching damaged stations above 0% HP allows a quick, FREE Wrench Repair (~1.2–2.8s), while letting a station hit 0% HP breaks it offline and requires spare parts (Scrap/Alloy/Timber) plus an extended Major Overhaul (~8.5–9.5s).",
+            "Matching Two-Tier Deck Building Node Repairs: built deck nodes never vanish at 0 HP — damaged (>0 HP) nodes take quick FREE wrenching ([E] or [T]), while broken (0 HP) nodes go offline with 3D alarm beacons and require spare parts (~35% build cost) + extended Major Overhaul (~10–16s).",
+            "Bare Base Crawler Start: new expeditions begin with a clean base Mk I Crawler with 0 pre-built deck nodes (all 4 deck plots open via [B] to build your rig from scratch)."
+          ]
+        },
         {
           "version": "2.4.1",
           "date": "Open Helm-to-Engine-Room Companionway Stairwell Hatchway",
