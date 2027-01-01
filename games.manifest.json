@@ -378,7 +378,7 @@
       "subtitle": "Road Warrior × Waterworld Tracked War-Rig Survival",
       "tagline": "Rebuilt in Blender 4 & Godot 4.8 Forward+ — command a colossal 4-acre flexing tracked War-Rig from its panoramic Yellow Bow Helm, maintain its Belly Engine Room, and conquer the desert.",
       "description": "Pilot a colossal 4-acre (128m × 128m) articulated tracked War-Rig across 7.2 km of scorched Outback dunes & dried salt flats. Drive from the pushed-forward Yellow Split-Level Panoramic Bow Helm with unobstructed glass views above the deck and underneath through the chin cupola ([C] toggle), a live 3D marine-brass Radar Panel beside the fitted seat, opposite top side doors, and a rear interior companionway into the Belly Engine Room — where you repair fires, fuel leaks, gearboxes, and boulder keel breaches hands-on like Sea of Thieves. Climb 4 steel boarding ladders (with retract/lower deck levers on the front pair), fire colossal weathered-blue 90°-sector Siege Dome Cannons, physically loot every fallen enemy corpse, and watch RigidBody3D shrapnel tumble across the dunes.",
-      "version": "2.4.0",
+      "version": "2.4.1",
       "stage": "Release",
       "genres": [
         "Survival Sim",
@@ -472,6 +472,16 @@
         }
       ],
       "releaseNotes": [
+        {
+          "version": "2.4.1",
+          "date": "Open Helm-to-Engine-Room Companionway Stairwell Hatchway",
+          "headline": "Removed Overlapping Deck Floor & Center Flex Seam Blocking the Companionway Stairs from the Yellow Bow Helm into the Belly Engine Room",
+          "highlights": [
+            "Clean Open Stairwell Hatchway (Mk I–V): carved a 5.24m × 12.30m open stairwell cutout through the bow center longitudinal flex seam (FlexSeam_X_0_0), flanking bow bay deck slabs, under-deck cross-ribs, and odd-column build pads so no floor steel covers the stairs.",
+            "Seamless Helm-to-Belly Access: walk straight out the Rear Helm Door and down the 12m companionway steps into the Belly Engine Room with zero visual or physical floor obstruction (verified by 15-ray stairwell clearance check + live 3D physics walkthrough).",
+            "Preserves all v2.4.0 4-Row Articulated Crawler Tracks (8 pods, 40 bogies, 272 marching 3D steel cleats) and v2.3.0 Zero-Shift 6-DOF precision trimesh physics."
+          ]
+        },
         {
           "version": "2.4.0",
           "date": "4 Evenly Spaced Rows of Articulated Crawler Tracks (8 Pods · 40 Bogies · 272 3D Cleats)",
