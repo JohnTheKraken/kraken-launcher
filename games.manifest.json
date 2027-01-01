@@ -10,12 +10,16 @@
       "title": "Project Black",
       "subtitle": "Combat Testing Room",
       "tagline": "Isometric 3D sci-fi ARPG built with TypeScript, Vite, and Three.js.",
-      "description": "Drop into a brutalist carbon-slate simulation arena as a Cyber-Runner armed with a 3-hit Mono-Edge blade, piercing Arc Rail, 360° Pulse Nova, and Phase Dash i-frames. Spawn articulated Chrome Skeletons on demand, tune full audio/graphics/gameplay QoL settings, and stress-test combat feel in real time.",
+      "description": "Drop into a brutalist carbon-slate simulation arena as a Cyber-Runner armed with a 3-hit Mono-Edge blade, piercing Arc Rail, 360\u00b0 Pulse Nova, and Phase Dash i-frames. Spawn articulated Chrome Skeletons on demand, tune full audio/graphics/gameplay QoL settings, and stress-test combat feel in real time.",
       "version": "0.1.0",
       "stage": "Prototype",
-      "genres": ["Action RPG", "3D", "Sci-Fi"],
+      "genres": [
+        "Action RPG",
+        "3D",
+        "Sci-Fi"
+      ],
       "players": "Single-Player",
-      "engine": "Three.js 0.188 · Vite 8 · TypeScript",
+      "engine": "Three.js 0.188 \u00b7 Vite 8 \u00b7 TypeScript",
       "repository": {
         "owner": "JohnTheKraken",
         "repo": "project-black",
@@ -36,20 +40,47 @@
         "accentColor": "#e8c547"
       },
       "controls": [
-        { "keys": "WASD / Click", "action": "Move Operative" },
-        { "keys": "LMB", "action": "3-Hit Mono-Edge Slash" },
-        { "keys": "RMB", "action": "Piercing Arc Rail" },
-        { "keys": "Q", "action": "360° Pulse Nova" },
-        { "keys": "E", "action": "Phase Strike Lunge" },
-        { "keys": "Space", "action": "Phase Dash (i-frames)" },
-        { "keys": "1 / 2", "action": "Nano-Stim & Synapse Flasks" },
-        { "keys": "T / R", "action": "Spawn Skeleton / Reset Spawn" },
-        { "keys": "ESC", "action": "In-Game Settings & Pause" }
+        {
+          "keys": "WASD / Click",
+          "action": "Move Operative"
+        },
+        {
+          "keys": "LMB",
+          "action": "3-Hit Mono-Edge Slash"
+        },
+        {
+          "keys": "RMB",
+          "action": "Piercing Arc Rail"
+        },
+        {
+          "keys": "Q",
+          "action": "360\u00b0 Pulse Nova"
+        },
+        {
+          "keys": "E",
+          "action": "Phase Strike Lunge"
+        },
+        {
+          "keys": "Space",
+          "action": "Phase Dash (i-frames)"
+        },
+        {
+          "keys": "1 / 2",
+          "action": "Nano-Stim & Synapse Flasks"
+        },
+        {
+          "keys": "T / R",
+          "action": "Spawn Skeleton / Reset Spawn"
+        },
+        {
+          "keys": "ESC",
+          "action": "In-Game Settings & Pause"
+        }
       ],
       "releaseNotes": [
         {
           "version": "0.1.0",
-          "date": "PR #2 · feat/testing-room-arpg",
+          "date": "PR #2 \u00b7 feat/testing-room-arpg",
           "headline": "Cyberpunk Combat Testing Room, Chrome Skeleton AI & QoL Suite",
           "highlights": [
             "Open carbon-slate testing arena with tactical 5m/10m/14m range rings, Player Spawn Pad, and Hostile Simulation Pad.",
@@ -59,7 +90,7 @@
         },
         {
           "version": "0.0.1",
-          "date": "PR #1 · setup/ts-vite-three-scaffold",
+          "date": "PR #1 \u00b7 setup/ts-vite-three-scaffold",
           "headline": "TypeScript, Vite, Three.js & Vitest Foundation",
           "highlights": [
             "Initial project scaffolding with strict TypeScript, Vite dev/build pipeline, Three.js scene foundation, and Vitest unit test suite."
@@ -71,13 +102,18 @@
       "id": "encore",
       "title": "ENCORE",
       "subtitle": "Rhythm Survivors Roguelite",
-      "tagline": "Choose from 3 musical virtuosos — every drafted instrument layers into a live, non-clashing song.",
-      "description": "Step into a vibrant PlayStation 1-style low-poly 3D arena as Vesper (EDM Club DJ), Callum (Scottish Highland Bard with bagpipes, lute, bodhrán, and fiddle), or Maestro Valerius (Classical Storm Composer with harpsichord, concert grand, timpani, and pipe organ). Features authentic PS1 Bayer dithering, vertex snapping, low-res pixel textures, rich curated color palettes, animated 3D models, and an 8-stem procedural Web Audio soundtrack.",
+      "tagline": "Choose from 3 musical virtuosos \u2014 every drafted instrument layers into a live, non-clashing song.",
+      "description": "Step into a vibrant PlayStation 1-style low-poly 3D arena as Vesper (EDM Club DJ), Callum (Scottish Highland Bard with bagpipes, lute, bodhr\u00e1n, and fiddle), or Maestro Valerius (Classical Storm Composer with harpsichord, concert grand, timpani, and pipe organ). Features authentic PS1 Bayer dithering, vertex snapping, low-res pixel textures, rich curated color palettes, animated 3D models, and an 8-stem procedural Web Audio soundtrack.",
       "version": "0.5.0",
       "stage": "Prototype",
-      "genres": ["Rhythm", "PS1 3D", "Survivors", "Roguelite"],
+      "genres": [
+        "Rhythm",
+        "PS1 3D",
+        "Survivors",
+        "Roguelite"
+      ],
       "players": "Single-Player",
-      "engine": "Three.js (PSX) · Web Audio · TypeScript",
+      "engine": "Three.js (PSX) \u00b7 Web Audio \u00b7 TypeScript",
       "repository": {
         "owner": "JohnTheKraken",
         "repo": "encore",
@@ -98,13 +134,34 @@
         "accentColor": "#ff3d81"
       },
       "controls": [
-        { "keys": "WASD / Arrows", "action": "Move Virtuoso" },
-        { "keys": "LMB / J", "action": "Beat Accent Strike (On-Beat Bonus)" },
-        { "keys": "Space / Shift", "action": "Groove Dash (i-frames & Beat Wake)" },
-        { "keys": "E / RMB", "action": "Bass Drop / War Reel / Crescendo" },
-        { "keys": "1 / 2 / 3", "action": "Pick Arrangement Draft Card" },
-        { "keys": "M", "action": "Mute / Unmute Audio" },
-        { "keys": "ESC", "action": "Pause, Per-Instrument Mixer & PS1 Settings" }
+        {
+          "keys": "WASD / Arrows",
+          "action": "Move Virtuoso"
+        },
+        {
+          "keys": "LMB / J",
+          "action": "Beat Accent Strike (On-Beat Bonus)"
+        },
+        {
+          "keys": "Space / Shift",
+          "action": "Groove Dash (i-frames & Beat Wake)"
+        },
+        {
+          "keys": "E / RMB",
+          "action": "Bass Drop / War Reel / Crescendo"
+        },
+        {
+          "keys": "1 / 2 / 3",
+          "action": "Pick Arrangement Draft Card"
+        },
+        {
+          "keys": "M",
+          "action": "Mute / Unmute Audio"
+        },
+        {
+          "keys": "ESC",
+          "action": "Pause, Per-Instrument Mixer & PS1 Settings"
+        }
       ],
       "releaseNotes": [
         {
@@ -112,9 +169,9 @@
           "date": "True Genre Instruments & Stem Volume Mixer",
           "headline": "Authentic Celtic & Orchestral Acoustics + Per-Instrument Volume Sliders",
           "highlights": [
-            "Rebuilt every character's musical identity and rhythms: Callum now plays genuine Scottish Highland reels with Karplus-Strong plucked Celtic lute & harp, droning double-reed bagpipes with grace notes, hand-pitched bodhrán, oak tipper, folk tambourine, bowed tavern fiddle, Carnyx war horn, tin whistle, and Gaelic baritone choir (zero EDM beats or hi-hats).",
+            "Rebuilt every character's musical identity and rhythms: Callum now plays genuine Scottish Highland reels with Karplus-Strong plucked Celtic lute & harp, droning double-reed bagpipes with grace notes, hand-pitched bodhr\u00e1n, oak tipper, folk tambourine, bowed tavern fiddle, Carnyx war horn, tin whistle, and Gaelic baritone choir (zero EDM beats or hi-hats).",
             "Rebuilt Valerius as a true Baroque/Romantic symphony orchestra in a reverberant concert hall: kettle timpani & military snare, bowed storm solo cello, Karplus-Strong quill harpsichord, struck-harmonic concert grand piano, symphonic French horns, ensemble concert violins, Bach pipe organ with chiff, cathedral tubular bells, and opera chorus.",
-            "Added real-time per-instrument volume sliders (0–100%) with dedicated Web Audio mixer buses inside both the Pause menu and End-of-Run track remix screen."
+            "Added real-time per-instrument volume sliders (0\u2013100%) with dedicated Web Audio mixer buses inside both the Pause menu and End-of-Run track remix screen."
           ]
         },
         {
@@ -122,8 +179,8 @@
           "date": "PlayStation 1 (PSX) Graphics Overhaul",
           "headline": "Authentic PS1 Low-Poly Visuals, Bayer Dithering, Low-Res Textures & Rich Color Palettes",
           "highlights": [
-            "Built a full PlayStation 1 rendering pipeline: low-res nearest-neighbor framebuffer (288p Crisp or 192p Classic), 4×4 ordered Bayer dithering with 15-bit RGB color quantization, clip-space GTE vertex snapping, flat-shaded polygons, hard shadows, and optional CRT scanlines.",
-            "Crafted 64×64 unfiltered pixel-art arena textures and vibrant PS1 color palettes with colored linear fog for all 3 worlds (Wipeout-inspired Electric Indigo/Magenta/Cyan Club, Spyro/MediEvil Emerald-Gold Scottish Highlands, and Castlevania Crimson/Amethyst/Gold Baroque Hall).",
+            "Built a full PlayStation 1 rendering pipeline: low-res nearest-neighbor framebuffer (288p Crisp or 192p Classic), 4\u00d74 ordered Bayer dithering with 15-bit RGB color quantization, clip-space GTE vertex snapping, flat-shaded polygons, hard shadows, and optional CRT scanlines.",
+            "Crafted 64\u00d764 unfiltered pixel-art arena textures and vibrant PS1 color palettes with colored linear fog for all 3 worlds (Wipeout-inspired Electric Indigo/Magenta/Cyan Club, Spyro/MediEvil Emerald-Gold Scottish Highlands, and Castlevania Crimson/Amethyst/Gold Baroque Hall).",
             "Packed every arena with dense faceted low-poly scenery (layered pine trees, gilded candelabra pillars, neon crystal obelisks, distant fogged horizon peaks) plus a live PS1 Graphics Mode & CRT Scanlines toggle in the Pause menu."
           ]
         },
@@ -142,7 +199,7 @@
           "date": "Major Theme & Asset Overhaul",
           "headline": "3 Playable Virtuosos, Dynamic Themed UIs, Non-Clashing Synths & CC0 Sprites",
           "highlights": [
-            "Replaced song select with Character Select featuring illustrated portraits: Vesper (126 BPM EDM Club), Callum (118 BPM Scottish Highland Bard with bagpipes, lute, bodhrán, harp & fiddle), and Valerius (134 BPM Classical Storm Composer with harpsichord, concert grand, timpani, cello & pipe organ).",
+            "Replaced song select with Character Select featuring illustrated portraits: Vesper (126 BPM EDM Club), Callum (118 BPM Scottish Highland Bard with bagpipes, lute, bodhr\u00e1n, harp & fiddle), and Valerius (134 BPM Classical Storm Composer with harpsichord, concert grand, timpani, cello & pipe organ).",
             "Rebuilt the Web Audio mix with strict frequency-band EQ and consonant chord voicings so layered instruments never clash.",
             "Dynamic UI & Arena themes per character powered by Kenney.nl CC0 pixel-art hero, enemy, pickup, and particle sprites."
           ]
@@ -164,12 +221,16 @@
       "title": "PINKY PROMISE",
       "subtitle": "Hollowbrook Survival Horror RPG",
       "tagline": "Third-person over-the-shoulder 3D survival horror RPG where one desperate pinky promise spirals into escalating dark favors.",
-      "description": "To keep your sister Maya's heart beating in Hollowbrook Clinic, you made a midnight pinky promise with \"Pinky\" Promise—a tattered cotton-candy plush demon with an unmistakable two-meter, ribbon-tied right pinky finger. Stalk fog-drenched Hollowbrook and descend beneath Barnaby's Curios & Toys into the candlelit \"PROMISE PAL\" Catacombs. Obey Pinky's increasingly monstrous favors for dark Pact Boons, or defy him, evade his hunts through wardrobes and shadows, and gather the 3 Severance Relics to cut the crimson thread.",
+      "description": "To keep your sister Maya's heart beating in Hollowbrook Clinic, you made a midnight pinky promise with \"Pinky\" Promise\u2014a tattered cotton-candy plush demon with an unmistakable two-meter, ribbon-tied right pinky finger. Stalk fog-drenched Hollowbrook and descend beneath Barnaby's Curios & Toys into the candlelit \"PROMISE PAL\" Catacombs. Obey Pinky's increasingly monstrous favors for dark Pact Boons, or defy him, evade his hunts through wardrobes and shadows, and gather the 3 Severance Relics to cut the crimson thread.",
       "version": "0.1.0",
       "stage": "Prototype",
-      "genres": ["Survival Horror", "RPG", "3D"],
+      "genres": [
+        "Survival Horror",
+        "RPG",
+        "3D"
+      ],
       "players": "Single-Player",
-      "engine": "Three.js 0.188 · Vite 6 · TypeScript",
+      "engine": "Three.js 0.188 \u00b7 Vite 6 \u00b7 TypeScript",
       "repository": {
         "owner": "JohnTheKraken",
         "repo": "pinky-promise",
@@ -190,15 +251,42 @@
         "accentColor": "#e85d94"
       },
       "controls": [
-        { "keys": "WASD", "action": "Move Survivor" },
-        { "keys": "Mouse", "action": "Over-the-Shoulder Look" },
-        { "keys": "Hold RMB", "action": "Focus Flashlight (Stuns Pinky)" },
-        { "keys": "F", "action": "Toggle Flashlight" },
-        { "keys": "Shift / C", "action": "Sprint / Stealth Crouch" },
-        { "keys": "E", "action": "Interact / Hide in Wardrobe or Alcove" },
-        { "keys": "Space", "action": "Hold Breath While Hiding" },
-        { "keys": "TAB / J", "action": "Survivor Journal, Inventory & Relics" },
-        { "keys": "ESC", "action": "Pause & Settings" }
+        {
+          "keys": "WASD",
+          "action": "Move Survivor"
+        },
+        {
+          "keys": "Mouse",
+          "action": "Over-the-Shoulder Look"
+        },
+        {
+          "keys": "Hold RMB",
+          "action": "Focus Flashlight (Stuns Pinky)"
+        },
+        {
+          "keys": "F",
+          "action": "Toggle Flashlight"
+        },
+        {
+          "keys": "Shift / C",
+          "action": "Sprint / Stealth Crouch"
+        },
+        {
+          "keys": "E",
+          "action": "Interact / Hide in Wardrobe or Alcove"
+        },
+        {
+          "keys": "Space",
+          "action": "Hold Breath While Hiding"
+        },
+        {
+          "keys": "TAB / J",
+          "action": "Survivor Journal, Inventory & Relics"
+        },
+        {
+          "keys": "ESC",
+          "action": "Pause & Settings"
+        }
       ],
       "releaseNotes": [
         {
@@ -216,14 +304,19 @@
     {
       "id": "pho-titan",
       "title": "PHO TITAN",
-      "subtitle": "TiTAN Phở 42069 · Asteroid Diner & Space Forager",
+      "subtitle": "TiTAN Ph\u1edf 42069 \u00b7 Asteroid Diner & Space Forager",
       "tagline": "2.5D hybrid incremental space pho restaurant sim by day, RPG-class planet-hopping autobattler & QTE herb forager by night.",
-      "description": "Run TiTAN Phở 42069 on a drifting asteroid in Andromeda as Cậu (Fighter Monk), alongside Manny the mustachioed Mantis waiter (Ranger), Sally the suit-wearing carnivorous plant janitor (Magic User), and NUKLE the Blopopod cook & muscle (Barbarian) who is obsessed with being 100% human. Simmer broth, serve locals, and conquer daytime rush events — then arm your crew with unique class weapons aboard the SS Nón Lá at night to battle alien fauna, defeat planet bosses, and hit QTE herb-picking combos.",
+      "description": "Run TiTAN Ph\u1edf 42069 on a drifting asteroid in Andromeda as C\u1eadu (Fighter Monk), alongside Manny the mustachioed Mantis waiter (Ranger), Sally the suit-wearing carnivorous plant janitor (Magic User), and NUKLE the Blopopod cook & muscle (Barbarian) who is obsessed with being 100% human. Simmer broth, serve locals, and conquer daytime rush events \u2014 then arm your crew with unique class weapons aboard the SS N\u00f3n L\u00e1 at night to battle alien fauna, defeat planet bosses, and hit QTE herb-picking combos.",
       "version": "0.2.0",
       "stage": "Prototype",
-      "genres": ["Incremental", "Restaurant Sim", "Autobattler", "2.5D"],
+      "genres": [
+        "Incremental",
+        "Restaurant Sim",
+        "Autobattler",
+        "2.5D"
+      ],
       "players": "Single-Player",
-      "engine": "Three.js 0.188 · Vite 6 · TypeScript",
+      "engine": "Three.js 0.188 \u00b7 Vite 6 \u00b7 TypeScript",
       "repository": {
         "owner": "JohnTheKraken",
         "repo": "pho-titan",
@@ -244,17 +337,26 @@
         "accentColor": "#ffd166"
       },
       "controls": [
-        { "keys": "Click Pot / Space", "action": "Stir Broth Pot (Cook Speed Boost & Aroma Tips)" },
-        { "keys": "Click Plant / E / Q", "action": "Forage QTE Plant Pick (Golden Ring = Perfect Bonus)" },
-        { "keys": "M", "action": "Mute / Unmute Procedural Web Audio" }
+        {
+          "keys": "Click Pot / Space",
+          "action": "Stir Broth Pot (Cook Speed Boost & Aroma Tips)"
+        },
+        {
+          "keys": "Click Plant / E / Q",
+          "action": "Forage QTE Plant Pick (Golden Ring = Perfect Bonus)"
+        },
+        {
+          "keys": "M",
+          "action": "Mute / Unmute Procedural Web Audio"
+        }
       ],
       "releaseNotes": [
         {
           "version": "0.2.0",
           "date": "RPG Adventuring Classes & Weapons Update",
-          "headline": "Fighter Monk Cậu, Ranger Manny, Magic User Sally & Barbarian NUKLE",
+          "headline": "Fighter Monk C\u1eadu, Ranger Manny, Magic User Sally & Barbarian NUKLE",
           "highlights": [
-            "Equipped every crew member with a visible 2.5D hand-drawn weapon during night planet expeditions: Cậu's Star-Anise Bamboo Bō (Fighter Monk), Manny's Nebula Recurve Bow (Ranger), Sally's Arcane Nectar Staff (Magic User), and NUKLE's Colossal \"100% Human\" Greataxe (Barbarian).",
+            "Equipped every crew member with a visible 2.5D hand-drawn weapon during night planet expeditions: C\u1eadu's Star-Anise Bamboo B\u014d (Fighter Monk), Manny's Nebula Recurve Bow (Ranger), Sally's Arcane Nectar Staff (Magic User), and NUKLE's Colossal \"100% Human\" Greataxe (Barbarian).",
             "Added distinct 3D combat projectiles and class VFX including Ranger plasma arrows, Starlight Arrow Volley, Magic User arcane orbs & Nectar Nova heals, Monk Chi Palm waves, and Barbarian Rage cleaves."
           ]
         },
@@ -263,9 +365,9 @@
           "date": "Initial Release",
           "headline": "2.5D Asteroid Pho Diner, Crew Autobattler, Planet Progression & Forage QTEs",
           "highlights": [
-            "Stylized 2.5D Three.js asteroid pho shop (TiTAN Phở 42069) featuring hand-drawn billboarded sprites of Cậu, Manny, Sally, and NUKLE with a rotating pastel-ringed gas giant outside the window.",
+            "Stylized 2.5D Three.js asteroid pho shop (TiTAN Ph\u1edf 42069) featuring hand-drawn billboarded sprites of C\u1eadu, Manny, Sally, and NUKLE with a rotating pastel-ringed gas giant outside the window.",
             "Incremental daytime management with broth cauldron stirring, Rush Events, unlockable Vietnamese-cosmic menu dishes, seating/decor upgrades, and crew training.",
-            "Nighttime SS Nón Lá expeditions across Monolith Pink-9, Verdant Spore-X, Cinder Broth-IV, Crystal Ring-7, Neon Bazaar-Zero, and endless deep-space sectors with planet bosses and real-time plant foraging QTEs."
+            "Nighttime SS N\u00f3n L\u00e1 expeditions across Monolith Pink-9, Verdant Spore-X, Cinder Broth-IV, Crystal Ring-7, Neon Bazaar-Zero, and endless deep-space sectors with planet bosses and real-time plant foraging QTEs."
           ]
         }
       ]
@@ -273,14 +375,19 @@
     {
       "id": "crawl",
       "title": "CRAWL",
-      "subtitle": "Road Warrior × Waterworld Tracked War-Rig Survival",
-      "tagline": "Rebuilt in Blender 4 & Godot 4.8 Forward+ — command a colossal 4-acre flexing tracked War-Rig from its panoramic Yellow Bow Helm, maintain its Belly Engine Room, and conquer the desert.",
-      "description": "Pilot a colossal 4-acre (128m × 128m) articulated tracked War-Rig across 7.2 km of scorched Outback dunes & dried salt flats. Drive from the pushed-forward Yellow Split-Level Panoramic Bow Helm with unobstructed glass views above the deck and underneath through the chin cupola ([C] toggle), a live 3D marine-brass Radar Panel beside the fitted seat, opposite top side doors, and a rear interior companionway into the Belly Engine Room — where you repair fires, fuel leaks, gearboxes, and boulder keel breaches hands-on like Sea of Thieves. Climb 4 steel boarding ladders (with retract/lower deck levers on the front pair), fire colossal weathered-blue 90°-sector Siege Dome Cannons, physically loot every fallen enemy corpse, and watch RigidBody3D shrapnel tumble across the dunes.",
+      "subtitle": "Road Warrior \u00d7 Waterworld Tracked War-Rig Survival",
+      "tagline": "Rebuilt in Blender 4 & Godot 4.8 Forward+ \u2014 command a colossal 4-acre flexing tracked War-Rig from its panoramic Yellow Bow Helm, maintain its Belly Engine Room, and conquer the desert.",
+      "description": "Pilot a colossal 4-acre (128m \u00d7 128m) articulated tracked War-Rig across 7.2 km of scorched Outback dunes & dried salt flats. Drive from the pushed-forward Yellow Split-Level Panoramic Bow Helm with unobstructed glass views above the deck and underneath through the chin cupola ([C] toggle), a live 3D marine-brass Radar Panel beside the fitted seat, opposite top side doors, and a rear interior companionway into the Belly Engine Room \u2014 where you repair fires, fuel leaks, gearboxes, and boulder keel breaches hands-on like Sea of Thieves. Climb 4 steel boarding ladders (with retract/lower deck levers on the front pair), fire colossal weathered-blue 90\u00b0-sector Siege Dome Cannons, physically loot every fallen enemy corpse, and watch RigidBody3D shrapnel tumble across the dunes.",
       "version": "2.1.0",
       "stage": "Release",
-      "genres": ["Survival Sim", "First-Person", "Base Building", "Crafting"],
+      "genres": [
+        "Survival Sim",
+        "First-Person",
+        "Base Building",
+        "Crafting"
+      ],
       "players": "Single-Player",
-      "engine": "Godot 4.8 Forward+ · Blender 4.0.2 · 2K HD PBR",
+      "engine": "Godot 4.8 Forward+ \u00b7 Blender 4.0.2 \u00b7 2K HD PBR",
       "repository": {
         "owner": "JohnTheKraken",
         "repo": "crawl",
@@ -303,21 +410,66 @@
         "accentColor": "#d1842e"
       },
       "controls": [
-        { "keys": "WASD / Shift / Space", "action": "Move / Sprint / Jump / Climb 4 Boarding Ladders" },
-        { "keys": "Mouse / LMB", "action": "First-Person Look / Fire Crafted Weapon or 90° Tank-Slit Siege Cannon" },
-        { "keys": "F", "action": "Toggle Tactical Halogen Flashlight (On-Foot, Helm & Siege Cannon)" },
-        { "keys": "E", "action": "Sit at Helm, Climb Ladders, Flip Winch Levers, Weld Scaffolds, Repair Engine Room, Loot Corpses, Trade" },
-        { "keys": "C (In Helm Seat)", "action": "Toggle Upper Panoramic Bridge vs. Underbelly Chin Glass View" },
-        { "keys": "T", "action": "Emergency Field Hull Weld (+35 Hull)" },
-        { "keys": "G / I", "action": "Deploy Backpack on Ground / Open Tactical Rig & Corpse Loot Grid" },
-        { "keys": "R (In Inventory)", "action": "Rotate Held Multi-Cell Item (Shift+Click Quick-Transfer)" },
-        { "keys": "B", "action": "Open Deck Blueprints (Quarter-Walls, 90° Cannons, Solar, Houses, Armory, Smithy)" },
-        { "keys": "V", "action": "Switch Active Fuel Drive (Gasoline / Bio-Fuel / Solar / Fusion)" },
-        { "keys": "1-4", "action": "Switch Unlocked Crafted Weapons" },
-        { "keys": "W/S & A/D (At Helm)", "action": "Set Throttle Notch & Differential Track Steer" },
-        { "keys": "TAB", "action": "Basin Radar, Belly Engine Diagnostics, Multi-Fuel Bay, Chassis & Contracts" },
-        { "keys": "Q / C / X", "action": "Drink Water / Eat Food / Apply Field Medkit" },
-        { "keys": "F5 / H / M / ESC", "action": "Quick-Save / Crawler Foghorn / Mute Audio / Pause & 4-Tab Options Menu" }
+        {
+          "keys": "WASD / Shift / Space",
+          "action": "Move / Sprint / Jump / Climb 4 Boarding Ladders"
+        },
+        {
+          "keys": "Mouse / LMB",
+          "action": "First-Person Look / Fire Crafted Weapon or 90\u00b0 Tank-Slit Siege Cannon"
+        },
+        {
+          "keys": "F",
+          "action": "Toggle Tactical Halogen Flashlight (On-Foot, Helm & Siege Cannon)"
+        },
+        {
+          "keys": "E",
+          "action": "Sit at Helm, Climb Ladders, Flip Winch Levers, Weld Scaffolds, Repair Engine Room, Loot Corpses, Trade"
+        },
+        {
+          "keys": "C (In Helm Seat)",
+          "action": "Toggle Upper Panoramic Bridge vs. Underbelly Chin Glass View"
+        },
+        {
+          "keys": "T",
+          "action": "Emergency Field Hull Weld (+35 Hull)"
+        },
+        {
+          "keys": "G / I",
+          "action": "Deploy Backpack on Ground / Open Tactical Rig & Corpse Loot Grid"
+        },
+        {
+          "keys": "R (In Inventory)",
+          "action": "Rotate Held Multi-Cell Item (Shift+Click Quick-Transfer)"
+        },
+        {
+          "keys": "B",
+          "action": "Open Deck Blueprints (Quarter-Walls, 90\u00b0 Cannons, Solar, Houses, Armory, Smithy)"
+        },
+        {
+          "keys": "V",
+          "action": "Switch Active Fuel Drive (Gasoline / Bio-Fuel / Solar / Fusion)"
+        },
+        {
+          "keys": "1-4",
+          "action": "Switch Unlocked Crafted Weapons"
+        },
+        {
+          "keys": "W/S & A/D (At Helm)",
+          "action": "Set Throttle Notch & Differential Track Steer"
+        },
+        {
+          "keys": "TAB",
+          "action": "Basin Radar, Belly Engine Diagnostics, Multi-Fuel Bay, Chassis & Contracts"
+        },
+        {
+          "keys": "Q / C / X",
+          "action": "Drink Water / Eat Food / Apply Field Medkit"
+        },
+        {
+          "keys": "F5 / H / M / ESC",
+          "action": "Quick-Save / Crawler Foghorn / Mute Audio / Pause & 4-Tab Options Menu"
+        }
       ],
       "releaseNotes": [
         {
@@ -334,13 +486,13 @@
         {
           "version": "2.0.0",
           "date": "Colossal 4-Acre Crawler Redesign, Belly Engine Room & Next-Gen Physics",
-          "headline": "4-Acre War-Rig, Yellow Split-Level Bow Helm, Sea-of-Thieves Belly Engine Room, 90° Blue Siege Cannon, 4 Ladders & Corpse Looting",
+          "headline": "4-Acre War-Rig, Yellow Split-Level Bow Helm, Sea-of-Thieves Belly Engine Room, 90\u00b0 Blue Siege Cannon, 4 Ladders & Corpse Looting",
           "highlights": [
-            "Colossal 4-Acre Scale & Balanced 6.0m Underbelly Clearance: scaled the articulated platform to 128m × 128m (~4.05 sq acres) riding on Quad Articulated Tank Track Pods high enough to clear rolling dunes without scraping, while large >6.0m desert boulders physically crunch the underbelly keel, jolt the suspension, and damage the Belly Engine Room.",
+            "Colossal 4-Acre Scale & Balanced 6.0m Underbelly Clearance: scaled the articulated platform to 128m \u00d7 128m (~4.05 sq acres) riding on Quad Articulated Tank Track Pods high enough to clear rolling dunes without scraping, while large >6.0m desert boulders physically crunch the underbelly keel, jolt the suspension, and damage the Belly Engine Room.",
             "Yellow Split-Level Panoramic Bow Helm & Live 3D Radar: pushed forward to the bow with unobstructed glass views both above the deck floor and underneath through the cantilevered chin glass cupola ([C] perspective toggle inside the fitted Captain's Seat), two opposite top side doors, a live 3D marine-brass Radar Panel beside the seat, and a rear interior door descending into the Belly Engine Room.",
             "Sea-of-Thieves Belly Engine Room Maintenance: walkable under-deck Engine Room with 6 hands-on repair stations (Twin V16 Diesel Engines, High-Pressure Fuel Manifold, Hydraulic Track Gearbox, 2 Underbelly Keel Bulkheads) with pulsing alarm lighting, fire/breach VFX, and real speed/steering/fuel/hull penalties until repaired.",
-            "Colossal Blue 90° Siege Dome Cannon, 4 Ladders & Massive Stern Exhausts: weathered-blue armored siege dome cannon strictly clamped to ±45° (90° node sector with painted purple deck boundaries) and -12°..+38° pitch with ballistic HUD gauges; 4 steel boarding ladders (front 2 have deck winch levers to retract/lower for PvP boarding safety); twin massive aft-pluming stern exhausts active only on burnable Gasoline/Bio-Fuel while running.",
-            "Physical Corpse Looting & RigidBody3D Debris: fallen enemies no longer auto-grant loot — walk up to their physical corpses/wrecks to loot Tarkov salvage grids (with LOOT ALL), while explosions, kills, and boulder impacts launch real Godot RigidBody3D tumbling debris and dynamic camera trauma shake."
+            "Colossal Blue 90\u00b0 Siege Dome Cannon, 4 Ladders & Massive Stern Exhausts: weathered-blue armored siege dome cannon strictly clamped to \u00b145\u00b0 (90\u00b0 node sector with painted purple deck boundaries) and -12\u00b0..+38\u00b0 pitch with ballistic HUD gauges; 4 steel boarding ladders (front 2 have deck winch levers to retract/lower for PvP boarding safety); twin massive aft-pluming stern exhausts active only on burnable Gasoline/Bio-Fuel while running.",
+            "Physical Corpse Looting & RigidBody3D Debris: fallen enemies no longer auto-grant loot \u2014 walk up to their physical corpses/wrecks to loot Tarkov salvage grids (with LOOT ALL), while explosions, kills, and boulder impacts launch real Godot RigidBody3D tumbling debris and dynamic camera trauma shake."
           ]
         },
         {
@@ -355,11 +507,11 @@
         },
         {
           "version": "1.3.0",
-          "date": "Road Warrior × Waterworld 2K HD Overhaul",
-          "headline": "2048×2048 HD Salvage-Punk PBR Textures, Riveted Steel 2D HUD, Brass Radar Dial & 14 Illustrated Item Icons",
+          "date": "Road Warrior \u00d7 Waterworld 2K HD Overhaul",
+          "headline": "2048\u00d72048 HD Salvage-Punk PBR Textures, Riveted Steel 2D HUD, Brass Radar Dial & 14 Illustrated Item Icons",
           "highlights": [
-            "Upgraded all 20 seamless PBR material families (60 maps) to 2048×2048 HD Albedo + 2048×2048 HD OpenGL Normal maps inspired by Mad Max 2: The Road Warrior & Waterworld — welded oil-tanker patchwork hull steel, salt-scoured diamond-plate decks, Atoll corrugated scrap, Mariner stitched sailcloth, weathered driftwood planks, studded biker leather, bolted truck-tire rubber armor, bulldozer tank treads, chipped caution stripes, corroded marine brass, and Outback red sand/salt flats.",
-            "Overhauled all 2D art: 2560×1440 QHD Road Warrior × Waterworld War-Rig Hero Key Art (with matching Kraken Launcher hero & cover art), riveted weathered steel 9-patch HUD & modal frames, a corroded marine-brass basin radar dial with live sonar sweep, and 14 bespoke illustrated 2D HD Tarkov inventory item icons."
+            "Upgraded all 20 seamless PBR material families (60 maps) to 2048\u00d72048 HD Albedo + 2048\u00d72048 HD OpenGL Normal maps inspired by Mad Max 2: The Road Warrior & Waterworld \u2014 welded oil-tanker patchwork hull steel, salt-scoured diamond-plate decks, Atoll corrugated scrap, Mariner stitched sailcloth, weathered driftwood planks, studded biker leather, bolted truck-tire rubber armor, bulldozer tank treads, chipped caution stripes, corroded marine brass, and Outback red sand/salt flats.",
+            "Overhauled all 2D art: 2560\u00d71440 QHD Road Warrior \u00d7 Waterworld War-Rig Hero Key Art (with matching Kraken Launcher hero & cover art), riveted weathered steel 9-patch HUD & modal frames, a corroded marine-brass basin radar dial with live sonar sweep, and 14 bespoke illustrated 2D HD Tarkov inventory item icons."
           ]
         },
         {
@@ -368,7 +520,7 @@
           "headline": "Eliminated SFX Trigger Delay & Boosted Bass/Low-Mid Punch Across All 37 Sound Effects",
           "highlights": [
             "Eliminated audio delay completely: converted all 35 one-shot SFX to uncompressed 16-bit 44.1 kHz PCM WAV (zero OGG decode startup delay) with deterministic 2 ms transient-onset alignment, wired synchronous 0-frame audio event dispatch + immediate LMB firing + snappy walk-start footsteps, and set a 10 ms low-latency WASAPI audio buffer.",
-            "Boosted bass & warm low-mid body across every firearm, artillery cannon, explosion, steel/sand footstep, welding hammer, UI latch, diesel engine, and howling Arrakis wind — plus added a Master Bus 6-band Bass/Warmth EQ & Limiter to eliminate hollow thinness."
+            "Boosted bass & warm low-mid body across every firearm, artillery cannon, explosion, steel/sand footstep, welding hammer, UI latch, diesel engine, and howling Arrakis wind \u2014 plus added a Master Bus 6-band Bass/Warmth EQ & Limiter to eliminate hollow thinness."
           ]
         },
         {
@@ -383,10 +535,10 @@
         },
         {
           "version": "1.2.0",
-          "date": "Dune × S.T.A.L.K.E.R. Generative AI Art Overhaul",
+          "date": "Dune \u00d7 S.T.A.L.K.E.R. Generative AI Art Overhaul",
           "headline": "Finalized AI PBR Material Suite, Dark Overcast Arrakis Lighting, Sodium Deck Work-Lamps & AI Key Art",
           "highlights": [
-            "Rebuilt all 20 × 1024px seamless PBR material sets (60 Albedo + OpenGL Tangent Normal + Packed ORM maps) from finalized generative AI art inspired by Frank Herbert's Dune novel and S.T.A.L.K.E.R.'s bleak gritty realism — covering Arrakis dunes, Shield-Wall basalt/sandstone, oil-stained harvester steel, flaking riveted hull armor, forged caterpillar treads, brutalist bunker concrete, Fremen canvas, and obsidian Sand-Wurm chitin.",
+            "Rebuilt all 20 \u00d7 1024px seamless PBR material sets (60 Albedo + OpenGL Tangent Normal + Packed ORM maps) from finalized generative AI art inspired by Frank Herbert's Dune novel and S.T.A.L.K.E.R.'s bleak gritty realism \u2014 covering Arrakis dunes, Shield-Wall basalt/sandstone, oil-stained harvester steel, flaking riveted hull armor, forged caterpillar treads, brutalist bunker concrete, Fremen canvas, and obsidian Sand-Wurm chitin.",
             "Re-rendered the 2048px 32-bit Cycles HDRI into a dark, dust-choked overcast Arrakis sky and tuned Godot 4.8 Forward+ with desaturated ACES color grading, deeper SSAO, heavier volumetric dust haze, and glowing warm sodium-vapor work-lamps along the Crawler's hull corners, helm, and boarding ramp.",
             "Added full-bleed generative AI Title Screen key art (and matching Kraken Launcher artwork) paired with a darker S.T.A.L.K.E.R.-inspired charcoal-olive & oxidized-amber tactical HUD."
           ]
@@ -397,7 +549,7 @@
           "headline": "Terrain-Bending Modular Platform with Accordion Flex Seams & Live Bowing Suspension Tank Tracks",
           "highlights": [
             "Every (col, row) modular deck bay and the forward Helm Bow Apron now independently pitch, roll, and articulate over sweeping desert dunes, joined by mechanical Blender accordion bellows & hydraulic flex-seam hinges.",
-            "Replaced rigid track pods with 10–18 independently sprung hydraulic bogie carriages per side, telescoping chrome suspension pistons, spinning toothed drive/idler sprockets, and continuous live-deforming caterpillar track belts that bow and curve with the desert surface.",
+            "Replaced rigid track pods with 10\u201318 independently sprung hydraulic bogie carriages per side, telescoping chrome suspension pistons, spinning toothed drive/idler sprockets, and continuous live-deforming caterpillar track belts that bow and curve with the desert surface.",
             "Continuous bilinear flexing walking surface lets you run smoothly across bending flex seams while deck modules, backpacks, and tread sand wakes ride their articulated bays seamlessly."
           ]
         },
@@ -407,7 +559,7 @@
           "headline": "Full Native Windows Rebuild with SDFGI, Volumetric Fog, 1024px PBR+ORM+Normal Maps & 59 Beveled Blender Models",
           "highlights": [
             "Rebuilt natively on Godot 4.8 Forward+ (Vulkan/D3D12) with SDFGI global illumination, Volumetric Fog haboob sandstorms, SSAO/SSIL/SSR, ACES Filmic bloom, 4-cascade 4096px soft shadows, and a 2048px Cycles Nishita desert sky HDRI.",
-            "Upgraded all 20 PBR material families to 1024×1024 Albedo + OpenGL Normal + packed ORM (AO/Roughness/Metallic) maps and rebuilt all 59 Blender 4.0.2 .glb models with chamfered bevels and Cycles volumetric VFX.",
+            "Upgraded all 20 PBR material families to 1024\u00d71024 Albedo + OpenGL Normal + packed ORM (AO/Roughness/Metallic) maps and rebuilt all 59 Blender 4.0.2 .glb models with chamfered bevels and Cycles volumetric VFX.",
             "Retains 100% of Crawl mechanics (timed ~60s deck construction, 9 POIs + Champions, multi-fuel + solar, Tarkov deployable backpacks, physical wind-shelter raycasting, interact movement-halt) plus native [F5] JSON save/load."
           ]
         },
@@ -424,11 +576,11 @@
         {
           "version": "0.7.1",
           "date": "Physical Sandstorm Wind-Collision & Cover Shelter Update",
-          "headline": "Sandstorms Physically Collide with Rocks, Walls, Buildings & Crawler Hull — Duck Behind Cover to Stop Storm Damage",
+          "headline": "Sandstorms Physically Collide with Rocks, Walls, Buildings & Crawler Hull \u2014 Duck Behind Cover to Stop Storm Damage",
           "highlights": [
             "Replaced generic storm shelter with real upwind raycast physics: hide on the downwind (leeward) side of any desert boulder, sandstone mesa, wreck hull, town/fortress wall, outpost bunker, Bulwark Wall, deck building, or your colossal Crawler hull itself to block the haboob and immediately stop taking HP damage.",
-            "3D blowing sandstorm particles now physically collide with solid world objects, deck buildings, and the Crawler hull—slamming into upwind faces and casting visible calm wind-shadow pockets behind cover.",
-            "Added a live Wind Direction & Cover indicator on the Weather HUD (e.g. WIND BLOWING → SE · HIDE ON SE SIDE / SHELTERED · BEHIND COVER) plus muffled storm wind audio the moment you step behind cover."
+            "3D blowing sandstorm particles now physically collide with solid world objects, deck buildings, and the Crawler hull\u2014slamming into upwind faces and casting visible calm wind-shadow pockets behind cover.",
+            "Added a live Wind Direction & Cover indicator on the Weather HUD (e.g. WIND BLOWING \u2192 SE \u00b7 HIDE ON SE SIDE / SHELTERED \u00b7 BEHIND COVER) plus muffled storm wind audio the moment you step behind cover."
           ]
         },
         {
@@ -436,17 +588,17 @@
           "date": "Timed Building Construction, Sparse 9-POI Basin & Landmark Conquest Update",
           "headline": "~60-Second Timed Building Construction with Progress Bars, 25% Sparser POIs & Named Landmark Bosses",
           "highlights": [
-            "Overhauled deck construction into a tactile ~50–70 second timed build process: laying a blueprint erects 3D industrial scaffolding with pulsing amber strobes and a floating world-space progress gauge; weld at the site ([E]/[F]) with sparks, hammer audio, a live center-bottom progress bar, and rising 3D structure geometry (progress saves if you pause to fight, and canceling an unfinished blueprint refunds 100%).",
-            "Cut POI & open-desert cache density by another 25% (12 → 9 unique landmarks across the 7.2 km rolling-dune basin, 11 lone desert caches) with towering landmark signal columns and desert pennants so every landmark is a distinct expedition.",
-            "Transformed POIs into rewarding sites to explore and conquer: live POI Zone Objective Banners (Hostiles Remaining, Caches Looted, Threat Rating), named Boss Champions with glowing 3D Warlord crests & HUD Boss Health Bars (Warlord Korr, Scorch Captain Vex, Brood Matriarch, Jackal Gunner, Wreck-Baron), Garrison Conquest Bounties + Conqueror Vault Packs, Safe-Site Exploration Bonuses, cleared ✓ Radar/Compass markers, and a Landmark Field Log in [TAB]."
+            "Overhauled deck construction into a tactile ~50\u201370 second timed build process: laying a blueprint erects 3D industrial scaffolding with pulsing amber strobes and a floating world-space progress gauge; weld at the site ([E]/[F]) with sparks, hammer audio, a live center-bottom progress bar, and rising 3D structure geometry (progress saves if you pause to fight, and canceling an unfinished blueprint refunds 100%).",
+            "Cut POI & open-desert cache density by another 25% (12 \u2192 9 unique landmarks across the 7.2 km rolling-dune basin, 11 lone desert caches) with towering landmark signal columns and desert pennants so every landmark is a distinct expedition.",
+            "Transformed POIs into rewarding sites to explore and conquer: live POI Zone Objective Banners (Hostiles Remaining, Caches Looted, Threat Rating), named Boss Champions with glowing 3D Warlord crests & HUD Boss Health Bars (Warlord Korr, Scorch Captain Vex, Brood Matriarch, Jackal Gunner, Wreck-Baron), Garrison Conquest Bounties + Conqueror Vault Packs, Safe-Site Exploration Bonuses, cleared \u2713 Radar/Compass markers, and a Landmark Field Log in [TAB]."
           ]
         },
         {
           "version": "0.6.0",
           "date": "300% Megalithic Platform, Rolling Dunes & Sparse Desert Update",
-          "headline": "300%-Scale Landship (86m–158m), Dramatic Rolling Sand Dunes & 50% Sparser Landmarks",
+          "headline": "300%-Scale Landship (86m\u2013158m), Dramatic Rolling Sand Dunes & 50% Sparser Landmarks",
           "highlights": [
-            "Scaled the Crawler platform up 300% relative to the human-scale 1.75m player (16.5m deck height, 86m×86m starter rig up to 158m×158m Leviathan Sovereign, 11.5m-wide caterpillar treads, 2.2× monumental deck buildings, 14m steel avenues between modules, wide outer boulevards, and a 36m dune-adapting rear boarding ramp).",
+            "Scaled the Crawler platform up 300% relative to the human-scale 1.75m player (16.5m deck height, 86m\u00d786m starter rig up to 158m\u00d7158m Leviathan Sovereign, 11.5m-wide caterpillar treads, 2.2\u00d7 monumental deck buildings, 14m steel avenues between modules, wide outer boulevards, and a 36m dune-adapting rear boarding ramp).",
             "Sculpted dramatic rolling sand dunes, windward dune crests, high desert plateaus, and deep sunken valleys (~76m vertical floor relief) with 4-stop elevation terrain shading and crest-clearing Crawler pitch/roll suspension.",
             "Preserved the 7.2 km desert basin while cutting world POI, loot cache, mesa, and scenic prop density by 50% (12 rare landmarks across all 9 archetypes, 15 open-desert caches, 7 mesas, 75 props) so every discovery across the dunes feels genuinely rare."
           ]
@@ -456,9 +608,9 @@
           "date": "Colossal Scale, Deck Streets & Major Desert Towns Update",
           "headline": "+30% Colossal Platform with 4m Streets, +50% Vast 7.2 km Desert & Sprawling 120m Major Towns",
           "highlights": [
-            "Scaled the Crawler platform up ~30% relative to the player (5.8m deck height, enlarged caterpillar treads, taller exhausts & beacon mast, 28m×28m starter rig up to 53m×53m Mk V) with wide ~4.0m walkable steel streets between every building module and a ~4.0m outer perimeter promenade inside the deck railings.",
-            "Expanded desert vastness another +50% to a monumental 7.2 km × 7.2 km expanse (WORLD_RADIUS = 3600, 4.2 km camera draw distance, towering mesas) so open-dune crossings feel genuinely vast and landmarks feel rare.",
-            "Added 3 sprawling 120m × 120m walled Major Desert Towns (Ironspire Free City, Sunreach Grand Bazaar, Basalt Spire Metropolis) with cross-avenue boulevards, 52m City Radio Spires, Town Halls, Market Pavilions, Fuel Depots, Aquifer Water Towers, Taverns, Foundries, Trade Brokers, sandstorm shelter, and 7+ district caches—plus enlarged 68m Desert Fortresses."
+            "Scaled the Crawler platform up ~30% relative to the player (5.8m deck height, enlarged caterpillar treads, taller exhausts & beacon mast, 28m\u00d728m starter rig up to 53m\u00d753m Mk V) with wide ~4.0m walkable steel streets between every building module and a ~4.0m outer perimeter promenade inside the deck railings.",
+            "Expanded desert vastness another +50% to a monumental 7.2 km \u00d7 7.2 km expanse (WORLD_RADIUS = 3600, 4.2 km camera draw distance, towering mesas) so open-dune crossings feel genuinely vast and landmarks feel rare.",
+            "Added 3 sprawling 120m \u00d7 120m walled Major Desert Towns (Ironspire Free City, Sunreach Grand Bazaar, Basalt Spire Metropolis) with cross-avenue boulevards, 52m City Radio Spires, Town Halls, Market Pavilions, Fuel Depots, Aquifer Water Towers, Taverns, Foundries, Trade Brokers, sandstorm shelter, and 7+ district caches\u2014plus enlarged 68m Desert Fortresses."
           ]
         },
         {
@@ -466,7 +618,7 @@
           "date": "Multi-Fuel Engine, Solar Panels & Vast Scarce Desert Update",
           "headline": "Vast 4.8 km Desert, Scarce Gasoline, Multi-Fuel Adapters, Solar Panel Arrays & Food Survival",
           "highlights": [
-            "Expanded the desert basin over 3× in diameter to a vast, lonely 4.8 km × 4.8 km wasteland populated with 21 widely spaced Points of Interest: Dead Caravans, Raid Leftovers, Desert Fortresses, Bandit Camps, Natural Rock Caves (natural sandstorm shelter), Derelict Wrecks, Oases, and Frontier Outposts.",
+            "Expanded the desert basin over 3\u00d7 in diameter to a vast, lonely 4.8 km \u00d7 4.8 km wasteland populated with 21 widely spaced Points of Interest: Dead Caravans, Raid Leftovers, Desert Fortresses, Bandit Camps, Natural Rock Caves (natural sandstorm shelter), Derelict Wrecks, Oases, and Frontier Outposts.",
             "Overhauled Crawler propulsion into a Multi-Fuel Engine: starts on scarce Gasoline (scavenge or craft), construct Solar Panel Arrays on deck plots to unlock Solar Electric Drive (Level 1 powers lowest CREEP speed on sunlight with zero gasoline burn; 2+ unlock CRUISE), and adapt your engine in the Engine Bay [TAB] to run on Bio-Fuel or Relic Fusion ([V] to switch drives).",
             "Added Food / Nutrition survival ([C] Eat Food, Ration Crates, Stalker/Wurm meat drops, Trade Rations) alongside Hydration and scarce Fuel so every long-distance expedition requires planning around desert POIs."
           ]
@@ -476,9 +628,9 @@
           "date": "Deployable Backpack & Tarkov Grid Inventory Update",
           "headline": "Tarkov-Style 2D Grid Inventory, Physical Deployable 3D Backpacks & Deck Cargo Offload",
           "highlights": [
-            "Added a Tarkov-style 2D grid inventory system with multi-cell rotatable items (2×2 Salvage Steel & Diesel Jerrycans, 3×1 Desert Timber, 2×1 Alloy Ingots, 1×2 Canvas Cloth & Medkits, 2×2 Relics, 1×1 Flasks & Ammo), Shift+Click quick-packing, item weight, and 4×1 Belt Pockets.",
+            "Added a Tarkov-style 2D grid inventory system with multi-cell rotatable items (2\u00d72 Salvage Steel & Diesel Jerrycans, 3\u00d71 Desert Timber, 2\u00d71 Alloy Ingots, 1\u00d72 Canvas Cloth & Medkits, 2\u00d72 Relics, 1\u00d71 Flasks & Ammo), Shift+Click quick-packing, item weight, and 4\u00d71 Belt Pockets.",
             "Backpacks are physically deployable 3D rucksacks ([G] to drop onto the desert sand or onto your moving Crawler deck, [E] to open/pack loot or strap back onto your back), with compass PACK beacons and +5% agility when fighting unencumbered.",
-            "Built on a portable container architecture ready for future PvP pack looting—with 3 abandoned desert backpacks (up to 6×5 Hauler and 7×6 Expedition packs) you can loot or swap into right now, plus a Deck Cargo Intake Locker beside the rear ramp to offload packed salvage into Crawler Stores."
+            "Built on a portable container architecture ready for future PvP pack looting\u2014with 3 abandoned desert backpacks (up to 6\u00d75 Hauler and 7\u00d76 Expedition packs) you can loot or swap into right now, plus a Deck Cargo Intake Locker beside the rear ramp to offload packed salvage into Crawler Stores."
           ]
         },
         {
@@ -496,7 +648,7 @@
           "date": "Plot Building, Wall Defense, Armory & Smithy Update",
           "headline": "Scavenged Plot Construction, Physical Blocking Walls, Crew House, Armory & Smithy",
           "highlights": [
-            "Added direct on-plot building ([E] on any empty 10m×10m deck plot or [B] Deck Architect) powered by scavenged Scrap, Desert Timber, Hardened Alloy, and Woven Cloth caches.",
+            "Added direct on-plot building ([E] on any empty 10m\u00d710m deck plot or [B] Deck Architect) powered by scavenged Scrap, Desert Timber, Hardened Alloy, and Woven Cloth caches.",
             "Added 3 new interactive buildings: Crew House (rest for HP/Water/Stamina recovery + 3-minute Well-Rested buff), Armory (craft 4 weapons with unique 3D viewmodels: Scrap Carbine, Dune Scattergun, Rail Lance Rifle, Sun-Core Plasma Repeater + ammo), and Smithy Forge (forge 4 Armor tiers, Reinforced Hull Plating & structure repairs).",
             "Bulwark Walls now physically intercept and block incoming Raider & Skiff projectiles along their rotated edge, shielding you and buildings behind them with metallic spark deflections and repairable wall HP."
           ]
@@ -504,10 +656,10 @@
         {
           "version": "0.1.0",
           "date": "Initial Release",
-          "headline": "Colossal 2×2→4×4 Modular Crawler, Moving-Platform FPS, Survival & Sandstorms",
+          "headline": "Colossal 2\u00d72\u21924\u00d74 Modular Crawler, Moving-Platform FPS, Survival & Sandstorms",
           "highlights": [
-            "Building-scale tracked desert Crawler (10m×10m plots, 4.4m deck height, rear boarding ramp, animated treads, diesel exhaust plumes) with seamless moving-platform first-person traversal so you can set throttle and raid wrecks on foot while your rig creeps forward.",
-            "Constructible deck modules (Manual/Auto Deck Cannon, Bulwark Wall, Medical Center, Moisture Condenser, Fuel Refinery, Cargo Silo) plus 5 Chassis Expansion tiers from 2×2 Sand Mule up to 4×4 Leviathan Sovereign.",
+            "Building-scale tracked desert Crawler (10m\u00d710m plots, 4.4m deck height, rear boarding ramp, animated treads, diesel exhaust plumes) with seamless moving-platform first-person traversal so you can set throttle and raid wrecks on foot while your rig creeps forward.",
+            "Constructible deck modules (Manual/Auto Deck Cannon, Bulwark Wall, Medical Center, Moisture Condenser, Fuel Refinery, Cargo Silo) plus 5 Chassis Expansion tiers from 2\u00d72 Sand Mule up to 4\u00d74 Leviathan Sovereign.",
             "Focused desert survival simulation featuring Hydration/Water, Diesel Fuel, Hull Integrity, Haboob Sandstorms, Outpost trading, Contracts, Raiders, Sand-Skiffs, Dune Stalkers, and an apex Sand Wurm."
           ]
         }
@@ -516,14 +668,19 @@
     {
       "id": "red-dust",
       "title": "RED DUST",
-      "subtitle": "Chapter I · The Penitentiary Escape",
-      "tagline": "1834 Colonial Australia third-person outlaw action-adventure — break your leg irons, escape Point Tasman Penitentiary, and fight for freedom from absolute zero.",
+      "subtitle": "Chapter I \u00b7 The Penitentiary Escape",
+      "tagline": "1834 Colonial Australia third-person outlaw action-adventure \u2014 break your leg irons, escape Point Tasman Penitentiary, and fight for freedom from absolute zero.",
       "description": "Transported to Van Diemen's Land in chains for a crime pinned on you, wake in Cellblock D of Point Tasman Coastal Penitentiary as a storm squall rolls off the Tasman Sea. Pick your cell padlock, shatter your noisy iron leg shackles on the West Smithy anvil, outwit British Redcoat sentries and sweeping watchtower searchlights, steal a Colonial Bushman disguise and silver shillings, crank the North Portcullis, and vanish into the Tasmanian eucalyptus bushland.",
       "version": "0.1.0",
       "stage": "Prototype",
-      "genres": ["Action-Adventure", "Stealth", "3D", "Frontier"],
+      "genres": [
+        "Action-Adventure",
+        "Stealth",
+        "3D",
+        "Frontier"
+      ],
       "players": "Single-Player",
-      "engine": "Three.js 0.188 · Vite 6 · TypeScript",
+      "engine": "Three.js 0.188 \u00b7 Vite 6 \u00b7 TypeScript",
       "repository": {
         "owner": "JohnTheKraken",
         "repo": "red-dust",
@@ -544,23 +701,56 @@
         "accentColor": "#d9532f"
       },
       "controls": [
-        { "keys": "WASD", "action": "Move Jack Mercer" },
-        { "keys": "Mouse / ← →", "action": "Over-the-Shoulder Camera Look" },
-        { "keys": "Shift / C", "action": "Sprint / Stealth Crouch" },
-        { "keys": "E", "action": "Interact / Lockpick / Break Irons / Hide in Cart / Winch" },
-        { "keys": "F", "action": "Silent Takedown (Behind Unaware Guard)" },
-        { "keys": "LMB", "action": "Melee Brawl / Blacksmith Hammer Strike" },
-        { "keys": "Hold RMB", "action": "Frontier Focus (Eagle Eye Highlights)" },
-        { "keys": "Q", "action": "Toss Pebble Distraction" },
-        { "keys": "H", "action": "Consume Rum & Jerky Ration" },
-        { "keys": "TAB / J", "action": "Outlaw Journal & Satchel" },
-        { "keys": "ESC", "action": "Pause & Settings" }
+        {
+          "keys": "WASD",
+          "action": "Move Jack Mercer"
+        },
+        {
+          "keys": "Mouse / \u2190 \u2192",
+          "action": "Over-the-Shoulder Camera Look"
+        },
+        {
+          "keys": "Shift / C",
+          "action": "Sprint / Stealth Crouch"
+        },
+        {
+          "keys": "E",
+          "action": "Interact / Lockpick / Break Irons / Hide in Cart / Winch"
+        },
+        {
+          "keys": "F",
+          "action": "Silent Takedown (Behind Unaware Guard)"
+        },
+        {
+          "keys": "LMB",
+          "action": "Melee Brawl / Blacksmith Hammer Strike"
+        },
+        {
+          "keys": "Hold RMB",
+          "action": "Frontier Focus (Eagle Eye Highlights)"
+        },
+        {
+          "keys": "Q",
+          "action": "Toss Pebble Distraction"
+        },
+        {
+          "keys": "H",
+          "action": "Consume Rum & Jerky Ration"
+        },
+        {
+          "keys": "TAB / J",
+          "action": "Outlaw Journal & Satchel"
+        },
+        {
+          "keys": "ESC",
+          "action": "Pause & Settings"
+        }
       ],
       "releaseNotes": [
         {
           "version": "0.1.0",
           "date": "Initial Release",
-          "headline": "Chapter I — Point Tasman Coastal Sandstone Penitentiary Breakout",
+          "headline": "Chapter I \u2014 Point Tasman Coastal Sandstone Penitentiary Breakout",
           "highlights": [
             "Playable 1834 Van Diemen's Land coastal sandstone penitentiary: Cellblock D, Quarry Courtyard, glowing Prison Smithy, Quartermaster's Shed, sweeping Watchtower searchlights, Warden's Gatehouse Portcullis, sea cliffs, and eucalyptus bushland.",
             "Tactile leg-iron mechanics (slowed & noisy until shattered on the Smithy anvil), stealable Colonial Bushman disguise, pebble distractions, hay-cart & tree-fern stealth cover, silent takedowns, and Redcoat musket patrols.",
@@ -573,13 +763,18 @@
       "id": "grocery-bird",
       "title": "GROCERY BIRD",
       "subtitle": "Supermarket Bird Survival",
-      "tagline": "3D third-person supermarket bird survival — soar through warm aisles and rafters, scavenge bakery treats, weave hidden nests, and dodge security trying to shoo you back into the winter blizzard.",
-      "description": "It's -12°C outside in a howling winter blizzard, and you've slipped through the sliding glass doors of Mega Mart. Pick your species—House Sparrow, City Pigeon, Clever Crow, or Bold Seagull—then fly freely between towering stocked aisles, warm bakery ovens, produce crates, and high steel rafters. Charm nice shoppers for tossed crumbs, haul twigs, twine, tissue, and shiny coins up to build a 4-tier Grand Rafter Sanctuary, and outsmart grumpy shoppers and net-wielding security guards trying to shoo you back out into the cold world.",
+      "tagline": "3D third-person supermarket bird survival \u2014 soar through warm aisles and rafters, scavenge bakery treats, weave hidden nests, and dodge security trying to shoo you back into the winter blizzard.",
+      "description": "It's -12\u00b0C outside in a howling winter blizzard, and you've slipped through the sliding glass doors of Mega Mart. Pick your species\u2014House Sparrow, City Pigeon, Clever Crow, or Bold Seagull\u2014then fly freely between towering stocked aisles, warm bakery ovens, produce crates, and high steel rafters. Charm nice shoppers for tossed crumbs, haul twigs, twine, tissue, and shiny coins up to build a 4-tier Grand Rafter Sanctuary, and outsmart grumpy shoppers and net-wielding security guards trying to shoo you back out into the cold world.",
       "version": "0.1.0",
       "stage": "Prototype",
-      "genres": ["Survival", "Cozy-Chaotic", "3D", "Stealth"],
+      "genres": [
+        "Survival",
+        "Cozy-Chaotic",
+        "3D",
+        "Stealth"
+      ],
       "players": "Single-Player",
-      "engine": "Three.js 0.188 · Vite 6 · TypeScript",
+      "engine": "Three.js 0.188 \u00b7 Vite 6 \u00b7 TypeScript",
       "repository": {
         "owner": "JohnTheKraken",
         "repo": "grocery-bird",
@@ -600,15 +795,42 @@
         "accentColor": "#e59029"
       },
       "controls": [
-        { "keys": "WASD", "action": "Hop on Shelves / Steer Flight" },
-        { "keys": "Space", "action": "Take Off / Flap Wings Upward" },
-        { "keys": "Shift", "action": "Tuck Wings & Dive / Swoop Fast" },
-        { "keys": "Mouse / ← →", "action": "Third-Person Orbit Camera Look" },
-        { "keys": "E", "action": "Eat Food / Grab Nest Material / Build Nest / Snatch Cart" },
-        { "keys": "R", "action": "Carry Food in Beak / Eat Carried Snack" },
-        { "keys": "Q / RMB", "action": "Chirp (Charm Nice Shoppers) or Caw (Lure Guards)" },
-        { "keys": "T / F", "action": "Sleep Until Morning / Eat from Nest Stash" },
-        { "keys": "M / ESC", "action": "Mute Audio / Pause" }
+        {
+          "keys": "WASD",
+          "action": "Hop on Shelves / Steer Flight"
+        },
+        {
+          "keys": "Space",
+          "action": "Take Off / Flap Wings Upward"
+        },
+        {
+          "keys": "Shift",
+          "action": "Tuck Wings & Dive / Swoop Fast"
+        },
+        {
+          "keys": "Mouse / \u2190 \u2192",
+          "action": "Third-Person Orbit Camera Look"
+        },
+        {
+          "keys": "E",
+          "action": "Eat Food / Grab Nest Material / Build Nest / Snatch Cart"
+        },
+        {
+          "keys": "R",
+          "action": "Carry Food in Beak / Eat Carried Snack"
+        },
+        {
+          "keys": "Q / RMB",
+          "action": "Chirp (Charm Nice Shoppers) or Caw (Lure Guards)"
+        },
+        {
+          "keys": "T / F",
+          "action": "Sleep Until Morning / Eat from Nest Stash"
+        },
+        {
+          "keys": "M / ESC",
+          "action": "Mute Audio / Pause"
+        }
       ],
       "releaseNotes": [
         {
@@ -616,8 +838,8 @@
           "date": "Initial Release",
           "headline": "4 Playable Bird Species, Full 3D Mega Mart & Winter Blizzard, 4-Tier Rafter Nests, Shoppers & Security Net Chases",
           "highlights": [
-            "Play as House Sparrow, City Pigeon, Clever Crow, or Bold Seagull—each with distinct 3D articulated plumage, procedural Web Audio calls, flight agility, stealth, warmth insulation, carry capacity, and unique perks (cart snatching, guard-luring caws, shopper charm).",
-            "Full 3D Mega Mart interior (Warm Bakery, Produce Market & Pergola, Deli Counter, 4 Grocery Aisles with illuminated signs, Chilled Frozen Foods, Floral & Craft Corner, Checkouts, Upper Steel Rafters & Warm HVAC Ducts) plus automatic sliding glass doors and a secret upper louver vent opening to a -12°C snowy winter parking lot.",
+            "Play as House Sparrow, City Pigeon, Clever Crow, or Bold Seagull\u2014each with distinct 3D articulated plumage, procedural Web Audio calls, flight agility, stealth, warmth insulation, carry capacity, and unique perks (cart snatching, guard-luring caws, shopper charm).",
+            "Full 3D Mega Mart interior (Warm Bakery, Produce Market & Pergola, Deli Counter, 4 Grocery Aisles with illuminated signs, Chilled Frozen Foods, Floral & Craft Corner, Checkouts, Upper Steel Rafters & Warm HVAC Ducts) plus automatic sliding glass doors and a secret upper louver vent opening to a -12\u00b0C snowy winter parking lot.",
             "Dynamic Nice/Neutral/Mean shoppers, 4-tier elevated shelter & nest building with food stash and overnight sleeping, live store radar minimap, and Security Guards armed with bird-catcher nets who chase and shoo you back out into the freezing cold."
           ]
         }
@@ -631,9 +853,14 @@
       "description": "Tee off across all 18 real-distance holes (Par 54, 5,152 ft) of Orangevale, California's iconic Shady Oaks Disc Golf Course rendered as a joyful 3D PaRappa the Rapper paper-cutout diorama built from 100% generative AI art. Shape backhand and forehand hyzer/anhyzer lines past sprawling California Valley Oaks, the Final 9 Pro Shop, wooden creek footbridges, Harry's Hill, Mando Right, and the Amphitheater Hazard. Charge your Groove meter through floating Star Rings, unleash rainbow Zone Super Shots, and tap mid-air Air Curl boosts straight into rattling Mach-X chains!",
       "version": "0.1.2",
       "stage": "Prototype",
-      "genres": ["Sports", "Arcade", "3D", "Disc Golf"],
+      "genres": [
+        "Sports",
+        "Arcade",
+        "3D",
+        "Disc Golf"
+      ],
       "players": "Single-Player",
-      "engine": "Three.js 0.172 · Vite 6 · Generative AI Art",
+      "engine": "Three.js 0.172 \u00b7 Vite 6 \u00b7 Generative AI Art",
       "repository": {
         "owner": "JohnTheKraken",
         "repo": "shady-oaks-disc-jam",
@@ -654,15 +881,42 @@
         "accentColor": "#ff6b2c"
       },
       "controls": [
-        { "keys": "A / D / ← → / Drag", "action": "Rotate Aim Around Tee or Lie" },
-        { "keys": "Scroll Wheel / + -", "action": "Smooth Camera Zoom In / Out" },
-        { "keys": "Q / E", "action": "Adjust Hyzer / Anhyzer Release Tilt" },
-        { "keys": "Drag ↓→↑ / Hold Space", "action": "Tiger Woods True-Swing or Rhythm Snap Throw" },
-        { "keys": "1 – 4", "action": "Swap Disc (Sun Blazer, Shady Hawk, Creek Frog, Chain Jammer)" },
-        { "keys": "C / R", "action": "Toggle Scout Pin Camera / Reset Aim to Pin" },
-        { "keys": "Z", "action": "Activate ★ Zone Super Shot (50% Groove)" },
-        { "keys": "Mid-Air A / D / Space", "action": "Tiger Woods Air Curl & Turbo Boost" },
-        { "keys": "ESC / ⚙️", "action": "Settings (Max Camera Zoom Distance & Audio)" }
+        {
+          "keys": "A / D / \u2190 \u2192 / Drag",
+          "action": "Rotate Aim Around Tee or Lie"
+        },
+        {
+          "keys": "Scroll Wheel / + -",
+          "action": "Smooth Camera Zoom In / Out"
+        },
+        {
+          "keys": "Q / E",
+          "action": "Adjust Hyzer / Anhyzer Release Tilt"
+        },
+        {
+          "keys": "Drag \u2193\u2192\u2191 / Hold Space",
+          "action": "Tiger Woods True-Swing or Rhythm Snap Throw"
+        },
+        {
+          "keys": "1 \u2013 4",
+          "action": "Swap Disc (Sun Blazer, Shady Hawk, Creek Frog, Chain Jammer)"
+        },
+        {
+          "keys": "C / R",
+          "action": "Toggle Scout Pin Camera / Reset Aim to Pin"
+        },
+        {
+          "keys": "Z",
+          "action": "Activate \u2605 Zone Super Shot (50% Groove)"
+        },
+        {
+          "keys": "Mid-Air A / D / Space",
+          "action": "Tiger Woods Air Curl & Turbo Boost"
+        },
+        {
+          "keys": "ESC / \u2699\ufe0f",
+          "action": "Settings (Max Camera Zoom Distance & Audio)"
+        }
       ],
       "releaseNotes": [
         {
@@ -671,7 +925,7 @@
           "headline": "World of Warcraft-Style Scroll Wheel Camera Zoom & In-Game Settings Modal",
           "highlights": [
             "Added smooth mouse scroll-wheel camera zoom (plus + / - keys) across behind-the-golfer aiming, Scout Pin, disc chase-cam, and victory orbit cameras with a transient zoom readout.",
-            "Added an in-game Settings modal (⚙️ button or ESC) featuring a persisted Max Camera Zoom Distance slider (1.2x Close up to 4.0x WoW Max bird's-eye view), Scroll Zoom Speed slider, Invert Scroll toggle, Reset Zoom button, and Groove Music / SFX toggles."
+            "Added an in-game Settings modal (\u2699\ufe0f button or ESC) featuring a persisted Max Camera Zoom Distance slider (1.2x Close up to 4.0x WoW Max bird's-eye view), Scroll Zoom Speed slider, Invert Scroll toggle, Reset Zoom button, and Groove Music / SFX toggles."
           ]
         },
         {
@@ -688,9 +942,9 @@
           "date": "Initial Release",
           "headline": "18-Hole Orangevale Shady Oaks Course, 100% Generative AI PaRappa Cutout Art & Mario Tennis Action",
           "highlights": [
-            "Playable 18-hole Shady Oaks Disc Golf Course (Orangevale, CA — Par 54, 5,152 ft) with Final 9 Pro Shop, Valley & Live Oaks, animated turquoise creek & arched wooden footbridges, Harry's Hill (#7), Mando Right (#8), and Amphitheater Hazard (#9).",
+            "Playable 18-hole Shady Oaks Disc Golf Course (Orangevale, CA \u2014 Par 54, 5,152 ft) with Final 9 Pro Shop, Valley & Live Oaks, animated turquoise creek & arched wooden footbridges, Harry's Hill (#7), Mando Right (#8), and Amphitheater Hazard (#9).",
             "100% AI-generated PaRappa-style paper-cutout art & animations: 8 golfer poses with paper-flip turns and beat-bounce, 4 custom disc stamps, Mach-X baskets with bursting chain frames, cheering squirrel/dog/frog/duck spectators, and Orangevale sky panorama.",
-            "Tiger Woods True-Swing / Hold-Release snap meter, Scout Pin camera, Hyzer/Anhyzer & Backhand/Forehand shaping, plus Mario Tennis Flat Laser, Hyzer Spike, S-Curve Flex, 50% Groove ★ Super Shots, floating Star Rings, mid-air Air Curl boosts, and funky 112 BPM Web Audio synth groove."
+            "Tiger Woods True-Swing / Hold-Release snap meter, Scout Pin camera, Hyzer/Anhyzer & Backhand/Forehand shaping, plus Mario Tennis Flat Laser, Hyzer Spike, S-Curve Flex, 50% Groove \u2605 Super Shots, floating Star Rings, mid-air Air Curl boosts, and funky 112 BPM Web Audio synth groove."
           ]
         }
       ]
@@ -698,14 +952,19 @@
     {
       "id": "chop-chop",
       "title": "CHOP CHOP!",
-      "subtitle": "Cute Neon Fuzz · Hellish Slaughter",
+      "subtitle": "Cute Neon Fuzz \u00b7 Hellish Slaughter",
       "tagline": "Cute neon Blender-furry mutant beans with ridiculous eye sets racing across a fiery UE5-style Hell obstacle course suspended over molten lava pits!",
-      "description": "Drop into a volcanic Hell canyon suspended by heavy chains high above billowing red-lit smoke clouds, sheer basalt cliffs, and rising fire embers! Customize an adorable, blazingly neon furry jelly-bean covered in Blender-style hair with ridiculous eye sets (1 Giant Eye, 8 Spider Eyes, Side-of-Head Eyes, or 3 Goofy Eyes) and mutant bodies (Classic, Two-Headed, or Siamese Twins) — then survive forged hell-iron nail-bats, molten-track buzzsaws, gothic guillotines, oscillating moving platforms, vertical elevators, and war-grinder drums across 6 escalating courses, culminating in Trinity Crown Clash where 3 equidistant starting arms race inward to claim the center Crown!",
+      "description": "Drop into a volcanic Hell canyon suspended by heavy chains high above billowing red-lit smoke clouds, sheer basalt cliffs, and rising fire embers! Customize an adorable, blazingly neon furry jelly-bean covered in Blender-style hair with ridiculous eye sets (1 Giant Eye, 8 Spider Eyes, Side-of-Head Eyes, or 3 Goofy Eyes) and mutant bodies (Classic, Two-Headed, or Siamese Twins) \u2014 then survive forged hell-iron nail-bats, molten-track buzzsaws, gothic guillotines, oscillating moving platforms, vertical elevators, and war-grinder drums across 6 escalating courses, culminating in Trinity Crown Clash where 3 equidistant starting arms race inward to claim the center Crown!",
       "version": "0.3.0",
       "stage": "Prototype",
-      "genres": ["Party", "Obstacle Course", "3D", "Cartoon Gore"],
+      "genres": [
+        "Party",
+        "Obstacle Course",
+        "3D",
+        "Cartoon Gore"
+      ],
       "players": "Single-Player",
-      "engine": "Three.js 0.188 · Vite 6 · TypeScript",
+      "engine": "Three.js 0.188 \u00b7 Vite 6 \u00b7 TypeScript",
       "repository": {
         "owner": "JohnTheKraken",
         "repo": "chop-chop",
@@ -726,13 +985,34 @@
         "accentColor": "#ff3b1f"
       },
       "controls": [
-        { "keys": "WASD / Arrows", "action": "Run & Steer Neon Furry Bean" },
-        { "keys": "Space", "action": "Jump (Coyote Time & Buffer)" },
-        { "keys": "Shift / Ctrl / LMB", "action": "Belly-Flop Dive Lunge" },
-        { "keys": "F / RMB", "action": "Shove Rival Beans into Blades" },
-        { "keys": "Mouse Drag / Q E", "action": "Third-Person Orbit Camera" },
-        { "keys": "R", "action": "Quick Respawn at Last Hellgate" },
-        { "keys": "M / ESC", "action": "Mute Audio / Pause & Gore Settings" }
+        {
+          "keys": "WASD / Arrows",
+          "action": "Run & Steer Neon Furry Bean"
+        },
+        {
+          "keys": "Space",
+          "action": "Jump (Coyote Time & Buffer)"
+        },
+        {
+          "keys": "Shift / Ctrl / LMB",
+          "action": "Belly-Flop Dive Lunge"
+        },
+        {
+          "keys": "F / RMB",
+          "action": "Shove Rival Beans into Blades"
+        },
+        {
+          "keys": "Mouse Drag / Q E",
+          "action": "Third-Person Orbit Camera"
+        },
+        {
+          "keys": "R",
+          "action": "Quick Respawn at Last Hellgate"
+        },
+        {
+          "keys": "M / ESC",
+          "action": "Mute Audio / Pause & Gore Settings"
+        }
       ],
       "releaseNotes": [
         {
@@ -742,7 +1022,7 @@
           "highlights": [
             "Round 4 (Obsidian Hopscotch): Harder parkour featuring staggered narrow stepping pillars, 4 horizontally oscillating sliding stone platforms under swinging battle-axes, twin parallel narrow balance catwalks, and double volcanic geyser saw-gaps.",
             "Round 5 (Abyssal Nightmare): Extreme parkour with tight zig-zagging pads, vertical bobbing elevator slabs, fast counter-sliding bridges under triple pendulums, narrow reverse-conveyor guillotine/crusher gauntlet, crossing mid-air saws, and a final moving slider leap.",
-            "Round 6 (Trinity Crown Clash): 20 contestants spawn across 3 equal-distance starting pads spaced 120° apart (122m from center) and race inward simultaneously along three identical hell-parkour arms converging on a central spinning Molten Crown Arena!"
+            "Round 6 (Trinity Crown Clash): 20 contestants spawn across 3 equal-distance starting pads spaced 120\u00b0 apart (122m from center) and race inward simultaneously along three identical hell-parkour arms converging on a central spinning Molten Crown Arena!"
           ]
         },
         {
@@ -783,9 +1063,14 @@
       "description": "Step into a sunlit Kyoto wooden foot sanctuary and master the art of traditional Japanese foot massage and ashitsubo reflexology using intuitive mouse-movement physics. Swirl steaming hinoki herbal footbaths, pat dry with warm cotton towels, glide fragrant camellia oils in long effleurage strokes, knead stubborn muscle knots with tight circular mouse motions while tuning pressure with your scroll wheel, pulse glowing meridian acupressure points, stretch all 10 articulated toes, and finish with heated Mt. Fuji basalt stones. Earn Yen and affection hearts across 4 anime guests to unlock spa shop upgrades, or unwind anytime in Free Relaxation sandbox mode.",
       "version": "1.0.1",
       "stage": "Release",
-      "genres": ["Simulation", "Cozy", "Anime", "3D"],
+      "genres": [
+        "Simulation",
+        "Cozy",
+        "Anime",
+        "3D"
+      ],
       "players": "Single-Player",
-      "engine": "Godot 4.8 Forward+ · Blender 4.0 · MakeHuman CC0",
+      "engine": "Godot 4.8 Forward+ \u00b7 Blender 4.0 \u00b7 MakeHuman CC0",
       "repository": {
         "owner": "JohnTheKraken",
         "repo": "sakura-sole-spa",
@@ -808,14 +1093,38 @@
         "accentColor": "#e26d93"
       },
       "controls": [
-        { "keys": "Hold LMB & Move", "action": "Swirl Bath, Glide Oil, Knead Circles, Hold Shiatsu Points, or Stretch Toes" },
-        { "keys": "Scroll Wheel / ↑ ↓", "action": "Tune Pressure (Feather → Gentle → Firm → Deep Shiatsu)" },
-        { "keys": "Hold RMB", "action": "Temporary Deep Shiatsu Pressure Boost" },
-        { "keys": "F", "action": "Smooth 3D Flip Between Sole (Plantar) & Top (Instep) View" },
-        { "keys": "V", "action": "Toggle 3D Spa-Chair Perspective Angle & Subtle Parallax" },
-        { "keys": "T", "action": "Toggle Therapist Sense (Meridian & Knot Vision)" },
-        { "keys": "1 – 8", "action": "Switch Active Spa Tool" },
-        { "keys": "M", "action": "Mute / Unmute Kyoto Spa Soundscape" }
+        {
+          "keys": "Hold LMB & Move",
+          "action": "Swirl Bath, Glide Oil, Knead Circles, Hold Shiatsu Points, or Stretch Toes"
+        },
+        {
+          "keys": "Scroll Wheel / \u2191 \u2193",
+          "action": "Tune Pressure (Feather \u2192 Gentle \u2192 Firm \u2192 Deep Shiatsu)"
+        },
+        {
+          "keys": "Hold RMB",
+          "action": "Temporary Deep Shiatsu Pressure Boost"
+        },
+        {
+          "keys": "F",
+          "action": "Smooth 3D Flip Between Sole (Plantar) & Top (Instep) View"
+        },
+        {
+          "keys": "V",
+          "action": "Toggle 3D Spa-Chair Perspective Angle & Subtle Parallax"
+        },
+        {
+          "keys": "T",
+          "action": "Toggle Therapist Sense (Meridian & Knot Vision)"
+        },
+        {
+          "keys": "1 \u2013 8",
+          "action": "Switch Active Spa Tool"
+        },
+        {
+          "keys": "M",
+          "action": "Mute / Unmute Kyoto Spa Soundscape"
+        }
       ],
       "releaseNotes": [
         {
@@ -823,7 +1132,7 @@
           "date": "Windows Startup Crash Fix & Forward+ Studio Polish",
           "headline": "Fixed Post-Splash Startup Crash, Balanced Kyoto Studio Lighting & Fixed Sole-View Towel Clipping",
           "highlights": [
-            "Fixed the immediate Windows crash after the Godot boot splash caused by the hidden 3D SubViewport shrinking to 1×1 while on the Lobby screen and triggering a Forward+ SSAO mipmap allocation failure; the 3D SubViewport now stays disabled on the Lobby and whenever the window is minimized or resized tiny.",
+            "Fixed the immediate Windows crash after the Godot boot splash caused by the hidden 3D SubViewport shrinking to 1\u00d71 while on the Lobby screen and triggering a Forward+ SSAO mipmap allocation failure; the 3D SubViewport now stays disabled on the Lobby and whenever the window is minimized or resized tiny.",
             "Balanced the Kyoto studio 3-point lighting, ACES tonemap exposure, and dermal SSS depth so fair porcelain and golden-tan skin tones show rich arch/toe-cleft depth, rosy blush, and glossy gel nails without highlight washout.",
             "Moved the linen spa towel backdrop deeper behind the feet so lower legs never clip through the towel in Sole View, and added clean audio stream teardown on exit."
           ]
@@ -834,7 +1143,7 @@
           "headline": "Native Windows SakuraSoleSpa.exe with Real MakeHuman/MPFB2 3D Anatomy & Engine-Level Dermal SSS Shaders",
           "highlights": [
             "Replaced procedural math foot cages with genuine artist-sculpted CC0 MakeHuman/MPFB2 human anatomical base meshes morphed & sculpted uniquely in Blender 4.0 for each guest: Hana (High-Arch Pointe with deep cavus arch, Egyptian toes, French sakura almond nails & snug pink satin ribbon), Ren (Broad Flat-Arch Sprinter with longer 2nd Greek toe, sporty squoval amber nails, sunlit golden-tan skin & braided orange cord), Aoi (Petite Soft-Cushioned mochi proportions, rounded Giselle toes, pastel-lavender nails & silver crescent-moon anklet), and Yuki (Long Narrow Seiza Instep with refined dorsal tendons, camellia-crimson lacquer nails & braided kumihimo cord).",
-            "Rebuilt the entire game natively in Godot 4.8 Forward+ (Windows SakuraSoleSpa.exe) featuring true engine-level sss_mode_skin Subsurface Scattering, SSAO, 4× MSAA, 4096px soft directional shadows onto the Kyoto linen ottoman, and live 256×256 oil clearcoat & rosy warmth UV painting.",
+            "Rebuilt the entire game natively in Godot 4.8 Forward+ (Windows SakuraSoleSpa.exe) featuring true engine-level sss_mode_skin Subsurface Scattering, SSAO, 4\u00d7 MSAA, 4096px soft directional shadows onto the Kyoto linen ottoman, and live 256\u00d7256 oil clearcoat & rosy warmth UV painting.",
             "Upgraded the massageable soft-tissue mechanic to GPU-accelerated vertex indentation (with volume-preserving rim cushion bulge weighted by anatomical fat-pad softness) plus MakeHuman bone-weighted real-time 5-toe 3D stretching, tickle toe-scrunching, and arch reflex curling."
           ]
         },
@@ -844,7 +1153,7 @@
           "headline": "4 Uniquely Built Pure-Quad Subsurf 3D Feet, Zero-Seam 3D PBR Skin, SSS Shader & Live 3D Toe Articulation",
           "highlights": [
             "Completely remodeled all 4 guests' 3D feet from scratch in Blender 4.0 from bespoke turnaround reference sheets using a 100% pure-quad branched Catmull-Clark Subsurf topology (21,410 smooth vertices per foot, zero voxel webbing or seams): Hana (High-Arch Pointe with deep cavus vault, Egyptian toe cascade, almond French sakura nails & folded satin ballet ribbon), Ren (Broad Flat-Arch Sprinter with longer 2nd Morton's toe, sporty squoval amber nails, sunlit golden-tan skin & braided orange cord), Aoi (Petite Soft-Cushioned compact mochi proportions, rounded Giselle toes, lavender nails & silver crescent-moon chain), and Yuki (Long Narrow Seiza Instep with fanning extensor tendons, camellia-crimson lacquer nails & braided kumihimo cord).",
-            "Built a Zero-Seam 3D-Coordinate & 3D-Normal PBR Texture Baker (1024×1024 Skin BaseColor/Roughness/Normal + 512×512 Nail BaseColor with lunulae & gradients) paired with a custom Three.js warm dermal Subsurface Scattering (SSS) wrap-lighting shader.",
+            "Built a Zero-Seam 3D-Coordinate & 3D-Normal PBR Texture Baker (1024\u00d71024 Skin BaseColor/Roughness/Normal + 512\u00d7512 Nail BaseColor with lunulae & gradients) paired with a custom Three.js warm dermal Subsurface Scattering (SSS) wrap-lighting shader.",
             "Upgraded the massageable 3D soft-tissue physics with anatomical fat-pad squish weighting (plush heel/ball/toe cushions vs. firmer malleoli) plus real-time per-toe 3D articulation (individual 3D toe & nail stretching, playful tickle toe-scrunch/flutter, and arch reflex curl)."
           ]
         },
@@ -853,9 +1162,9 @@
           "date": "Blender 3D Sculpted Feet & PBR Hybrid Renderer",
           "headline": "4 Anatomically Sculpted 3D Blender Foot Pairs Layered Over the Cozy 2D Kyoto Spa",
           "highlights": [
-            "Modeled, sculpted, UV-mapped, and PBR-textured 4 unique 3D foot pairs in Blender 4.0 (feet-hana.glb, feet-ren.glb, feet-aoi.glb, feet-yuki.glb) matching each guest's anatomy (High-Arch Pointe, Broad Flat-Arch Greek Sprinter, Petite Soft-Cushioned, and Long Narrow Seiza Instep) complete with 1024×1024 anatomical skin albedo/roughness/normal maps, curved 3D gel toenails, and sculpted 3D anklets.",
-            "Composited a transparent Three.js WebGL 3D layer cleanly between the 2D Kyoto spa backdrops (hinoki tub & linen ottoman) and 2D HUD overlays—preserving all 24 anime emotion portraits and zero full-3D overhead while adding warm golden-hour 3-point PBR studio lighting and soft shadows cast directly onto the spa towel.",
-            "Added smooth 3D Sole ↔ Top flipping animations, real-time 3D soft-tissue vertex indentation under mouse pressure (with subtle rim tissue displacement), dynamic PBR oil specular clearcoat and rosy warmth maps painted directly onto the 3D skin UVs, and a toggleable 3D Angle [V] perspective tilt."
+            "Modeled, sculpted, UV-mapped, and PBR-textured 4 unique 3D foot pairs in Blender 4.0 (feet-hana.glb, feet-ren.glb, feet-aoi.glb, feet-yuki.glb) matching each guest's anatomy (High-Arch Pointe, Broad Flat-Arch Greek Sprinter, Petite Soft-Cushioned, and Long Narrow Seiza Instep) complete with 1024\u00d71024 anatomical skin albedo/roughness/normal maps, curved 3D gel toenails, and sculpted 3D anklets.",
+            "Composited a transparent Three.js WebGL 3D layer cleanly between the 2D Kyoto spa backdrops (hinoki tub & linen ottoman) and 2D HUD overlays\u2014preserving all 24 anime emotion portraits and zero full-3D overhead while adding warm golden-hour 3-point PBR studio lighting and soft shadows cast directly onto the spa towel.",
+            "Added smooth 3D Sole \u2194 Top flipping animations, real-time 3D soft-tissue vertex indentation under mouse pressure (with subtle rim tissue displacement), dynamic PBR oil specular clearcoat and rosy warmth maps painted directly onto the 3D skin UVs, and a toggleable 3D Angle [V] perspective tilt."
           ]
         },
         {
@@ -874,7 +1183,7 @@
           "headline": "4 Distinct Custom Anime Foot Sets (Skin Tone, Nail Polish & Anklets per Guest)",
           "highlights": [
             "Every salon guest now has her own bespoke AI-generated anime foot artwork across both Sole and Top/Instep views: Hana (porcelain-peach ballet arches & sakura-pink nails), Ren (sunlit golden-tan athletic feet, tangerine-gold nails & orange-gold runner anklet), Aoi (fair petite porcelain feet, pastel lavender nails & silver crescent-moon anklet), and Yuki (slender Kyoto ivory feet, crimson-camellia red nails & braided red-gold kumihimo silk cord).",
-            "Physically consistent anklet continuity across Sole ↔ Top views with natural aspect-ratio preservation for Yuki's kumihimo tassel and Aoi's moon charm."
+            "Physically consistent anklet continuity across Sole \u2194 Top views with natural aspect-ratio preservation for Yuki's kumihimo tassel and Aoi's moon charm."
           ]
         },
         {
@@ -908,8 +1217,88 @@
           ]
         }
       ]
+    },
+    {
+      "id": "gyre",
+      "title": "GYRE",
+      "subtitle": "Pacific Trash Patch Survival Craft",
+      "tagline": "Shipwrecked onto an exaggerated Pacific Trash Patch \u2014 scavenge with your grapple hook, build bridged bases & buoyant sailing rafts, brave sharks & armored crabs, and repair 3 Radio Buoys.",
+      "description": "Wrecked by a Pacific typhoon onto an open-world archipelago of 15 floating trash islands across 6 distinct biomes (Container Reefs, Plastic Atolls, Tire Shoals, Ghost-Net Spires, diveable Tanker Wrecks, and Radio Buoy Outposts). Built with 32 Blender 4.0.2 HD 3D assets, 12 seamless 1024px PBR material sets, synchronized 6-octave Gerstner ocean shaders, and Rapier3D multi-point Archimedes buoyancy physics.",
+      "version": "0.1.0",
+      "stage": "Prototype",
+      "genres": [
+        "Survival Craft",
+        "Open-World",
+        "First-Person",
+        "3D"
+      ],
+      "players": "Single-Player",
+      "engine": "Three.js 0.188 \u00b7 Blender 4.0.2 \u00b7 Rapier3D \u00b7 TypeScript",
+      "repository": {
+        "owner": "JohnTheKraken",
+        "repo": "gyre",
+        "branch": "main",
+        "url": "https://github.com/JohnTheKraken/gyre",
+        "localSiblingPath": "../gyre"
+      },
+      "launch": {
+        "bundledPath": "./games/gyre/index.html",
+        "buildMetadataPath": "./games/gyre/.launcher-build.json",
+        "devUrl": "http://localhost:5184",
+        "buildCommand": "npx vite build --base=./",
+        "distDir": "dist"
+      },
+      "artwork": {
+        "hero": "./art/gyre-hero.jpg",
+        "cover": "./art/gyre-cover.jpg",
+        "accentColor": "#f26419"
+      },
+      "controls": [
+        {
+          "keys": "WASD",
+          "action": "Move / Swim / Sail Raft"
+        },
+        {
+          "keys": "Space / Shift / C",
+          "action": "Jump or Surface / Sprint / Dive Underwater"
+        },
+        {
+          "keys": "1 \u2013 5",
+          "action": "Grapple Hook / Harpoon / Axe / Radio Compass / Canteen"
+        },
+        {
+          "keys": "LMB",
+          "action": "Use Tool (Hold-Cast Grapple) / Place Building"
+        },
+        {
+          "keys": "E",
+          "action": "Scavenge / Sail Raft / Zipline / Stations / Repair Buoys"
+        },
+        {
+          "keys": "B",
+          "action": "Toggle Modular Build Mode (Q/E Cycle, R Rotate, X Dismantle)"
+        },
+        {
+          "keys": "TAB / I",
+          "action": "Inventory, Crafting, Gyre Radar Map & Settings"
+        },
+        {
+          "keys": "T / F5",
+          "action": "Cycle Pacific Weather / Quick-Save Voyage"
+        }
+      ],
+      "releaseNotes": [
+        {
+          "version": "0.1.0",
+          "date": "Initial Release",
+          "headline": "Open-World Pacific Trash Patch Archipelago, Blender 4 HD Assets & Full Buoyancy Physics",
+          "highlights": [
+            "15 floating trash islands across 6 distinct biomes (Container Reefs, Plastic Atolls, Tire Shoals, Ghost-Net Spires, Underwater Dive Tanker Wrecks, and 3 Radio Buoy Outposts) plus 42 physics-buoyant drifting salvage items.",
+            "32 Blender 4.0.2 beveled HD GLB models paired with 36 seamless 1024px PBR texture maps in a curated Sun-Bleached Pacific Gyre color palette, synchronized 6-octave Gerstner ocean shaders, and Rapier3D multi-point Archimedes buoyancy.",
+            "Full survival loop (Hunger, Thirst, Stamina, Warmth/Wetness, Underwater O2 & Dive Tank), Solar Stills, Rain Catchers, snap-grid modular base & bridge building, auto-linked Ziplines, navigable Sailing Rafts, Grapple Hook reeling, and articulated Sharks, Armored Hermit Crabs, and Pacific Gulls."
+          ]
+        }
+      ]
     }
   ]
 }
-
-
