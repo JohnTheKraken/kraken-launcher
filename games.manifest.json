@@ -1309,6 +1309,87 @@
           ]
         }
       ]
+    },
+    {
+      "id": "bums",
+      "title": "Bums",
+      "subtitle": "San Francisco Street Survival",
+      "tagline": "Project Zomboid-inspired isometric 3D San Francisco day-to-day street survival sim.",
+      "description": "Survive day to day across four interconnected San Francisco neighborhoods — Tenderloin & Market St, Civic Center Plaza, Mission Alley & Hwy 101 Underpass, and Embarcadero Pier. Manage Project Zomboid-style Moodles (Hunger, Thirst, Energy, Warmth, Wetness, Hygiene, Morale, Sickness, Encumbrance) while Karl the Fog and Pacific rainstorms roll in. Push an articulated 3D Shopping Cart, scavenge dumpsters for CRV cans, catch St. Jude's Mission Soup Kitchen and Harbor Light Shelter schedules, craft tarp camps under Hwy 101, busk for tips, and work with Caseworker Elena to get back on your feet.",
+      "version": "0.1.0",
+      "stage": "Prototype",
+      "genres": [
+        "Survival Sim",
+        "Isometric 3D",
+        "Sandbox"
+      ],
+      "players": "Single-Player",
+      "engine": "Three.js 0.188 · Vite 6 · TypeScript",
+      "repository": {
+        "owner": "JohnTheKraken",
+        "repo": "bums",
+        "branch": "main",
+        "url": "https://github.com/JohnTheKraken/bums",
+        "localSiblingPath": "../bums"
+      },
+      "launch": {
+        "bundledPath": "./games/bums/index.html",
+        "buildMetadataPath": "./games/bums/.launcher-build.json",
+        "devUrl": "http://localhost:5185",
+        "buildCommand": "npx vite build --base=./",
+        "distDir": "dist"
+      },
+      "artwork": {
+        "hero": "./art/bums-hero.jpg",
+        "cover": "./art/bums-cover.jpg",
+        "accentColor": "#f4b956"
+      },
+      "controls": [
+        {
+          "keys": "WASD / Click",
+          "action": "Move Survivor (Shift Sprint / Ctrl Crouch)"
+        },
+        {
+          "keys": "Q / R / Wheel",
+          "action": "Rotate Isometric Camera 90° / Zoom"
+        },
+        {
+          "keys": "E",
+          "action": "Interact / Rummage / Enter SF Service"
+        },
+        {
+          "keys": "P / C",
+          "action": "Panhandle or Busk / Hitch or Park Shopping Cart"
+        },
+        {
+          "keys": "I / B",
+          "action": "Backpack & Cart / Street Crafting & Barrel Cooking"
+        },
+        {
+          "keys": "M / G",
+          "action": "San Francisco Neighborhood Map / Housing Goals"
+        },
+        {
+          "keys": "Space / 1–3",
+          "action": "Pause / 1x, 2x, 4x Fast-Forward Time"
+        },
+        {
+          "keys": "F5 / ESC",
+          "action": "Quick Save / Pause Menu"
+        }
+      ],
+      "releaseNotes": [
+        {
+          "version": "0.1.0",
+          "date": "Initial Release",
+          "headline": "Isometric 3D San Francisco Survival, Zomboid Moodles, Shopping Cart & Housing Path",
+          "highlights": [
+            "4 seamless San Francisco districts (Tenderloin & Market St with Muni rails, Civic Center Plaza & Outreach Van, Mission Alley & Hwy 101 dry cutaway overpass, and Embarcadero Pier overlooking SF Bay & the Transamerica Pyramid).",
+            "Full Project Zomboid-inspired survival loop with digital watch, 1x/2x/4x time acceleration, Karl the Fog & Pacific rainstorms, right-side severity Moodles, and overhead green timed-action progress bars.",
+            "4 starting backgrounds, articulated 3D Shopping Cart (+25 kg storage), CRV can & bottle recycling, daily Soup Kitchen & Night Shelter schedules, burn barrel cooking, street crafting, SFPD sweep patrols, and a 4-step Transitional SRO housing goal."
+          ]
+        }
+      ]
     }
   ]
 }
